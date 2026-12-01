@@ -1,184 +1,204 @@
 {
- "feed/events": {
-  "runs": [
-   {
-    "date": "Date TBC",
-    "note": "Free to join, costume event",
-    "place": "Baguio City",
-    "title": "Baguio Horror Festival (Zombie Walk)",
-    "url": "https://allevents.in/Baguio"
-   },
-   {
-    "date": "Check for new listings",
-    "note": "No confirmed December fun run found yet",
-    "place": "Burnham Park / Camp John Hay",
-    "title": "Baguio running calendar (Race Roster)",
-    "url": "https://raceroster.com"
-   }
-  ],
-  "updated": "Nov 21",
-  "workshops": [
-   {
-    "date": "No schedule posted yet",
-    "note": "Free, advanced level",
-    "place": "Baguio",
-    "title": "Sony Baguio Wedding Masterclass (videography)",
-    "url": "https://experience.sony-asia.com/ph/home/WorkshopDetails/1506"
-   },
-   {
-    "date": "Browse upcoming",
-    "note": "Workshops, photo walks, classes",
-    "place": "Baguio",
-    "title": "Photography events in Baguio",
-    "url": "https://allevents.in/baguio/photography"
-   }
-  ]
- },
- "feed/news": {
-  "items": [
-   {
-    "summary": "New top-tier models for the hardest technical work.",
-    "title": "Claude Fable 5.2 and Mythos 5.2",
-    "url": "https://claude.com/blog/category/announcements"
-   },
-   {
-    "summary": "New feature for tracking and understanding your money.",
-    "title": "Personal Finance in Claude",
-    "url": "https://claude.com/blog/category/announcements"
-   },
-   {
-    "summary": "Ready-made skills for fundraising, marketing and hiring.",
-    "title": "Claude for Nonprofits plugin",
-    "url": "https://claude.com/blog/category/announcements"
-   },
-   {
-    "summary": "Make designs, prototypes and slides by talking to Claude.",
-    "title": "Claude Design",
-    "url": "https://support.claude.com/en/articles/12138966-release-notes"
-   }
-  ],
-  "updated": "Dec 1",
-  "weekly": {
-   "label": "Week of Nov 24",
-   "items": [
-    {
-     "summary": "New top-tier models for the hardest technical work.",
-     "title": "Claude Fable 5.2 and Mythos 5.2",
-     "url": "https://claude.com/blog/category/announcements"
-    },
-    {
-     "summary": "New feature for tracking and understanding your money.",
-     "title": "Personal Finance in Claude",
-     "url": "https://claude.com/blog/category/announcements"
-    },
-    {
-     "summary": "Ready-made skills for fundraising, marketing and hiring.",
-     "title": "Claude for Nonprofits plugin",
-     "url": "https://claude.com/blog/category/announcements"
-    },
-    {
-     "summary": "Make designs, prototypes and slides by talking to Claude.",
-     "title": "Claude Design",
-     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+  "feed/events": {
+    "runs": [
+      {
+        "date": "Date TBC",
+        "note": "Free to join, costume event",
+        "place": "Baguio City",
+        "title": "Baguio Horror Festival (Zombie Walk)",
+        "url": "https://allevents.in/Baguio"
+      },
+      {
+        "date": "Check for new listings",
+        "note": "No confirmed December fun run found yet",
+        "place": "Burnham Park / Camp John Hay",
+        "title": "Baguio running calendar (Race Roster)",
+        "url": "https://raceroster.com"
+      }
+    ],
+    "updated": "Nov 21",
+    "workshops": [
+      {
+        "date": "No schedule posted yet",
+        "note": "Free, advanced level",
+        "place": "Baguio",
+        "title": "Sony Baguio Wedding Masterclass (videography)",
+        "url": "https://experience.sony-asia.com/ph/home/WorkshopDetails/1506"
+      },
+      {
+        "date": "Browse upcoming",
+        "note": "Workshops, photo walks, classes",
+        "place": "Baguio",
+        "title": "Photography events in Baguio",
+        "url": "https://allevents.in/baguio/photography"
+      }
+    ]
+  },
+  "feed/news": {
+    "items": [
+      {
+        "title": "Claude for Apple Watch",
+        "summary": "Talk to Claude by voice from your wrist, on all plans.",
+        "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
+      },
+      {
+        "title": "Time spent with Claude in monthly recap",
+        "summary": "Settings now estimates how much time you spend with Claude.",
+        "url": "https://support.claude.com/en/articles/12138966-release-notes"
+      },
+      {
+        "title": "Projects beta for Team and Enterprise",
+        "summary": "Redesigned projects run related work in parallel threads.",
+        "url": "https://support.claude.com/en/articles/12138966-release-notes"
+      },
+      {
+        "title": "Claude Mythos for US cyber defenders in GovCloud",
+        "summary": "Verified government security teams get Mythos 5.2 through Bedrock.",
+        "url": "https://releasebot.io/updates/anthropic/claude"
+      }
+    ],
+    "updated": "Dec 2",
+    "weekly": {
+      "label": "Week of Nov 24",
+      "items": [
+        {
+          "summary": "New top-tier models for the hardest technical work.",
+          "title": "Claude Fable 5.2 and Mythos 5.2",
+          "url": "https://claude.com/blog/category/announcements"
+        },
+        {
+          "summary": "New feature for tracking and understanding your money.",
+          "title": "Personal Finance in Claude",
+          "url": "https://claude.com/blog/category/announcements"
+        },
+        {
+          "summary": "Ready-made skills for fundraising, marketing and hiring.",
+          "title": "Claude for Nonprofits plugin",
+          "url": "https://claude.com/blog/category/announcements"
+        },
+        {
+          "summary": "Make designs, prototypes and slides by talking to Claude.",
+          "title": "Claude Design",
+          "url": "https://support.claude.com/en/articles/12138966-release-notes"
+        },
+        {
+          "title": "Claude for Apple Watch",
+          "summary": "Talk to Claude by voice from your wrist, on all plans.",
+          "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
+        },
+        {
+          "title": "Time spent with Claude in monthly recap",
+          "summary": "Settings now estimates how much time you spend with Claude.",
+          "url": "https://support.claude.com/en/articles/12138966-release-notes"
+        },
+        {
+          "title": "Projects beta for Team and Enterprise",
+          "summary": "Redesigned projects run related work in parallel threads.",
+          "url": "https://support.claude.com/en/articles/12138966-release-notes"
+        },
+        {
+          "title": "Claude Mythos for US cyber defenders in GovCloud",
+          "summary": "Verified government security teams get Mythos 5.2 through Bedrock.",
+          "url": "https://releasebot.io/updates/anthropic/claude"
+        }
+      ]
     }
-   ]
+  },
+  "feed/market": {
+    "updated": "Nov 21",
+    "series": [
+      {
+        "name": "S&P 500",
+        "pts": [
+          [
+            "Nov 11",
+            7619.38
+          ],
+          [
+            "Nov 13",
+            7561.67
+          ],
+          [
+            "Nov 17",
+            7340.53
+          ],
+          [
+            "Nov 18",
+            7323.63
+          ],
+          [
+            "Nov 19",
+            7175.83
+          ]
+        ]
+      },
+      {
+        "name": "Nasdaq",
+        "pts": [
+          [
+            "Nov 11",
+            25466.19
+          ],
+          [
+            "Nov 12",
+            25366.09
+          ],
+          [
+            "Nov 18",
+            24429.88
+          ],
+          [
+            "Nov 19",
+            23879.2
+          ]
+        ]
+      },
+      {
+        "name": "PSEi",
+        "pts": [
+          [
+            "Nov 5",
+            5778.14
+          ],
+          [
+            "Nov 13",
+            5593.49
+          ],
+          [
+            "Nov 16",
+            5481.88
+          ],
+          [
+            "Nov 18",
+            5511.84
+          ],
+          [
+            "Nov 19",
+            5477.91
+          ]
+        ]
+      },
+      {
+        "name": "USD / PHP",
+        "pts": [
+          [
+            "Nov 4",
+            63.535
+          ],
+          [
+            "Nov 5",
+            62.97
+          ],
+          [
+            "Nov 12",
+            63.7
+          ],
+          [
+            "Nov 13",
+            63.72
+          ]
+        ]
+      }
+    ]
   }
- },
- "feed/market": {
-  "updated": "Nov 21",
-  "series": [
-   {
-    "name": "S&P 500",
-    "pts": [
-     [
-      "Nov 11",
-      7619.38
-     ],
-     [
-      "Nov 13",
-      7561.67
-     ],
-     [
-      "Nov 17",
-      7340.53
-     ],
-     [
-      "Nov 18",
-      7323.63
-     ],
-     [
-      "Nov 19",
-      7175.83
-     ]
-    ]
-   },
-   {
-    "name": "Nasdaq",
-    "pts": [
-     [
-      "Nov 11",
-      25466.19
-     ],
-     [
-      "Nov 12",
-      25366.09
-     ],
-     [
-      "Nov 18",
-      24429.88
-     ],
-     [
-      "Nov 19",
-      23879.2
-     ]
-    ]
-   },
-   {
-    "name": "PSEi",
-    "pts": [
-     [
-      "Nov 5",
-      5778.14
-     ],
-     [
-      "Nov 13",
-      5593.49
-     ],
-     [
-      "Nov 16",
-      5481.88
-     ],
-     [
-      "Nov 18",
-      5511.84
-     ],
-     [
-      "Nov 19",
-      5477.91
-     ]
-    ]
-   },
-   {
-    "name": "USD / PHP",
-    "pts": [
-     [
-      "Nov 4",
-      63.535
-     ],
-     [
-      "Nov 5",
-      62.97
-     ],
-     [
-      "Nov 12",
-      63.7
-     ],
-     [
-      "Nov 13",
-      63.72
-     ]
-    ]
-   }
-  ]
- }
 }
