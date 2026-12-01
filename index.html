@@ -34,7 +34,7 @@ window.claude={use:async function(name){
         const remT=new Set(rem.map(i=>i.t));
         const next=rem.map(i=>({t:i.t,done:!!doneBy[i.t]||!!i.done,p:i.p,r:1}));
         cur.forEach(i=>{ if(!i.r && !remT.has(i.t)) next.push(i); });
-        if(JSON.stringify(next)!==JSON.stringify(cur)){ store[path]={date:day,items:next,carried:true}; changed=true; if(day===todayStr()) notify(path); }
+        if(JSON.stringify(next)!==JSON.stringify(cur)){ store[path]={date:day,items:next,carried:true}; changed=true; push(path); if(day===todayStr()) notify(path); }
       }
       if(changed) save();
     }catch(e){}
@@ -49,8 +49,37 @@ window.claude={use:async function(name){
     }catch(e){}
   }
   pullFeeds(); setInterval(pullFeeds,600000);
+  /* Live sync across devices: your own Firebase Realtime Database (private path, locked by rules).
+     Everything except feeds (news/events/market) is mirrored: ticks, added tasks, weight, daily meds. */
+  const FB="https://jeru-dashboard-default-rtdb.firebaseio.com/d/822df16e1f9df74ac3d20853";
+  const dirty=new Set(), syncable=p=>!p.startsWith("feed/");
+  const norm=(p,v)=>{ if(v&&p.startsWith("checklist/")&&!Array.isArray(v.items)) v.items=v.items&&typeof v.items==="object"?Object.values(v.items):[]; return v; };
+  async function push(p){
+    if(!syncable(p)) return; dirty.add(p);
+    try{ const r=await fetch(FB+"/"+p+".json",{method:"PUT",body:JSON.stringify(store[p])}); if(r.ok) dirty.delete(p); }catch(e){}
+  }
+  let firstPull=true;
+  async function pullSync(){
+    try{
+      const r=await fetch(FB+".json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return;
+      const tree=(await r.json())||{}; let changed=false;
+      for(const c in tree){ for(const id in tree[c]){
+        const p=c+"/"+id; if(dirty.has(p)) continue;
+        const v=norm(p,tree[c][id]);
+        if(JSON.stringify(store[p])!==JSON.stringify(v)){ store[p]=v; changed=true; notify(p); }
+      } }
+      if(changed) save();
+      /* first run on a device: upload what is only stored here, plus anything still unsent */
+      for(const p of Object.keys(store)){
+        if(!syncable(p)) continue; const c=p.split("/")[0], id=p.slice(c.length+1);
+        if(dirty.has(p) || (firstPull && !(tree[c]&&tree[c][id]))) push(p);
+      }
+      firstPull=false;
+    }catch(e){}
+  }
+  pullSync(); setInterval(pullSync,5000);
   return {
-    doc:p=>({ set:async d=>{ store[p]=JSON.parse(JSON.stringify(d)); save(); notify(p); },
+    doc:p=>({ set:async d=>{ store[p]=JSON.parse(JSON.stringify(d)); save(); notify(p); push(p); },
               get:async()=>snap(p),
               onSnapshot:f=>{ (subs[p]=subs[p]||[]).push(f); setTimeout(()=>f(snap(p)),0); return ()=>{ subs[p]=(subs[p]||[]).filter(x=>x!==f); }; } }),
     collection:c=>({ onSnapshot:f=>{ (csubs[c]=csubs[c]||[]).push(f); setTimeout(()=>f(colSnap(c)),0); return ()=>{}; } })
