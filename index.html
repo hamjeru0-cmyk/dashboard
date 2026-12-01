@@ -40,6 +40,15 @@ window.claude={use:async function(name){
     }catch(e){}
   }
   pullTasks(); setInterval(pullTasks,60000);
+  /* Feeds (news, events, market) pushed from Claude: feeds.json in this repo, checked every 10 minutes. */
+  async function pullFeeds(){
+    try{
+      const r=await fetch("feeds.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return;
+      const j=await r.json();
+      for(const k in j){ if(JSON.stringify(store[k])!==JSON.stringify(j[k])){ store[k]=j[k]; notify(k); } }
+    }catch(e){}
+  }
+  pullFeeds(); setInterval(pullFeeds,600000);
   return {
     doc:p=>({ set:async d=>{ store[p]=JSON.parse(JSON.stringify(d)); save(); notify(p); },
               get:async()=>snap(p),
@@ -679,7 +688,9 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
         $("p-ch").innerHTML = (d.series&&d.series.length) ? d.series.map(chartHtml).join("") : '<div class="empty">No chart data yet.</div>';
         $("u-ch").textContent=d.updated?"Updated "+d.updated:""; });
       db.doc("feed/news").onSnapshot(s=>{ const d=dataOf(s)||{};
-        $("p-news").innerHTML=evHtml(d.items); $("u-news").textContent=d.updated?"Updated "+d.updated:""; });
+        let h=evHtml(d.items);
+        if(d.weekly&&d.weekly.items&&d.weekly.items.length) h+='<div class="dh" style="margin:14px 0 6px">Weekly round-up'+(d.weekly.label?' · '+esc(d.weekly.label):'')+'</div>'+evHtml(d.weekly.items);
+        $("p-news").innerHTML=h; $("u-news").textContent=d.updated?"Updated "+d.updated:""; });
     }catch(e){}
     try{
       db.collection("weight").onSnapshot(snap=>{ const l=listOf(snap).filter(x=>x.date&&typeof x.kg==="number"); if(l.length){weights=copy(l);lsSet("weights",weights);renderWeights();} });
