@@ -2,21 +2,28 @@
  "feed/events": {
   "runs": [
    {
-    "date": "Date TBC",
-    "note": "Free to join, costume event",
-    "place": "Baguio City",
-    "title": "Baguio Horror Festival (Zombie Walk)",
-    "url": "https://allevents.in/Baguio"
+    "title": "Cordillera Mountain Ultra 2026",
+    "date": "Dec 12-13",
+    "place": "The Banao River",
+    "note": "50K, 25K, 10K, 5K, canicross and kiddie run",
+    "url": "https://allevents.in/baguio/cordillera-mountain-ultra-2026/200029391030340"
    },
    {
-    "date": "Check for new listings",
-    "note": "No confirmed December fun run found yet",
-    "place": "Burnham Park / Camp John Hay",
-    "title": "Baguio running calendar (Race Roster)",
-    "url": "https://raceroster.com"
+    "title": "Steadfast Run 2026",
+    "date": "Dec 12, 3-6 AM",
+    "place": "LBC Loakan Baptist Church, Loakan",
+    "note": "Listed registration deadline was Nov 21; check page",
+    "url": "https://allevents.in/baguio/steadfast-run-2026/200031029289036"
+   },
+   {
+    "title": "Mt. Kotkot + Mt. Bukaw Yearend Climb",
+    "date": "Dec 12",
+    "place": "Itogon, Benguet",
+    "note": "Group day hike, pick-up from Baguio",
+    "url": "https://allevents.in/baguio/mt-kotkot-mt-bukaw-yearend-climb/200030986104212"
    }
   ],
-  "updated": "Nov 21",
+  "updated": "Dec 3",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -37,27 +44,32 @@
  "feed/news": {
   "items": [
    {
+    "title": "AWS brings Claude to your own data centers",
+    "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
+    "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+   },
+   {
+    "title": "Claude Managed Agents on Amazon Bedrock",
+    "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
+    "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
+   },
+   {
     "title": "Claude for Apple Watch",
     "summary": "Talk to Claude by voice from your wrist, on all plans.",
     "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
    },
    {
-    "title": "Time spent with Claude in monthly recap",
-    "summary": "Settings now estimates how much time you spend with Claude.",
-    "url": "https://support.claude.com/en/articles/12138966-release-notes"
-   },
-   {
     "title": "Projects beta for Team and Enterprise",
     "summary": "Redesigned projects run related work in parallel threads.",
-    "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    "url": "https://claude.com/resources/product-updates"
    },
    {
     "title": "Claude Mythos for US cyber defenders in GovCloud",
-    "summary": "Verified government security teams get Mythos 5.2 through Bedrock.",
+    "summary": "Verified government security teams get Mythos 5.2 through AWS GovCloud.",
     "url": "https://releasebot.io/updates/anthropic/claude"
    }
   ],
-  "updated": "Dec 2",
+  "updated": "Dec 3",
   "weekly": {
    "label": "Week of Nov 24",
    "items": [
@@ -100,6 +112,16 @@
      "title": "Claude Mythos for US cyber defenders in GovCloud",
      "summary": "Verified government security teams get Mythos 5.2 through Bedrock.",
      "url": "https://releasebot.io/updates/anthropic/claude"
+    },
+    {
+     "title": "AWS brings Claude to your own data centers",
+     "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
+     "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+    },
+    {
+     "title": "Claude Managed Agents on Amazon Bedrock",
+     "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
+     "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
     }
    ]
   }
