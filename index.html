@@ -342,6 +342,12 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
       </div>
     </section>
 
+    <!-- 4b BROWNOUT -->
+    <section class="slide">
+      <div class="head"><h1>Brownouts · Loakan</h1><small id="u-bo"></small></div>
+      <div class="feed" id="p-bo"><div class="empty">Loading…</div></div>
+    </section>
+
     <!-- 5 CLAUDE NEWS -->
     <section class="slide">
       <div class="head"><h1>What Claude can do</h1><small id="u-news"></small></div>
@@ -707,6 +713,17 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
       '<path d="'+area+'" fill="rgba(65,105,225,.18)"/>'+
       '<polyline fill="none" stroke="#4169e1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+xy.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+'"/>'+dots+labels+'</svg></div>';
   }
+  function boHtml(d){
+    if(!d||!d.status) return '<div class="empty">No check yet.</div>';
+    const st=d.status==="affected", ok=d.status==="clear";
+    const col=st?"var(--red)":ok?"#4ade80":"var(--mute)";
+    const head=st?"Brownout posted for your area":ok?"No brownout posted for your area":"Could not check yet";
+    let h='<div class="ev" style="border-left:4px solid '+col+';padding-left:12px"><span class="tt" style="color:'+col+'">'+esc(head)+'</span>'+
+      '<div class="m">'+esc([d.location,d.note].filter(Boolean).join(" · "))+'</div></div>';
+    if(d.items&&d.items.length) h+=evHtml(d.items.map(i=>({title:[i.date,i.time].filter(Boolean).join(" · "),place:i.areas,note:i.purpose,url:i.url})));
+    if(d.source) h+='<div class="m" style="margin-top:10px;font-size:12px;color:var(--mute)">Source: '+esc(d.source)+'</div>';
+    return h;
+  }
   function bindFeeds(){
     if(!db){ ["p-ch","p-runs","p-ws","p-news"].forEach(k=>$(k).innerHTML='<div class="empty">Live feed unavailable here. Open it signed in to claude.ai.</div>'); return; }
     try{
@@ -716,6 +733,7 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
       db.doc("feed/market").onSnapshot(s=>{ const d=dataOf(s)||{};
         $("p-ch").innerHTML = (d.series&&d.series.length) ? d.series.map(chartHtml).join("") : '<div class="empty">No chart data yet.</div>';
         $("u-ch").textContent=d.updated?"Updated "+d.updated:""; });
+      db.doc("feed/brownout").onSnapshot(s=>{ const d=dataOf(s); $("p-bo").innerHTML=boHtml(d); $("u-bo").textContent=d&&d.updated?"Checked "+d.updated:""; });
       db.doc("feed/news").onSnapshot(s=>{ const d=dataOf(s)||{};
         let h=evHtml(d.items);
         if(d.weekly&&d.weekly.items&&d.weekly.items.length) h+='<div class="dh" style="margin:14px 0 6px">Weekly round-up'+(d.weekly.label?' · '+esc(d.weekly.label):'')+'</div>'+evHtml(d.weekly.items);
