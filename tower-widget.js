@@ -12,10 +12,8 @@ w.setPadding(0, 0, 0, 0);
 try {
   const img = await r.loadImage();
   const im = w.addImage(img);
-  im.imageSize = new Size(338, 354);
   im.centerAlignImage();
-  im.resizable = true;
-  im.applyFillingContentMode();
+  im.applyFittingContentMode();
 } catch (e) {
   const t = w.addText("Can't load tower"); t.textColor = Color.black(); t.font = Font.systemFont(13);
 }
