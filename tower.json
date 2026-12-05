@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-05T15:55:00Z",
+  "counts": {"working": 1, "waiting": 3, "idle": 2, "done": 28},
+  "waiting": [
+    {"name": "Avatar", "task": "Drag 3 calm_v02 files into Frame.io", "link": "https://claude.ai/code/session_01L1mdysbLXZn2zc8RYc2ghd"},
+    {"name": "Tiket", "task": "Need date, time and class for Baguio to PITX", "link": "https://claude.ai/code/session_01L1mdytKoudF9SRskC1tVMz"},
+    {"name": "Newsy", "task": "Sign in to Facebook for brownout updates", "link": "https://claude.ai/code/session_01L1mdyw2KnLEE1N1d5j8vwX"}
+  ],
+  "working": [
+    {"name": "Tower Builder", "task": "Building the iPhone widget", "link": "https://claude.ai/code/session_01L1mdysTNoYJzemb8dJYte7"}
+  ],
+  "latest": "Wrapper started wrapping up the week into Obsidian"
+}
