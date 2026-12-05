@@ -30,7 +30,7 @@
     "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
    }
   ],
-  "updated": "Dec 5",
+  "updated": "Dec 6",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -51,19 +51,14 @@
  "feed/news": {
   "items": [
    {
-    "title": "Claude Managed Agents on Amazon Bedrock",
-    "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
-    "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
-   },
-   {
     "title": "AWS brings Claude to your own data centers",
     "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
     "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
    },
    {
-    "title": "Claude Code 2.1.333 released",
-    "summary": "More plugin features, code review and agent controls, plus fixes.",
-    "url": "https://releasebot.io/updates/anthropic"
+    "title": "Claude Science app moves into Claude",
+    "summary": "Standalone desktop app is closing; access continues inside the main Claude app.",
+    "url": "https://claude.com/changelog/claude-science-moving-into-claude"
    },
    {
     "title": "Claude for Apple Watch",
@@ -71,9 +66,14 @@
     "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
    },
    {
-    "title": "Projects beta for Team and Enterprise",
-    "summary": "Redesigned projects run related work in parallel threads.",
-    "url": "https://claude.com/resources/product-updates"
+    "title": "Claude sidebar redesign in beta",
+    "summary": "New sidebar on web and desktop organizes chats and projects better.",
+    "url": "https://cryptobriefing.com/anthropic-claude-beta-sidebar-redesign/"
+   },
+   {
+    "title": "Claude Managed Agents on Amazon Bedrock",
+    "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
+    "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
    },
    {
     "title": "Claude Mythos for US cyber defenders in GovCloud",
@@ -81,29 +81,19 @@
     "url": "https://releasebot.io/updates/anthropic/claude"
    }
   ],
-  "updated": "Dec 5",
+  "updated": "Dec 6",
   "weekly": {
-   "label": "Week of Nov 24",
+   "label": "Week of Nov 30",
    "items": [
     {
-     "summary": "New top-tier models for the hardest technical work.",
-     "title": "Claude Fable 5.2 and Mythos 5.2",
-     "url": "https://claude.com/blog/category/announcements"
+     "title": "AWS brings Claude to your own data centers",
+     "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
+     "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
     },
     {
-     "summary": "New feature for tracking and understanding your money.",
-     "title": "Personal Finance in Claude",
-     "url": "https://claude.com/blog/category/announcements"
-    },
-    {
-     "summary": "Ready-made skills for fundraising, marketing and hiring.",
-     "title": "Claude for Nonprofits plugin",
-     "url": "https://claude.com/blog/category/announcements"
-    },
-    {
-     "summary": "Make designs, prototypes and slides by talking to Claude.",
-     "title": "Claude Design",
-     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+     "title": "Claude Science app moves into Claude",
+     "summary": "Standalone desktop app is closing; access continues inside the main Claude app.",
+     "url": "https://claude.com/changelog/claude-science-moving-into-claude"
     },
     {
      "title": "Claude for Apple Watch",
@@ -111,24 +101,9 @@
      "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
     },
     {
-     "title": "Time spent with Claude in monthly recap",
-     "summary": "Settings now estimates how much time you spend with Claude.",
-     "url": "https://support.claude.com/en/articles/12138966-release-notes"
-    },
-    {
-     "title": "Projects beta for Team and Enterprise",
-     "summary": "Redesigned projects run related work in parallel threads.",
-     "url": "https://support.claude.com/en/articles/12138966-release-notes"
-    },
-    {
-     "title": "Claude Mythos for US cyber defenders in GovCloud",
-     "summary": "Verified government security teams get Mythos 5.2 through Bedrock.",
-     "url": "https://releasebot.io/updates/anthropic/claude"
-    },
-    {
-     "title": "AWS brings Claude to your own data centers",
-     "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
-     "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+     "title": "Claude sidebar redesign in beta",
+     "summary": "New sidebar on web and desktop organizes chats and projects better.",
+     "url": "https://cryptobriefing.com/anthropic-claude-beta-sidebar-redesign/"
     },
     {
      "title": "Claude Managed Agents on Amazon Bedrock",
@@ -136,9 +111,9 @@
      "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
     },
     {
-     "title": "Claude Code 2.1.333 released",
-     "summary": "More plugin features, code review and agent controls, plus fixes.",
-     "url": "https://releasebot.io/updates/anthropic"
+     "title": "Claude Mythos for US cyber defenders in GovCloud",
+     "summary": "Verified government security teams get Mythos 5.2 through AWS GovCloud.",
+     "url": "https://releasebot.io/updates/anthropic/claude"
     }
    ]
   }
