@@ -23,6 +23,13 @@
     "url": "https://allevents.in/baguio/mt-kotkot-mt-bukaw-yearend-climb/200030986104212"
    },
    {
+    "title": "Mt. Pulag Overnight via Ambangeg Trail",
+    "date": "Dec 15",
+    "place": "Baguio City (Mt. Pulag)",
+    "note": "Overnight group hike",
+    "url": "https://allevents.in/baguio/mtpulag-overnight-via-ambangeg-trail/200031173515305"
+   },
+   {
     "title": "Baguio Marathon 2027",
     "date": "Mar 7, 2027, 3 AM",
     "place": "Convention Center, Baguio City",
@@ -30,7 +37,7 @@
     "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
    }
   ],
-  "updated": "Dec 6",
+  "updated": "Dec 7",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -50,6 +57,11 @@
  },
  "feed/news": {
   "items": [
+   {
+    "title": "Daiichi Life to deploy Claude Mythos",
+    "summary": "Japanese insurer will use Mythos for cyber defense from February 2027.",
+    "url": "https://aiweekly.co/alerts/daiichi-life-to-deploy-anthropics-mythos-on-365m-records"
+   },
    {
     "title": "AWS brings Claude to your own data centers",
     "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
@@ -81,7 +93,7 @@
     "url": "https://releasebot.io/updates/anthropic/claude"
    }
   ],
-  "updated": "Dec 6",
+  "updated": "Dec 7",
   "weekly": {
    "label": "Week of Nov 30",
    "items": [
@@ -114,6 +126,11 @@
      "title": "Claude Mythos for US cyber defenders in GovCloud",
      "summary": "Verified government security teams get Mythos 5.2 through AWS GovCloud.",
      "url": "https://releasebot.io/updates/anthropic/claude"
+    },
+    {
+     "title": "Daiichi Life to deploy Claude Mythos",
+     "summary": "Japanese insurer will use Mythos for cyber defense from February 2027.",
+     "url": "https://aiweekly.co/alerts/daiichi-life-to-deploy-anthropics-mythos-on-365m-records"
     }
    ]
   }
