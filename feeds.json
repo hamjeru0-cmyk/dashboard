@@ -30,6 +30,13 @@
     "url": "https://allevents.in/baguio/mtpulag-overnight-via-ambangeg-trail/200031173515305"
    },
    {
+    "title": "2027 Baguio Backyard Ultra",
+    "date": "Jan 8, 2027, 7 AM",
+    "place": "Camp John Hay, Baguio City",
+    "note": "Backyard-format ultra; check page for rules",
+    "url": "https://allevents.in/baguio/2027-baguio-backyard-ultra/200030554453928"
+   },
+   {
     "title": "Baguio Marathon 2027",
     "date": "Mar 7, 2027, 3 AM",
     "place": "Convention Center, Baguio City",
@@ -37,7 +44,7 @@
     "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
    }
   ],
-  "updated": "Dec 7",
+  "updated": "Dec 8",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -58,9 +65,24 @@
  "feed/news": {
   "items": [
    {
-    "title": "Daiichi Life to deploy Claude Mythos",
-    "summary": "Japanese insurer will use Mythos for cyber defense from February 2027.",
-    "url": "https://aiweekly.co/alerts/daiichi-life-to-deploy-anthropics-mythos-on-365m-records"
+    "title": "Study: Claude Code users start more research",
+    "summary": "Social scientists started 14% more projects, but published no more papers.",
+    "url": "https://thenextweb.com/news/anthropic-claude-code-social-scientists-trial-projects-not-papers"
+   },
+   {
+    "title": "Claude Dispatch is being retired",
+    "summary": "Phase-out starts December 7; save your Dispatch chats within 30 days.",
+    "url": "https://www.grandlinux.com/en/blogs/claude-dispatch-retirement.html"
+   },
+   {
+    "title": "File upload checks for organizations (beta)",
+    "summary": "Enterprise security tools can block uploads before Claude stores them.",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes"
+   },
+   {
+    "title": "Manage Claude Platform with Terraform (beta)",
+    "summary": "Developers can now set up Claude Platform resources as code.",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes"
    },
    {
     "title": "AWS brings Claude to your own data centers",
@@ -68,32 +90,12 @@
     "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
    },
    {
-    "title": "Claude Science app moves into Claude",
-    "summary": "Standalone desktop app is closing; access continues inside the main Claude app.",
-    "url": "https://claude.com/changelog/claude-science-moving-into-claude"
-   },
-   {
     "title": "Claude for Apple Watch",
     "summary": "Talk to Claude by voice from your wrist, on all plans.",
     "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
-   },
-   {
-    "title": "Claude sidebar redesign in beta",
-    "summary": "New sidebar on web and desktop organizes chats and projects better.",
-    "url": "https://cryptobriefing.com/anthropic-claude-beta-sidebar-redesign/"
-   },
-   {
-    "title": "Claude Managed Agents on Amazon Bedrock",
-    "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
-    "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
-   },
-   {
-    "title": "Claude Mythos for US cyber defenders in GovCloud",
-    "summary": "Verified government security teams get Mythos 5.2 through AWS GovCloud.",
-    "url": "https://releasebot.io/updates/anthropic/claude"
    }
   ],
-  "updated": "Dec 7",
+  "updated": "Dec 8",
   "weekly": {
    "label": "Week of Nov 30",
    "items": [
@@ -131,6 +133,26 @@
      "title": "Daiichi Life to deploy Claude Mythos",
      "summary": "Japanese insurer will use Mythos for cyber defense from February 2027.",
      "url": "https://aiweekly.co/alerts/daiichi-life-to-deploy-anthropics-mythos-on-365m-records"
+    },
+    {
+     "title": "Study: Claude Code users start more research",
+     "summary": "Social scientists started 14% more projects, but published no more papers.",
+     "url": "https://thenextweb.com/news/anthropic-claude-code-social-scientists-trial-projects-not-papers"
+    },
+    {
+     "title": "Claude Dispatch is being retired",
+     "summary": "Phase-out starts December 7; save your Dispatch chats within 30 days.",
+     "url": "https://www.grandlinux.com/en/blogs/claude-dispatch-retirement.html"
+    },
+    {
+     "title": "File upload checks for organizations (beta)",
+     "summary": "Enterprise security tools can block uploads before Claude stores them.",
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    },
+    {
+     "title": "Manage Claude Platform with Terraform (beta)",
+     "summary": "Developers can now set up Claude Platform resources as code.",
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
     }
    ]
   }
