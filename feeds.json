@@ -44,7 +44,7 @@
     "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
    }
   ],
-  "updated": "Dec 8",
+  "updated": "Dec 9",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -65,60 +65,40 @@
  "feed/news": {
   "items": [
    {
-    "title": "Study: Claude Code users start more research",
-    "summary": "Social scientists started 14% more projects, but published no more papers.",
-    "url": "https://thenextweb.com/news/anthropic-claude-code-social-scientists-trial-projects-not-papers"
+    "title": "Claude Tag in Slack is fully released",
+    "summary": "Tag Claude in Slack to hand work to it, now generally available.",
+    "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+   },
+   {
+    "title": "QuickBooks now works inside Claude",
+    "summary": "Intuit QuickBooks is now available to use in Claude.",
+    "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+   },
+   {
+    "title": "New limits on code-breaking research",
+    "summary": "Claude can no longer be used to develop attacks on common encryption.",
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+   },
+   {
+    "title": "Plugins page comes to Enterprise",
+    "summary": "Enterprise plans now get the Plugins page.",
+    "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
+   },
+   {
+    "title": "Claude Tag can read GitHub",
+    "summary": "Claude Tag now supports read-only access to GitHub.",
+    "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
    },
    {
     "title": "Claude Dispatch is being retired",
     "summary": "Phase-out starts December 7; save your Dispatch chats within 30 days.",
     "url": "https://www.grandlinux.com/en/blogs/claude-dispatch-retirement.html"
-   },
-   {
-    "title": "File upload checks for organizations (beta)",
-    "summary": "Enterprise security tools can block uploads before Claude stores them.",
-    "url": "https://support.claude.com/en/articles/12138966-release-notes"
-   },
-   {
-    "title": "Manage Claude Platform with Terraform (beta)",
-    "summary": "Developers can now set up Claude Platform resources as code.",
-    "url": "https://support.claude.com/en/articles/12138966-release-notes"
-   },
-   {
-    "title": "AWS brings Claude to your own data centers",
-    "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
-    "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
-   },
-   {
-    "title": "Claude for Apple Watch",
-    "summary": "Talk to Claude by voice from your wrist, on all plans.",
-    "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
    }
   ],
-  "updated": "Dec 8",
+  "updated": "Dec 9",
   "weekly": {
    "label": "Week of Nov 30",
    "items": [
-    {
-     "title": "AWS brings Claude to your own data centers",
-     "summary": "Companies can run Claude on-premises through AWS AI Factories and Bedrock.",
-     "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
-    },
-    {
-     "title": "Claude Science app moves into Claude",
-     "summary": "Standalone desktop app is closing; access continues inside the main Claude app.",
-     "url": "https://claude.com/changelog/claude-science-moving-into-claude"
-    },
-    {
-     "title": "Claude for Apple Watch",
-     "summary": "Talk to Claude by voice from your wrist, on all plans.",
-     "url": "https://www.macrumors.com/2026/12/01/claude-app-apple-watch/"
-    },
-    {
-     "title": "Claude sidebar redesign in beta",
-     "summary": "New sidebar on web and desktop organizes chats and projects better.",
-     "url": "https://cryptobriefing.com/anthropic-claude-beta-sidebar-redesign/"
-    },
     {
      "title": "Claude Managed Agents on Amazon Bedrock",
      "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
@@ -153,6 +133,31 @@
      "title": "Manage Claude Platform with Terraform (beta)",
      "summary": "Developers can now set up Claude Platform resources as code.",
      "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    },
+    {
+     "title": "Claude Tag in Slack is fully released",
+     "summary": "Tag Claude in Slack to hand work to it, now generally available.",
+     "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+    },
+    {
+     "title": "QuickBooks now works inside Claude",
+     "summary": "Intuit QuickBooks is now available to use in Claude.",
+     "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+    },
+    {
+     "title": "New limits on code-breaking research",
+     "summary": "Claude can no longer be used to develop attacks on common encryption.",
+     "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+     "title": "Plugins page comes to Enterprise",
+     "summary": "Enterprise plans now get the Plugins page.",
+     "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
+    },
+    {
+     "title": "Claude Tag can read GitHub",
+     "summary": "Claude Tag now supports read-only access to GitHub.",
+     "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
     }
    ]
   }
