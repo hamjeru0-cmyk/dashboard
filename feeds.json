@@ -24,9 +24,9 @@
    },
    {
     "title": "Mt. Pulag Overnight via Ambangeg Trail",
-    "date": "Dec 15",
+    "date": "Dec 14-17",
     "place": "Baguio City (Mt. Pulag)",
-    "note": "Overnight group hike",
+    "note": "Overnight group hike, three schedules listed",
     "url": "https://allevents.in/baguio/mtpulag-overnight-via-ambangeg-trail/200031173515305"
    },
    {
@@ -44,7 +44,7 @@
     "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
    }
   ],
-  "updated": "Dec 9",
+  "updated": "Dec 10",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -65,6 +65,21 @@
  "feed/news": {
   "items": [
    {
+    "title": "Explore page arrives in beta",
+    "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
+    "url": "https://claude.com/changelog/explore-is-now-in-beta"
+   },
+   {
+    "title": "Microsoft 365 write tools turning on",
+    "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
+    "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+   },
+   {
+    "title": "Security Center is fully released",
+    "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
+    "url": "https://claude.com/changelog/security-center-is-generally-available"
+   },
+   {
     "title": "Claude Tag in Slack is fully released",
     "summary": "Tag Claude in Slack to hand work to it, now generally available.",
     "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
@@ -78,42 +93,12 @@
     "title": "New limits on code-breaking research",
     "summary": "Claude can no longer be used to develop attacks on common encryption.",
     "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
-   },
-   {
-    "title": "Plugins page comes to Enterprise",
-    "summary": "Enterprise plans now get the Plugins page.",
-    "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
-   },
-   {
-    "title": "Claude Tag can read GitHub",
-    "summary": "Claude Tag now supports read-only access to GitHub.",
-    "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
-   },
-   {
-    "title": "Claude Dispatch is being retired",
-    "summary": "Phase-out starts December 7; save your Dispatch chats within 30 days.",
-    "url": "https://www.grandlinux.com/en/blogs/claude-dispatch-retirement.html"
    }
   ],
-  "updated": "Dec 9",
+  "updated": "Dec 10",
   "weekly": {
    "label": "Week of Nov 30",
    "items": [
-    {
-     "title": "Claude Managed Agents on Amazon Bedrock",
-     "summary": "Beta lets AWS customers run Claude agents with AWS handling billing and access.",
-     "url": "https://releasebot.io/updates/anthropic/claude-developer-platform"
-    },
-    {
-     "title": "Claude Mythos for US cyber defenders in GovCloud",
-     "summary": "Verified government security teams get Mythos 5.2 through AWS GovCloud.",
-     "url": "https://releasebot.io/updates/anthropic/claude"
-    },
-    {
-     "title": "Daiichi Life to deploy Claude Mythos",
-     "summary": "Japanese insurer will use Mythos for cyber defense from February 2027.",
-     "url": "https://aiweekly.co/alerts/daiichi-life-to-deploy-anthropics-mythos-on-365m-records"
-    },
     {
      "title": "Study: Claude Code users start more research",
      "summary": "Social scientists started 14% more projects, but published no more papers.",
@@ -158,6 +143,21 @@
      "title": "Claude Tag can read GitHub",
      "summary": "Claude Tag now supports read-only access to GitHub.",
      "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
+    },
+    {
+     "title": "Explore page arrives in beta",
+     "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
+     "url": "https://claude.com/changelog/explore-is-now-in-beta"
+    },
+    {
+     "title": "Microsoft 365 write tools turning on",
+     "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
+     "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+    },
+    {
+     "title": "Security Center is fully released",
+     "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
+     "url": "https://claude.com/changelog/security-center-is-generally-available"
     }
    ]
   }
