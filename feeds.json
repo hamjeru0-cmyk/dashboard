@@ -23,6 +23,13 @@
     "url": "https://allevents.in/baguio/mt-kotkot-mt-bukaw-yearend-climb/200030986104212"
    },
    {
+    "title": "Baguio Dinkers Mini Tournament",
+    "date": "Dec 12, 10 AM",
+    "place": "Camp John Hay, Baguio City",
+    "note": "Pickleball mini tournament; check page for entry",
+    "url": "https://allevents.in/baguio/baguio-dinkers-mini-tournament/200031008183433"
+   },
+   {
     "title": "Mt. Pulag Overnight via Ambangeg Trail",
     "date": "Dec 14-17",
     "place": "Baguio City (Mt. Pulag)",
@@ -44,7 +51,7 @@
     "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
    }
   ],
-  "updated": "Dec 10",
+  "updated": "Dec 11",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -64,6 +71,11 @@
  },
  "feed/news": {
   "items": [
+   {
+    "title": "Claude Duet leaves research preview",
+    "summary": "The agent that works on its own now has no waitlist.",
+    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+   },
    {
     "title": "Explore page arrives in beta",
     "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
@@ -88,22 +100,12 @@
     "title": "QuickBooks now works inside Claude",
     "summary": "Intuit QuickBooks is now available to use in Claude.",
     "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
-   },
-   {
-    "title": "New limits on code-breaking research",
-    "summary": "Claude can no longer be used to develop attacks on common encryption.",
-    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
    }
   ],
-  "updated": "Dec 10",
+  "updated": "Dec 11",
   "weekly": {
    "label": "Week of Nov 30",
    "items": [
-    {
-     "title": "Study: Claude Code users start more research",
-     "summary": "Social scientists started 14% more projects, but published no more papers.",
-     "url": "https://thenextweb.com/news/anthropic-claude-code-social-scientists-trial-projects-not-papers"
-    },
     {
      "title": "Claude Dispatch is being retired",
      "summary": "Phase-out starts December 7; save your Dispatch chats within 30 days.",
@@ -158,6 +160,11 @@
      "title": "Security Center is fully released",
      "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
      "url": "https://claude.com/changelog/security-center-is-generally-available"
+    },
+    {
+     "title": "Claude Duet leaves research preview",
+     "summary": "The agent that works on its own now has no waitlist.",
+     "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
     }
    ]
   }
