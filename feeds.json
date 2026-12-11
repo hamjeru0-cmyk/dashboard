@@ -1,277 +1,291 @@
 {
- "feed/events": {
-  "runs": [
-   {
-    "title": "Cordillera Mountain Ultra 2026",
-    "date": "Dec 12-13",
-    "place": "The Banao River",
-    "note": "50K, 25K, 10K, 5K, canicross and kiddie run",
-    "url": "https://allevents.in/baguio/cordillera-mountain-ultra-2026/200029391030340"
-   },
-   {
-    "title": "Steadfast Run 2026",
-    "date": "Dec 12, 3-6 AM",
-    "place": "LBC Loakan Baptist Church, Loakan",
-    "note": "Listed registration deadline was Nov 21; check page",
-    "url": "https://allevents.in/baguio/steadfast-run-2026/200031029289036"
-   },
-   {
-    "title": "Mt. Kotkot + Mt. Bukaw Yearend Climb",
-    "date": "Dec 12",
-    "place": "Itogon, Benguet",
-    "note": "Group day hike, pick-up from Baguio",
-    "url": "https://allevents.in/baguio/mt-kotkot-mt-bukaw-yearend-climb/200030986104212"
-   },
-   {
-    "title": "Baguio Dinkers Mini Tournament",
-    "date": "Dec 12, 10 AM",
-    "place": "Camp John Hay, Baguio City",
-    "note": "Pickleball mini tournament; check page for entry",
-    "url": "https://allevents.in/baguio/baguio-dinkers-mini-tournament/200031008183433"
-   },
-   {
-    "title": "Mt. Pulag Overnight via Ambangeg Trail",
-    "date": "Dec 14-17",
-    "place": "Baguio City (Mt. Pulag)",
-    "note": "Overnight group hike, three schedules listed",
-    "url": "https://allevents.in/baguio/mtpulag-overnight-via-ambangeg-trail/200031173515305"
-   },
-   {
-    "title": "2027 Baguio Backyard Ultra",
-    "date": "Jan 8, 2027, 7 AM",
-    "place": "Camp John Hay, Baguio City",
-    "note": "Backyard-format ultra; check page for rules",
-    "url": "https://allevents.in/baguio/2027-baguio-backyard-ultra/200030554453928"
-   },
-   {
-    "title": "Baguio Marathon 2027",
-    "date": "Mar 7, 2027, 3 AM",
-    "place": "Convention Center, Baguio City",
-    "note": "Early listing; check page for categories",
-    "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
-   }
-  ],
-  "updated": "Dec 11",
-  "workshops": [
-   {
-    "date": "No schedule posted yet",
-    "note": "Free, advanced level",
-    "place": "Baguio",
-    "title": "Sony Baguio Wedding Masterclass (videography)",
-    "url": "https://experience.sony-asia.com/ph/home/WorkshopDetails/1506"
-   },
-   {
-    "date": "Browse upcoming",
-    "note": "Workshops, photo walks, classes",
-    "place": "Baguio",
-    "title": "Photography events in Baguio",
-    "url": "https://allevents.in/baguio/photography"
-   }
-  ]
- },
- "feed/news": {
-  "items": [
-   {
-    "title": "Claude Duet leaves research preview",
-    "summary": "The agent that works on its own now has no waitlist.",
-    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
-   },
-   {
-    "title": "Explore page arrives in beta",
-    "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
-    "url": "https://claude.com/changelog/explore-is-now-in-beta"
-   },
-   {
-    "title": "Microsoft 365 write tools turning on",
-    "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
-    "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
-   },
-   {
-    "title": "Security Center is fully released",
-    "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
-    "url": "https://claude.com/changelog/security-center-is-generally-available"
-   },
-   {
-    "title": "Claude Tag in Slack is fully released",
-    "summary": "Tag Claude in Slack to hand work to it, now generally available.",
-    "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
-   },
-   {
-    "title": "QuickBooks now works inside Claude",
-    "summary": "Intuit QuickBooks is now available to use in Claude.",
-    "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
-   }
-  ],
-  "updated": "Dec 11",
-  "weekly": {
-   "label": "Week of Nov 30",
-   "items": [
-    {
-     "title": "Claude Dispatch is being retired",
-     "summary": "Phase-out starts December 7; save your Dispatch chats within 30 days.",
-     "url": "https://www.grandlinux.com/en/blogs/claude-dispatch-retirement.html"
-    },
-    {
-     "title": "File upload checks for organizations (beta)",
-     "summary": "Enterprise security tools can block uploads before Claude stores them.",
-     "url": "https://support.claude.com/en/articles/12138966-release-notes"
-    },
-    {
-     "title": "Manage Claude Platform with Terraform (beta)",
-     "summary": "Developers can now set up Claude Platform resources as code.",
-     "url": "https://support.claude.com/en/articles/12138966-release-notes"
-    },
-    {
-     "title": "Claude Tag in Slack is fully released",
-     "summary": "Tag Claude in Slack to hand work to it, now generally available.",
-     "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
-    },
-    {
-     "title": "QuickBooks now works inside Claude",
-     "summary": "Intuit QuickBooks is now available to use in Claude.",
-     "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
-    },
-    {
-     "title": "New limits on code-breaking research",
-     "summary": "Claude can no longer be used to develop attacks on common encryption.",
-     "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
-    },
-    {
-     "title": "Plugins page comes to Enterprise",
-     "summary": "Enterprise plans now get the Plugins page.",
-     "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
-    },
-    {
-     "title": "Claude Tag can read GitHub",
-     "summary": "Claude Tag now supports read-only access to GitHub.",
-     "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
-    },
-    {
-     "title": "Explore page arrives in beta",
-     "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
-     "url": "https://claude.com/changelog/explore-is-now-in-beta"
-    },
-    {
-     "title": "Microsoft 365 write tools turning on",
-     "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
-     "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
-    },
-    {
-     "title": "Security Center is fully released",
-     "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
-     "url": "https://claude.com/changelog/security-center-is-generally-available"
-    },
-    {
-     "title": "Claude Duet leaves research preview",
-     "summary": "The agent that works on its own now has no waitlist.",
-     "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+  "feed/events": {
+    "runs": [
+      {
+        "title": "Cordillera Mountain Ultra 2026",
+        "date": "Dec 12-13",
+        "place": "The Banao River",
+        "note": "50K, 25K, 10K, 5K, canicross and kiddie run",
+        "url": "https://allevents.in/baguio/cordillera-mountain-ultra-2026/200029391030340"
+      },
+      {
+        "title": "Steadfast Run 2026",
+        "date": "Dec 12, 3-6 AM",
+        "place": "LBC Loakan Baptist Church, Loakan",
+        "note": "Listed registration deadline was Nov 21; check page",
+        "url": "https://allevents.in/baguio/steadfast-run-2026/200031029289036"
+      },
+      {
+        "title": "Mt. Kotkot + Mt. Bukaw Yearend Climb",
+        "date": "Dec 12",
+        "place": "Itogon, Benguet",
+        "note": "Group day hike, pick-up from Baguio",
+        "url": "https://allevents.in/baguio/mt-kotkot-mt-bukaw-yearend-climb/200030986104212"
+      },
+      {
+        "title": "Baguio Dinkers Mini Tournament",
+        "date": "Dec 12, 10 AM",
+        "place": "Camp John Hay, Baguio City",
+        "note": "Pickleball mini tournament; check page for entry",
+        "url": "https://allevents.in/baguio/baguio-dinkers-mini-tournament/200031008183433"
+      },
+      {
+        "title": "Mt. Pulag Overnight via Ambangeg Trail",
+        "date": "Dec 15-16",
+        "place": "Baguio City (Mt. Pulag)",
+        "note": "Overnight group hike, three schedules listed",
+        "url": "https://allevents.in/baguio/mtpulag-overnight-via-ambangeg-trail/200031173515305"
+      },
+      {
+        "title": "Mt. Ulap Day Hike",
+        "date": "Dec 17",
+        "place": "Mt. Ulap, Ampucao, Itogon",
+        "note": "Day hike with Baguio/La Trinidad pick-up",
+        "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
+      },
+      {
+        "title": "Mt. Purgatory via Mangisi Traverse",
+        "date": "Dec 29",
+        "place": "Bokod, Benguet",
+        "note": "Day hike, pick-up at MCDO Insular, Baguio",
+        "url": "https://allevents.in/baguio/mt-purgatory-via-mangisi-traverse-day-hike/200031264184748"
+      },
+      {
+        "title": "2027 Baguio Backyard Ultra",
+        "date": "Jan 8, 2027, 7 AM",
+        "place": "Camp John Hay, Baguio City",
+        "note": "Backyard-format ultra; check page for rules",
+        "url": "https://allevents.in/baguio/2027-baguio-backyard-ultra/200030554453928"
+      },
+      {
+        "title": "Baguio Marathon 2027",
+        "date": "Mar 7, 2027, 3 AM",
+        "place": "Convention Center, Baguio City",
+        "note": "Early listing; check page for categories",
+        "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
+      }
+    ],
+    "updated": "Dec 12",
+    "workshops": [
+      {
+        "date": "No schedule posted yet",
+        "note": "Free, advanced level",
+        "place": "Baguio",
+        "title": "Sony Baguio Wedding Masterclass (videography)",
+        "url": "https://experience.sony-asia.com/ph/home/WorkshopDetails/1506"
+      },
+      {
+        "date": "Browse upcoming",
+        "note": "Workshops, photo walks, classes",
+        "place": "Baguio",
+        "title": "Photography events in Baguio",
+        "url": "https://allevents.in/baguio/photography"
+      }
+    ]
+  },
+  "feed/news": {
+    "items": [
+      {
+        "title": "Security Center leaves beta",
+        "summary": "Enterprise admins get Security Center as a fully released feature.",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      },
+      {
+        "title": "Async tools for the Messages API",
+        "summary": "Slow tool calls can now answer later without blocking Claude.",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      },
+      {
+        "title": "Admin API: IP allowlists and project tags",
+        "summary": "Admins can manage IP allowlists and tag claude.ai projects by API.",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+      },
+      {
+        "title": "Claude Duet leaves research preview",
+        "summary": "The agent that works on its own now has no waitlist.",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+      },
+      {
+        "title": "Explore page arrives in beta",
+        "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
+        "url": "https://claude.com/changelog/explore-is-now-in-beta"
+      },
+      {
+        "title": "Microsoft 365 write tools turning on",
+        "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
+        "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+      }
+    ],
+    "updated": "Dec 12",
+    "weekly": {
+      "label": "Week of Nov 30",
+      "items": [
+        {
+          "title": "Claude Tag in Slack is fully released",
+          "summary": "Tag Claude in Slack to hand work to it, now generally available.",
+          "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+        },
+        {
+          "title": "QuickBooks now works inside Claude",
+          "summary": "Intuit QuickBooks is now available to use in Claude.",
+          "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+        },
+        {
+          "title": "New limits on code-breaking research",
+          "summary": "Claude can no longer be used to develop attacks on common encryption.",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        },
+        {
+          "title": "Plugins page comes to Enterprise",
+          "summary": "Enterprise plans now get the Plugins page.",
+          "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
+        },
+        {
+          "title": "Claude Tag can read GitHub",
+          "summary": "Claude Tag now supports read-only access to GitHub.",
+          "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
+        },
+        {
+          "title": "Explore page arrives in beta",
+          "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
+          "url": "https://claude.com/changelog/explore-is-now-in-beta"
+        },
+        {
+          "title": "Microsoft 365 write tools turning on",
+          "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
+          "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+        },
+        {
+          "title": "Security Center is fully released",
+          "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
+          "url": "https://claude.com/changelog/security-center-is-generally-available"
+        },
+        {
+          "title": "Claude Duet leaves research preview",
+          "summary": "The agent that works on its own now has no waitlist.",
+          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        },
+        {
+          "title": "Security Center leaves beta",
+          "summary": "Enterprise admins get Security Center as a fully released feature.",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "title": "Async tools for the Messages API",
+          "summary": "Slow tool calls can now answer later without blocking Claude.",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        },
+        {
+          "title": "Admin API: IP allowlists and project tags",
+          "summary": "Admins can manage IP allowlists and tag claude.ai projects by API.",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ]
     }
-   ]
+  },
+  "feed/market": {
+    "updated": "Nov 21",
+    "series": [
+      {
+        "name": "S&P 500",
+        "pts": [
+          [
+            "Nov 11",
+            7619.38
+          ],
+          [
+            "Nov 13",
+            7561.67
+          ],
+          [
+            "Nov 17",
+            7340.53
+          ],
+          [
+            "Nov 18",
+            7323.63
+          ],
+          [
+            "Nov 19",
+            7175.83
+          ]
+        ]
+      },
+      {
+        "name": "Nasdaq",
+        "pts": [
+          [
+            "Nov 11",
+            25466.19
+          ],
+          [
+            "Nov 12",
+            25366.09
+          ],
+          [
+            "Nov 18",
+            24429.88
+          ],
+          [
+            "Nov 19",
+            23879.2
+          ]
+        ]
+      },
+      {
+        "name": "PSEi",
+        "pts": [
+          [
+            "Nov 5",
+            5778.14
+          ],
+          [
+            "Nov 13",
+            5593.49
+          ],
+          [
+            "Nov 16",
+            5481.88
+          ],
+          [
+            "Nov 18",
+            5511.84
+          ],
+          [
+            "Nov 19",
+            5477.91
+          ]
+        ]
+      },
+      {
+        "name": "USD / PHP",
+        "pts": [
+          [
+            "Nov 4",
+            63.535
+          ],
+          [
+            "Nov 5",
+            62.97
+          ],
+          [
+            "Nov 12",
+            63.7
+          ],
+          [
+            "Nov 13",
+            63.72
+          ]
+        ]
+      }
+    ]
+  },
+  "feed/brownout": {
+    "status": "clear",
+    "updated": "Dec 10",
+    "location": "187 Apugan, Loakan (Apple Kris Store)",
+    "note": "Latest schedule found: Dec 8-12. No Loakan/Apugan/Kadaclan entries; next week's list not found yet.",
+    "items": [],
+    "source": "baguiocityguide.com (BENECO advisory, Dec 8 - 12, 2026)"
   }
- },
- "feed/market": {
-  "updated": "Nov 21",
-  "series": [
-   {
-    "name": "S&P 500",
-    "pts": [
-     [
-      "Nov 11",
-      7619.38
-     ],
-     [
-      "Nov 13",
-      7561.67
-     ],
-     [
-      "Nov 17",
-      7340.53
-     ],
-     [
-      "Nov 18",
-      7323.63
-     ],
-     [
-      "Nov 19",
-      7175.83
-     ]
-    ]
-   },
-   {
-    "name": "Nasdaq",
-    "pts": [
-     [
-      "Nov 11",
-      25466.19
-     ],
-     [
-      "Nov 12",
-      25366.09
-     ],
-     [
-      "Nov 18",
-      24429.88
-     ],
-     [
-      "Nov 19",
-      23879.2
-     ]
-    ]
-   },
-   {
-    "name": "PSEi",
-    "pts": [
-     [
-      "Nov 5",
-      5778.14
-     ],
-     [
-      "Nov 13",
-      5593.49
-     ],
-     [
-      "Nov 16",
-      5481.88
-     ],
-     [
-      "Nov 18",
-      5511.84
-     ],
-     [
-      "Nov 19",
-      5477.91
-     ]
-    ]
-   },
-   {
-    "name": "USD / PHP",
-    "pts": [
-     [
-      "Nov 4",
-      63.535
-     ],
-     [
-      "Nov 5",
-      62.97
-     ],
-     [
-      "Nov 12",
-      63.7
-     ],
-     [
-      "Nov 13",
-      63.72
-     ]
-    ]
-   }
-  ]
- },
- "feed/brownout": {
-  "status": "clear",
-  "updated": "Dec 10",
-  "location": "187 Apugan, Loakan (Apple Kris Store)",
-  "note": "Latest schedule found: Dec 8-12. No Loakan/Apugan/Kadaclan entries; next week's list not found yet.",
-  "items": [],
-  "source": "baguiocityguide.com (BENECO advisory, Dec 8 - 12, 2026)"
- }
 }
