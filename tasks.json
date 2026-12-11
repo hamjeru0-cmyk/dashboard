@@ -15,5 +15,10 @@
     "items": [
       {"t": "Make an n8n workflow", "p": 2}
     ]
+  },
+  "2026-12-11": {
+    "items": [
+      {"t": "Studio Palette: build team dashboard", "p": 2}
+    ]
   }
 }
