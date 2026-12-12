@@ -9,25 +9,11 @@
         "url": "https://allevents.in/baguio/cordillera-mountain-ultra-2026/200029391030340"
       },
       {
-        "title": "Steadfast Run 2026",
-        "date": "Dec 12, 3-6 AM",
-        "place": "LBC Loakan Baptist Church, Loakan",
-        "note": "Listed registration deadline was Nov 21; check page",
-        "url": "https://allevents.in/baguio/steadfast-run-2026/200031029289036"
-      },
-      {
-        "title": "Mt. Kotkot + Mt. Bukaw Yearend Climb",
-        "date": "Dec 12",
-        "place": "Itogon, Benguet",
-        "note": "Group day hike, pick-up from Baguio",
-        "url": "https://allevents.in/baguio/mt-kotkot-mt-bukaw-yearend-climb/200030986104212"
-      },
-      {
-        "title": "Baguio Dinkers Mini Tournament",
-        "date": "Dec 12, 10 AM",
-        "place": "Camp John Hay, Baguio City",
-        "note": "Pickleball mini tournament; check page for entry",
-        "url": "https://allevents.in/baguio/baguio-dinkers-mini-tournament/200031008183433"
+        "title": "Vizcaya Marathon 2026",
+        "date": "Dec 13",
+        "place": "Aggub, Solano, Nueva Vizcaya",
+        "note": "Road race day; check page for categories",
+        "url": "https://allevents.in/baguio/vizcaya-marathon-2026/200030637621228"
       },
       {
         "title": "Mt. Pulag Overnight via Ambangeg Trail",
@@ -44,11 +30,25 @@
         "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
       },
       {
+        "title": "Mt. Pulag via Ambangeg Trail",
+        "date": "Dec 17",
+        "place": "Baguio City (Mt. Pulag)",
+        "note": "Group hike, evening start",
+        "url": "https://allevents.in/baguio/mt-pulag-via-ambangeg-trail/200031015514855"
+      },
+      {
         "title": "Mt. Purgatory via Mangisi Traverse",
         "date": "Dec 29",
         "place": "Bokod, Benguet",
         "note": "Day hike, pick-up at MCDO Insular, Baguio",
         "url": "https://allevents.in/baguio/mt-purgatory-via-mangisi-traverse-day-hike/200031264184748"
+      },
+      {
+        "title": "Alang Salacsac Dayhike with drone shots",
+        "date": "Dec 30",
+        "place": "Mt. Tugew, Kayapa, Nueva Vizcaya",
+        "note": "Day hike by JD Wanders",
+        "url": "https://allevents.in/baguio/alang-salacsac-dayhike-with-solo-drone-shots-jd-wanders/200029528742546"
       },
       {
         "title": "2027 Baguio Backyard Ultra",
@@ -65,7 +65,7 @@
         "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
       }
     ],
-    "updated": "Dec 12",
+    "updated": "Dec 13",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -86,24 +86,19 @@
   "feed/news": {
     "items": [
       {
-        "title": "Security Center leaves beta",
-        "summary": "Enterprise admins get Security Center as a fully released feature.",
-        "url": "https://platform.claude.com/docs/en/release-notes/overview"
-      },
-      {
-        "title": "Async tools for the Messages API",
-        "summary": "Slow tool calls can now answer later without blocking Claude.",
-        "url": "https://platform.claude.com/docs/en/release-notes/overview"
-      },
-      {
-        "title": "Admin API: IP allowlists and project tags",
-        "summary": "Admins can manage IP allowlists and tag claude.ai projects by API.",
-        "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        "title": "Dispatch in Cowork is retired",
+        "summary": "Save your Dispatch data from Claude Desktop while you still can.",
+        "url": "https://claude.com/changelog/dispatch-is-now-retired"
       },
       {
         "title": "Claude Duet leaves research preview",
-        "summary": "The agent that works on its own now has no waitlist.",
+        "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
         "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+      },
+      {
+        "title": "Accept artifact invites with any account",
+        "summary": "Open shared artifacts with your existing Claude account, whatever email was used.",
+        "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
       },
       {
         "title": "Explore page arrives in beta",
@@ -111,39 +106,29 @@
         "url": "https://claude.com/changelog/explore-is-now-in-beta"
       },
       {
-        "title": "Microsoft 365 write tools turning on",
-        "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
-        "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+        "title": "Async tools keep Claude working",
+        "summary": "Slow tools can report back later while Claude continues the task.",
+        "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+      },
+      {
+        "title": "Unified Claude supports your own encryption keys",
+        "summary": "Customer-managed encryption keys are now generally available.",
+        "url": "https://claude.com/changelog/unified-claude-works-with-cmek"
       }
     ],
-    "updated": "Dec 12",
+    "updated": "Dec 13",
     "weekly": {
-      "label": "Week of Nov 30",
+      "label": "Week of Dec 7",
       "items": [
         {
+          "title": "Claude Duet leaves research preview",
+          "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
+          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        },
+        {
           "title": "Claude Tag in Slack is fully released",
-          "summary": "Tag Claude in Slack to hand work to it, now generally available.",
+          "summary": "Tag Claude in Slack channels to hand work to it, now generally available.",
           "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
-        },
-        {
-          "title": "QuickBooks now works inside Claude",
-          "summary": "Intuit QuickBooks is now available to use in Claude.",
-          "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
-        },
-        {
-          "title": "New limits on code-breaking research",
-          "summary": "Claude can no longer be used to develop attacks on common encryption.",
-          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
-        },
-        {
-          "title": "Plugins page comes to Enterprise",
-          "summary": "Enterprise plans now get the Plugins page.",
-          "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
-        },
-        {
-          "title": "Claude Tag can read GitHub",
-          "summary": "Claude Tag now supports read-only access to GitHub.",
-          "url": "https://claude.com/changelog/claude-tag-read-only-github-access"
         },
         {
           "title": "Explore page arrives in beta",
@@ -151,34 +136,19 @@
           "url": "https://claude.com/changelog/explore-is-now-in-beta"
         },
         {
-          "title": "Microsoft 365 write tools turning on",
-          "summary": "Older Microsoft 365 connectors are gradually getting write tools by default.",
-          "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on"
+          "title": "Dispatch in Cowork is retired",
+          "summary": "Save your Dispatch data from Claude Desktop while you still can.",
+          "url": "https://claude.com/changelog/dispatch-is-now-retired"
         },
         {
-          "title": "Security Center is fully released",
-          "summary": "Enterprise owners can review security settings for chat, Cowork and Code.",
-          "url": "https://claude.com/changelog/security-center-is-generally-available"
+          "title": "New limits on code-breaking research",
+          "summary": "Claude can no longer be used to develop attacks on common encryption.",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
         },
         {
-          "title": "Claude Duet leaves research preview",
-          "summary": "The agent that works on its own now has no waitlist.",
-          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
-        },
-        {
-          "title": "Security Center leaves beta",
-          "summary": "Enterprise admins get Security Center as a fully released feature.",
-          "url": "https://platform.claude.com/docs/en/release-notes/overview"
-        },
-        {
-          "title": "Async tools for the Messages API",
-          "summary": "Slow tool calls can now answer later without blocking Claude.",
-          "url": "https://platform.claude.com/docs/en/release-notes/overview"
-        },
-        {
-          "title": "Admin API: IP allowlists and project tags",
-          "summary": "Admins can manage IP allowlists and tag claude.ai projects by API.",
-          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+          "title": "QuickBooks now works inside Claude",
+          "summary": "Categorize transactions and manage bills in QuickBooks from Claude.",
+          "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
         }
       ]
     }
