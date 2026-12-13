@@ -2,20 +2,6 @@
   "feed/events": {
     "runs": [
       {
-        "title": "Cordillera Mountain Ultra 2026",
-        "date": "Dec 12-13",
-        "place": "The Banao River",
-        "note": "50K, 25K, 10K, 5K, canicross and kiddie run",
-        "url": "https://allevents.in/baguio/cordillera-mountain-ultra-2026/200029391030340"
-      },
-      {
-        "title": "Vizcaya Marathon 2026",
-        "date": "Dec 13",
-        "place": "Aggub, Solano, Nueva Vizcaya",
-        "note": "Road race day; check page for categories",
-        "url": "https://allevents.in/baguio/vizcaya-marathon-2026/200030637621228"
-      },
-      {
         "title": "Mt. Pulag Overnight via Ambangeg Trail",
         "date": "Dec 15-16",
         "place": "Baguio City (Mt. Pulag)",
@@ -26,7 +12,7 @@
         "title": "Mt. Ulap Day Hike",
         "date": "Dec 17",
         "place": "Mt. Ulap, Ampucao, Itogon",
-        "note": "Day hike with Baguio/La Trinidad pick-up",
+        "note": "Day hike with Baguio/La Trinidad pick-up; listing also mentions Dec 31, confirm on page",
         "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
       },
       {
@@ -65,7 +51,7 @@
         "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
       }
     ],
-    "updated": "Dec 13",
+    "updated": "Dec 14",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -91,9 +77,9 @@
         "url": "https://claude.com/changelog/dispatch-is-now-retired"
       },
       {
-        "title": "Claude Duet leaves research preview",
-        "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
-        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        "title": "Status page uptime now counts successful requests",
+        "summary": "Uptime is measured per model class, claude.ai and Claude Code.",
+        "url": "https://claude.com/changelog/status-page-uptime-from-requests"
       },
       {
         "title": "Accept artifact invites with any account",
@@ -101,9 +87,9 @@
         "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
       },
       {
-        "title": "Explore page arrives in beta",
-        "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
-        "url": "https://claude.com/changelog/explore-is-now-in-beta"
+        "title": "Claude Duet leaves research preview",
+        "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
       },
       {
         "title": "Async tools keep Claude working",
@@ -111,12 +97,12 @@
         "url": "https://claude.com/changelog/async-tools-keep-claude-working"
       },
       {
-        "title": "Unified Claude supports your own encryption keys",
-        "summary": "Customer-managed encryption keys are now generally available.",
-        "url": "https://claude.com/changelog/unified-claude-works-with-cmek"
+        "title": "Explore page arrives in beta",
+        "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
+        "url": "https://claude.com/changelog/explore-is-now-in-beta"
       }
     ],
-    "updated": "Dec 13",
+    "updated": "Dec 14",
     "weekly": {
       "label": "Week of Dec 7",
       "items": [
@@ -149,6 +135,21 @@
           "title": "QuickBooks now works inside Claude",
           "summary": "Categorize transactions and manage bills in QuickBooks from Claude.",
           "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+        },
+        {
+          "title": "Status page uptime now counts successful requests",
+          "summary": "Uptime is measured per model class, claude.ai and Claude Code.",
+          "url": "https://claude.com/changelog/status-page-uptime-from-requests"
+        },
+        {
+          "title": "Accept artifact invites with any account",
+          "summary": "Open shared artifacts with your existing Claude account, whatever email was used.",
+          "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
+        },
+        {
+          "title": "Async tools keep Claude working",
+          "summary": "Slow tools can report back later while Claude continues the task.",
+          "url": "https://claude.com/changelog/async-tools-keep-claude-working"
         }
       ]
     }
