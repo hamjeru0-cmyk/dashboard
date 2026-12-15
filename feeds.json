@@ -51,7 +51,7 @@
         "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
       }
     ],
-    "updated": "Dec 15",
+    "updated": "Dec 16",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -72,14 +72,19 @@
   "feed/news": {
     "items": [
       {
+        "title": "Claude lets you build custom phone widgets",
+        "summary": "Describe a widget and Claude builds it for iOS and Android.",
+        "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android"
+      },
+      {
         "title": "Dispatch in Cowork is retired",
         "summary": "Save your Dispatch data from Claude Desktop while you still can.",
         "url": "https://claude.com/changelog/dispatch-is-now-retired"
       },
       {
-        "title": "Anthropic updates its AI risk assessments",
-        "summary": "Two updates to the August Risk Report on misalignment and AI R&D.",
-        "url": "https://www.anthropic.com/news/risk-report-updates"
+        "title": "Status page uptime now counts successful requests",
+        "summary": "Uptime is measured per model class, claude.ai and Claude Code.",
+        "url": "https://claude.com/changelog/status-page-uptime-from-requests"
       },
       {
         "title": "Claude Duet leaves research preview",
@@ -87,25 +92,35 @@
         "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
       },
       {
-        "title": "Purview sensitivity labels come to Enterprise",
-        "summary": "Admins can control Claude with Microsoft Purview sensitivity labels.",
-        "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels"
+        "title": "Accept artifact invites with any account",
+        "summary": "Open shared artifacts with your existing Claude account.",
+        "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
       },
       {
         "title": "Async tools keep Claude working",
         "summary": "Slow tools can report back later while Claude continues the task.",
         "url": "https://claude.com/changelog/async-tools-keep-claude-working"
-      },
-      {
-        "title": "Explore page arrives in beta",
-        "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
-        "url": "https://claude.com/changelog/explore-is-now-in-beta"
       }
     ],
-    "updated": "Dec 15",
+    "updated": "Dec 16",
     "weekly": {
       "label": "Week of Dec 7",
       "items": [
+        {
+          "title": "Claude lets you build custom phone widgets",
+          "summary": "Describe a widget and Claude builds it for iOS and Android.",
+          "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android"
+        },
+        {
+          "title": "Organization settings gets a new menu",
+          "summary": "Admins get collapsible sections, search and a notifications bell.",
+          "url": "https://claude.com/changelog/new-menu-in-organization-settings"
+        },
+        {
+          "title": "Unified Claude works with your own encryption keys",
+          "summary": "Customer-managed encryption keys are now generally available.",
+          "url": "https://claude.com/changelog/unified-claude-works-with-cmek"
+        },
         {
           "title": "Claude Duet leaves research preview",
           "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
@@ -150,16 +165,6 @@
           "title": "Async tools keep Claude working",
           "summary": "Slow tools can report back later while Claude continues the task.",
           "url": "https://claude.com/changelog/async-tools-keep-claude-working"
-        },
-        {
-          "title": "Anthropic updates its AI risk assessments",
-          "summary": "Two updates to the August Risk Report on misalignment and AI R&D.",
-          "url": "https://www.anthropic.com/news/risk-report-updates"
-        },
-        {
-          "title": "Purview sensitivity labels come to Enterprise",
-          "summary": "Admins can control Claude with Microsoft Purview sensitivity labels.",
-          "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels"
         }
       ]
     }
