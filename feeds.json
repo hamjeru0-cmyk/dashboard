@@ -268,5 +268,13 @@
     "note": "Latest schedule found: Dec 14-17. No Loakan/Apugan/Kadaclan entries.",
     "items": [],
     "source": "baguiocityguide.com (BENECO advisory, Dec 14 - 17, 2026)"
+  },
+  "feed/applemaps": {
+    "status": "nothing",
+    "updated": "Dec 11",
+    "location": "Philippines (Baguio)",
+    "note": "Philippines not on Apple's image-collection country list yet. Checked every Monday.",
+    "items": [],
+    "source": "en.wikipedia.org/wiki/Look_Around_(Apple)"
   }
 }

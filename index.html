@@ -348,6 +348,12 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
       <div class="feed" id="p-bo"><div class="empty">Loading…</div></div>
     </section>
 
+    <!-- 4c APPLE MAPS JOB WATCH -->
+    <section class="slide">
+      <div class="head"><h1>Apple Maps job watch</h1><small id="u-am"></small></div>
+      <div class="feed" id="p-am"><div class="empty">Loading…</div></div>
+    </section>
+
     <!-- 5 CLAUDE NEWS -->
     <section class="slide">
       <div class="head"><h1>What Claude can do</h1><small id="u-news"></small></div>
@@ -724,6 +730,17 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
     if(d.source) h+='<div class="m" style="margin-top:10px;font-size:12px;color:var(--mute)">Source: '+esc(d.source)+'</div>';
     return h;
   }
+  function amHtml(d){
+    if(!d||!d.status) return '<div class="empty">No check yet.</div>';
+    const found=d.status==="found", none=d.status==="nothing";
+    const col=found?"#4ade80":none?"var(--mute)":"var(--red)";
+    const head=found?"Opening found for the Philippines":none?"Nothing yet for the Philippines":"Could not check yet";
+    let h='<div class="ev" style="border-left:4px solid '+col+';padding-left:12px"><span class="tt" style="color:'+col+'">'+esc(head)+'</span>'+
+      '<div class="m">'+esc([d.location,d.note].filter(Boolean).join(" \u00b7 "))+'</div></div>';
+    if(d.items&&d.items.length) h+=evHtml(d.items.map(i=>({title:i.title,place:i.place,date:i.date,note:[i.pay,i.apply,i.baguio,i.scam].filter(Boolean).join(" \u00b7 "),url:i.url})));
+    if(d.source) h+='<div class="m" style="margin-top:10px;font-size:12px;color:var(--mute)">Source: '+esc(d.source)+'</div>';
+    return h;
+  }
   function bindFeeds(){
     if(!db){ ["p-ch","p-runs","p-ws","p-news"].forEach(k=>$(k).innerHTML='<div class="empty">Live feed unavailable here. Open it signed in to claude.ai.</div>'); return; }
     try{
@@ -734,6 +751,7 @@ body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
         $("p-ch").innerHTML = (d.series&&d.series.length) ? d.series.map(chartHtml).join("") : '<div class="empty">No chart data yet.</div>';
         $("u-ch").textContent=d.updated?"Updated "+d.updated:""; });
       db.doc("feed/brownout").onSnapshot(s=>{ const d=dataOf(s); $("p-bo").innerHTML=boHtml(d); $("u-bo").textContent=d&&d.updated?"Checked "+d.updated:""; });
+      db.doc("feed/applemaps").onSnapshot(s=>{ const d=dataOf(s); $("p-am").innerHTML=amHtml(d); $("u-am").textContent=d&&d.updated?"Checked "+d.updated:""; });
       db.doc("feed/news").onSnapshot(s=>{ const d=dataOf(s)||{};
         let h=evHtml(d.items);
         if(d.weekly&&d.weekly.items&&d.weekly.items.length) h+='<div class="dh" style="margin:14px 0 6px">Weekly round-up'+(d.weekly.label?' · '+esc(d.weekly.label):'')+'</div>'+evHtml(d.weekly.items);
