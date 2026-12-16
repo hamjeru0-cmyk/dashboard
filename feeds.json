@@ -2,13 +2,6 @@
   "feed/events": {
     "runs": [
       {
-        "title": "Mt. Pulag Overnight via Ambangeg Trail",
-        "date": "Dec 15-16",
-        "place": "Baguio City (Mt. Pulag)",
-        "note": "Overnight group hike, three schedules listed",
-        "url": "https://allevents.in/baguio/mtpulag-overnight-via-ambangeg-trail/200031173515305"
-      },
-      {
         "title": "Mt. Ulap Day Hike",
         "date": "Dec 17",
         "place": "Mt. Ulap, Ampucao, Itogon",
@@ -49,9 +42,16 @@
         "place": "Convention Center, Baguio City",
         "note": "Early listing; check page for categories",
         "url": "https://allevents.in/baguio/baguio-marathon-2027/200030500141951"
+      },
+      {
+        "title": "2027 Philippine Mountain Trail Festival",
+        "date": "Apr 30 - May 2, 2027",
+        "place": "Kayapa, Nueva Vizcaya",
+        "note": "Trail running festival; check page for categories",
+        "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
       }
     ],
-    "updated": "Dec 16",
+    "updated": "Dec 17",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -72,6 +72,16 @@
   "feed/news": {
     "items": [
       {
+        "title": "Voice conversations arrive in Claude Code",
+        "summary": "Talk to Claude in web and desktop sessions; beta on paid plans.",
+        "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+      },
+      {
+        "title": "Claude Design is built into Claude",
+        "summary": "Start designs in any chat; the standalone design site is closed.",
+        "url": "https://claude.com/changelog/claude-design-built-into-claude"
+      },
+      {
         "title": "Claude lets you build custom phone widgets",
         "summary": "Describe a widget and Claude builds it for iOS and Android.",
         "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android"
@@ -90,22 +100,22 @@
         "title": "Claude Duet leaves research preview",
         "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
         "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
-      },
-      {
-        "title": "Accept artifact invites with any account",
-        "summary": "Open shared artifacts with your existing Claude account.",
-        "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
-      },
-      {
-        "title": "Async tools keep Claude working",
-        "summary": "Slow tools can report back later while Claude continues the task.",
-        "url": "https://claude.com/changelog/async-tools-keep-claude-working"
       }
     ],
-    "updated": "Dec 16",
+    "updated": "Dec 17",
     "weekly": {
       "label": "Week of Dec 7",
       "items": [
+        {
+          "title": "Claude Design is built into Claude",
+          "summary": "Start designs in any chat; the standalone design site is closed.",
+          "url": "https://claude.com/changelog/claude-design-built-into-claude"
+        },
+        {
+          "title": "Voice conversations arrive in Claude Code",
+          "summary": "Talk to Claude in web and desktop sessions; beta on paid plans.",
+          "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+        },
         {
           "title": "Claude lets you build custom phone widgets",
           "summary": "Describe a widget and Claude builds it for iOS and Android.",
@@ -155,16 +165,6 @@
           "title": "Status page uptime now counts successful requests",
           "summary": "Uptime is measured per model class, claude.ai and Claude Code.",
           "url": "https://claude.com/changelog/status-page-uptime-from-requests"
-        },
-        {
-          "title": "Accept artifact invites with any account",
-          "summary": "Open shared artifacts with your existing Claude account, whatever email was used.",
-          "url": "https://claude.com/changelog/accept-artifact-invites-existing-account"
-        },
-        {
-          "title": "Async tools keep Claude working",
-          "summary": "Slow tools can report back later while Claude continues the task.",
-          "url": "https://claude.com/changelog/async-tools-keep-claude-working"
         }
       ]
     }
