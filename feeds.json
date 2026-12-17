@@ -2,20 +2,6 @@
   "feed/events": {
     "runs": [
       {
-        "title": "Mt. Ulap Day Hike",
-        "date": "Dec 17",
-        "place": "Mt. Ulap, Ampucao, Itogon",
-        "note": "Day hike with Baguio/La Trinidad pick-up; listing also mentions Dec 31, confirm on page",
-        "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
-      },
-      {
-        "title": "Mt. Pulag via Ambangeg Trail",
-        "date": "Dec 17",
-        "place": "Baguio City (Mt. Pulag)",
-        "note": "Group hike, evening start",
-        "url": "https://allevents.in/baguio/mt-pulag-via-ambangeg-trail/200031015514855"
-      },
-      {
         "title": "Mt. Purgatory via Mangisi Traverse",
         "date": "Dec 29",
         "place": "Bokod, Benguet",
@@ -37,6 +23,13 @@
         "url": "https://allevents.in/baguio/2027-baguio-backyard-ultra/200030554453928"
       },
       {
+        "title": "Heart and Sole health advocacy fun run",
+        "date": "Feb 14, 2027, 4 AM",
+        "place": "BGHMC, Baguio City",
+        "note": "Health advocacy fun run; check page for categories",
+        "url": "https://allevents.in/baguio/heart-and-sole-health-advocacy-fun-run/200031301945104"
+      },
+      {
         "title": "Baguio Marathon 2027",
         "date": "Mar 7, 2027, 3 AM",
         "place": "Convention Center, Baguio City",
@@ -51,7 +44,7 @@
         "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
       }
     ],
-    "updated": "Dec 17",
+    "updated": "Dec 18",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -72,40 +65,65 @@
   "feed/news": {
     "items": [
       {
+        "title": "Sign in to plugins with your Claude account",
+        "summary": "Beta: log into supported plugins using your Claude account.",
+        "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
+      },
+      {
+        "title": "Claude profiles now on Max plans",
+        "summary": "Max subscribers can make a profile and share artifacts on it.",
+        "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
+      },
+      {
+        "title": "Move chats into projects",
+        "summary": "Beta: send your own chats into private projects from the menu.",
+        "url": "https://claude.com/changelog/move-chats-into-projects"
+      },
+      {
+        "title": "Ask Claude for a Home Screen widget",
+        "summary": "Beta on iPhone, iPad and Android for Pro, Max and Ultra.",
+        "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+      },
+      {
+        "title": "VS Code extension reads your terminal and tabs",
+        "summary": "Ask why a build failed without pasting the error.",
+        "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+      },
+      {
         "title": "Voice conversations arrive in Claude Code",
         "summary": "Talk to Claude in web and desktop sessions; beta on paid plans.",
         "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
-      },
-      {
-        "title": "Claude Design is built into Claude",
-        "summary": "Start designs in any chat; the standalone design site is closed.",
-        "url": "https://claude.com/changelog/claude-design-built-into-claude"
-      },
-      {
-        "title": "Claude lets you build custom phone widgets",
-        "summary": "Describe a widget and Claude builds it for iOS and Android.",
-        "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android"
-      },
-      {
-        "title": "Dispatch in Cowork is retired",
-        "summary": "Save your Dispatch data from Claude Desktop while you still can.",
-        "url": "https://claude.com/changelog/dispatch-is-now-retired"
-      },
-      {
-        "title": "Status page uptime now counts successful requests",
-        "summary": "Uptime is measured per model class, claude.ai and Claude Code.",
-        "url": "https://claude.com/changelog/status-page-uptime-from-requests"
-      },
-      {
-        "title": "Claude Duet leaves research preview",
-        "summary": "It checks email and calendar on its own; now on Pro, Max, Team.",
-        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
       }
     ],
-    "updated": "Dec 17",
+    "updated": "Dec 18",
     "weekly": {
       "label": "Week of Dec 7",
       "items": [
+        {
+          "title": "Sign in to plugins with your Claude account",
+          "summary": "Beta: log into supported plugins using your Claude account.",
+          "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
+        },
+        {
+          "title": "Claude profiles now on Max plans",
+          "summary": "Max subscribers can make a profile and share artifacts on it.",
+          "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
+        },
+        {
+          "title": "Move chats into projects",
+          "summary": "Beta: send your own chats into private projects from the menu.",
+          "url": "https://claude.com/changelog/move-chats-into-projects"
+        },
+        {
+          "title": "Ask Claude for a Home Screen widget",
+          "summary": "Beta on iPhone, iPad and Android for Pro, Max and Ultra.",
+          "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
+        },
+        {
+          "title": "VS Code extension reads your terminal and tabs",
+          "summary": "Ask why a build failed without pasting the error.",
+          "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+        },
         {
           "title": "Claude Design is built into Claude",
           "summary": "Start designs in any chat; the standalone design site is closed.",
@@ -140,31 +158,6 @@
           "title": "Claude Tag in Slack is fully released",
           "summary": "Tag Claude in Slack channels to hand work to it, now generally available.",
           "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
-        },
-        {
-          "title": "Explore page arrives in beta",
-          "summary": "Find and build on artifacts your coworkers share, on web and desktop.",
-          "url": "https://claude.com/changelog/explore-is-now-in-beta"
-        },
-        {
-          "title": "Dispatch in Cowork is retired",
-          "summary": "Save your Dispatch data from Claude Desktop while you still can.",
-          "url": "https://claude.com/changelog/dispatch-is-now-retired"
-        },
-        {
-          "title": "New limits on code-breaking research",
-          "summary": "Claude can no longer be used to develop attacks on common encryption.",
-          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
-        },
-        {
-          "title": "QuickBooks now works inside Claude",
-          "summary": "Categorize transactions and manage bills in QuickBooks from Claude.",
-          "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
-        },
-        {
-          "title": "Status page uptime now counts successful requests",
-          "summary": "Uptime is measured per model class, claude.ai and Claude Code.",
-          "url": "https://claude.com/changelog/status-page-uptime-from-requests"
         }
       ]
     }
