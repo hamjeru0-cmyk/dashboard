@@ -51,7 +51,7 @@
         "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
       }
     ],
-    "updated": "Dec 19",
+    "updated": "Dec 20",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -72,24 +72,19 @@
   "feed/news": {
     "items": [
       {
+        "title": "Sheets, Whiteboards, Motion and Data now generally available",
+        "summary": "These Claude tools are out of beta for everyone.",
+        "url": "https://support.anthropic.com/en/articles/12138966-release-notes"
+      },
+      {
         "title": "Quick write dictation and live translation",
         "summary": "Dictate into any app; two people can talk across languages.",
         "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/"
       },
       {
-        "title": "Introducing Claude Conjectures",
-        "summary": "Anthropic opens a catalog of candidate biology discoveries.",
-        "url": "https://www.anthropic.com/conjectures"
-      },
-      {
-        "title": "Claude for Word shows redlines as tracked changes",
-        "summary": "Edits now appear as normal tracked changes in Word.",
-        "url": "https://claude.com/changelog/claude-for-word-redlining"
-      },
-      {
-        "title": "Claude for PowerPoint builds slides in parallel",
-        "summary": "Decks come together faster with several slides built at once.",
-        "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
+        "title": "Zero data retention with Enterprise Frontier Safeguards",
+        "summary": "Beta: companies can offer no-storage Claude with automated safety checks.",
+        "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
       },
       {
         "title": "Sign in to plugins with your Claude account",
@@ -97,39 +92,34 @@
         "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
       },
       {
-        "title": "Salesforce in Claude is generally available",
-        "summary": "Team and Enterprise can now use Salesforce inside Claude.",
-        "url": "https://claude.com/resources/articles/salesforce-in-claude"
+        "title": "Claude for Outlook is generally available",
+        "summary": "Outlook add-in is out on paid plans, with better Word and PowerPoint.",
+        "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
+      },
+      {
+        "title": "Claude for PowerPoint builds slides in parallel",
+        "summary": "Decks come together faster with several slides built at once.",
+        "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
       }
     ],
-    "updated": "Dec 19",
+    "updated": "Dec 20",
     "weekly": {
-      "label": "Week of Dec 7",
+      "label": "Week of Dec 14",
       "items": [
+        {
+          "title": "Sheets, Whiteboards, Motion and Data now generally available",
+          "summary": "These Claude tools are out of beta for everyone.",
+          "url": "https://support.anthropic.com/en/articles/12138966-release-notes"
+        },
         {
           "title": "Quick write dictation and live translation",
           "summary": "Dictate into any app; two people can talk across languages.",
           "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/"
         },
         {
-          "title": "Introducing Claude Conjectures",
-          "summary": "Anthropic opens a catalog of candidate biology discoveries.",
-          "url": "https://www.anthropic.com/conjectures"
-        },
-        {
-          "title": "Claude for Word shows redlines as tracked changes",
-          "summary": "Edits now appear as normal tracked changes in Word.",
-          "url": "https://claude.com/changelog/claude-for-word-redlining"
-        },
-        {
-          "title": "Claude for PowerPoint builds slides in parallel",
-          "summary": "Decks come together faster with several slides built at once.",
-          "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
-        },
-        {
-          "title": "Salesforce in Claude is generally available",
-          "summary": "Team and Enterprise can now use Salesforce inside Claude.",
-          "url": "https://claude.com/resources/articles/salesforce-in-claude"
+          "title": "Claude for Outlook is generally available",
+          "summary": "Outlook add-in is out on paid plans, with better Word and PowerPoint.",
+          "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
         },
         {
           "title": "Sign in to plugins with your Claude account",
@@ -137,34 +127,14 @@
           "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
         },
         {
-          "title": "Claude profiles now on Max plans",
-          "summary": "Max subscribers can make a profile and share artifacts on it.",
-          "url": "https://claude.com/changelog/claude-profiles-on-max-plans"
+          "title": "Claude for PowerPoint builds slides in parallel",
+          "summary": "Decks come together faster with several slides built at once.",
+          "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
         },
         {
-          "title": "Move chats into projects",
-          "summary": "Beta: send your own chats into private projects from the menu.",
-          "url": "https://claude.com/changelog/move-chats-into-projects"
-        },
-        {
-          "title": "Ask Claude for a Home Screen widget",
-          "summary": "Beta on iPhone, iPad and Android for Pro, Max and Ultra.",
-          "url": "https://claude.com/changelog/home-screen-widgets-from-claude"
-        },
-        {
-          "title": "VS Code extension reads your terminal and tabs",
-          "summary": "Ask why a build failed without pasting the error.",
-          "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
-        },
-        {
-          "title": "Claude Design is built into Claude",
-          "summary": "Start designs in any chat; the standalone design site is closed.",
-          "url": "https://claude.com/changelog/claude-design-built-into-claude"
-        },
-        {
-          "title": "Voice conversations arrive in Claude Code",
-          "summary": "Talk to Claude in web and desktop sessions; beta on paid plans.",
-          "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+          "title": "MCP tunnels generally available on Enterprise",
+          "summary": "Connect Claude to private-network tools without opening firewall ports.",
+          "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available"
         }
       ]
     }
