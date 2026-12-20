@@ -2,6 +2,13 @@
   "feed/events": {
     "runs": [
       {
+        "title": "Mt. Ulap Day Hike (Baguio/La Trinidad pick-up)",
+        "date": "Dec 24 (listing text says Dec 31)",
+        "place": "Mt. Ulap, Itogon, Benguet",
+        "note": "Day hike; confirm date on the page",
+        "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
+      },
+      {
         "title": "Mt. Kotkot x Mt. Bukaw",
         "date": "Dec 28, 9 PM",
         "place": "Itogon, Benguet",
@@ -51,7 +58,7 @@
         "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
       }
     ],
-    "updated": "Dec 20",
+    "updated": "Dec 21",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -72,37 +79,37 @@
   "feed/news": {
     "items": [
       {
-        "title": "Sheets, Whiteboards, Motion and Data now generally available",
-        "summary": "These Claude tools are out of beta for everyone.",
-        "url": "https://support.anthropic.com/en/articles/12138966-release-notes"
+        "title": "Also shipped this week: December 14–18",
+        "summary": "Claude Code fullscreen selection, VS Code fixes, gateway sign-in and more.",
+        "url": "https://claude.com/changelog/also-shipped-december-14-2026"
       },
       {
-        "title": "Quick write dictation and live translation",
-        "summary": "Dictate into any app; two people can talk across languages.",
-        "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/"
+        "title": "Transfer files with connectors",
+        "summary": "Claude can send files to connected apps and save files from them.",
+        "url": "https://claude.com/changelog/files-now-work-with-connectors"
       },
       {
-        "title": "Zero data retention with Enterprise Frontier Safeguards",
-        "summary": "Beta: companies can offer no-storage Claude with automated safety checks.",
-        "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+        "title": "Saved logins for Claude's browser tasks",
+        "summary": "Save a login once; Claude's cloud browser signs in next time.",
+        "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
       },
       {
-        "title": "Sign in to plugins with your Claude account",
-        "summary": "Beta: log into supported plugins using your Claude account.",
-        "url": "https://claude.com/changelog/sign-in-with-claude-is-now-available"
+        "title": "Skills from MCP servers are now generally available",
+        "summary": "Skills bundled with MCP tools are on by default for paid plans.",
+        "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
       },
       {
-        "title": "Claude for Outlook is generally available",
-        "summary": "Outlook add-in is out on paid plans, with better Word and PowerPoint.",
-        "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
+        "title": "Auto mode changes on February 16, 2027",
+        "summary": "Update Claude apps and check gateways before then to keep auto mode.",
+        "url": "https://claude.com/changelog/auto-mode-changes-february-16"
       },
       {
-        "title": "Claude for PowerPoint builds slides in parallel",
-        "summary": "Decks come together faster with several slides built at once.",
-        "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
+        "title": "Privacy mode for Personal Finance",
+        "summary": "Open Personal Finance without showing balances to people nearby.",
+        "url": "https://claude.com/changelog/personal-finance-privacy-mode"
       }
     ],
-    "updated": "Dec 20",
+    "updated": "Dec 21",
     "weekly": {
       "label": "Week of Dec 14",
       "items": [
@@ -135,6 +142,36 @@
           "title": "MCP tunnels generally available on Enterprise",
           "summary": "Connect Claude to private-network tools without opening firewall ports.",
           "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available"
+        },
+        {
+          "title": "Also shipped this week: December 14–18",
+          "summary": "Claude Code fullscreen selection, VS Code fixes, gateway sign-in and more.",
+          "url": "https://claude.com/changelog/also-shipped-december-14-2026"
+        },
+        {
+          "title": "Transfer files with connectors",
+          "summary": "Claude can send files to connected apps and save files from them.",
+          "url": "https://claude.com/changelog/files-now-work-with-connectors"
+        },
+        {
+          "title": "Saved logins for Claude's browser tasks",
+          "summary": "Save a login once; Claude's cloud browser signs in next time.",
+          "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+        },
+        {
+          "title": "Skills from MCP servers are now generally available",
+          "summary": "Skills bundled with MCP tools are on by default for paid plans.",
+          "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+        },
+        {
+          "title": "Auto mode changes on February 16, 2027",
+          "summary": "Update Claude apps and check gateways before then to keep auto mode.",
+          "url": "https://claude.com/changelog/auto-mode-changes-february-16"
+        },
+        {
+          "title": "Privacy mode for Personal Finance",
+          "summary": "Open Personal Finance without showing balances to people nearby.",
+          "url": "https://claude.com/changelog/personal-finance-privacy-mode"
         }
       ]
     }
