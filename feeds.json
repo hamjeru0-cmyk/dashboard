@@ -58,7 +58,7 @@
         "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
       }
     ],
-    "updated": "Dec 21",
+    "updated": "Dec 22",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -79,6 +79,21 @@
   "feed/news": {
     "items": [
       {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
+        "summary": "New models arrive at the same API prices as before.",
+        "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+      },
+      {
+        "title": "Claude 3D Builds in beta",
+        "summary": "Design and export 3D-printable models from a chat prompt.",
+        "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+      },
+      {
+        "title": "Usage limits doubled on paid plans",
+        "summary": "Higher limits on paid plans through January 3, 2027.",
+        "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+      },
+      {
         "title": "Also shipped this week: December 14–18",
         "summary": "Claude Code fullscreen selection, VS Code fixes, gateway sign-in and more.",
         "url": "https://claude.com/changelog/also-shipped-december-14-2026"
@@ -92,42 +107,12 @@
         "title": "Saved logins for Claude's browser tasks",
         "summary": "Save a login once; Claude's cloud browser signs in next time.",
         "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
-      },
-      {
-        "title": "Skills from MCP servers are now generally available",
-        "summary": "Skills bundled with MCP tools are on by default for paid plans.",
-        "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
-      },
-      {
-        "title": "Auto mode changes on February 16, 2027",
-        "summary": "Update Claude apps and check gateways before then to keep auto mode.",
-        "url": "https://claude.com/changelog/auto-mode-changes-february-16"
-      },
-      {
-        "title": "Privacy mode for Personal Finance",
-        "summary": "Open Personal Finance without showing balances to people nearby.",
-        "url": "https://claude.com/changelog/personal-finance-privacy-mode"
       }
     ],
-    "updated": "Dec 21",
+    "updated": "Dec 22",
     "weekly": {
       "label": "Week of Dec 14",
       "items": [
-        {
-          "title": "Sheets, Whiteboards, Motion and Data now generally available",
-          "summary": "These Claude tools are out of beta for everyone.",
-          "url": "https://support.anthropic.com/en/articles/12138966-release-notes"
-        },
-        {
-          "title": "Quick write dictation and live translation",
-          "summary": "Dictate into any app; two people can talk across languages.",
-          "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/"
-        },
-        {
-          "title": "Claude for Outlook is generally available",
-          "summary": "Outlook add-in is out on paid plans, with better Word and PowerPoint.",
-          "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise"
-        },
         {
           "title": "Sign in to plugins with your Claude account",
           "summary": "Beta: log into supported plugins using your Claude account.",
@@ -172,6 +157,21 @@
           "title": "Privacy mode for Personal Finance",
           "summary": "Open Personal Finance without showing balances to people nearby.",
           "url": "https://claude.com/changelog/personal-finance-privacy-mode"
+        },
+        {
+          "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
+          "summary": "New models arrive at the same API prices as before.",
+          "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+        },
+        {
+          "title": "Claude 3D Builds in beta",
+          "summary": "Design and export 3D-printable models from a chat prompt.",
+          "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+        },
+        {
+          "title": "Usage limits doubled on paid plans",
+          "summary": "Higher limits on paid plans through January 3, 2027.",
+          "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
         }
       ]
     }
