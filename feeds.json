@@ -58,7 +58,7 @@
     "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
    }
   ],
-  "updated": "Dec 23",
+  "updated": "Dec 24",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -79,65 +79,40 @@
  "feed/news": {
   "items": [
    {
-    "title": "Claude 3D Builds in beta",
-    "summary": "Turn descriptions or sketches into editable 3D designs on paid plans.",
-    "url": "https://claude.com/resources/articles/claude-3d-builds"
+    "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
+    "summary": "Both models are generally available for coding and professional work.",
+    "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
    },
    {
-    "title": "Academy enrollments in the Admin API",
-    "summary": "Enterprise admins can read members' course enrollments and status.",
-    "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api"
+    "title": "Projects can now message each other",
+    "summary": "One project can send messages to your other projects (beta).",
+    "url": "https://claude.com/changelog/projects-can-message-each-other"
    },
    {
-    "title": "Also shipped this week: December 14–18",
-    "summary": "Claude Code fullscreen selection, VS Code fixes, gateway sign-in and more.",
-    "url": "https://claude.com/changelog/also-shipped-december-14-2026"
+    "title": "Choose model and effort in Claude Duet",
+    "summary": "Pro, Max and Ultra users can now pick Duet's model and effort.",
+    "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
    },
    {
-    "title": "Skills from MCP servers are now generally available",
-    "summary": "MCP-delivered skills leave beta, on by default for paid plans.",
-    "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
+    "title": "Better time estimates in Opus 5.6 and Sonnet 5.6",
+    "summary": "Both models now estimate how long their own work will take.",
+    "url": "https://claude.com/changelog/better-time-estimates"
    },
    {
-    "title": "Privacy mode for Personal Finance",
-    "summary": "Hide balances in the beta feature; reveal with device authentication.",
-    "url": "https://claude.com/changelog/personal-finance-privacy-mode"
+    "title": "Claude 3D Builds now in beta",
+    "summary": "Describe a part and Claude designs a 3D model you can refine.",
+    "url": "https://claude.com/changelog/design-3d-parts-in-claude"
    },
    {
-    "title": "Saved logins for Claude's browser tasks",
-    "summary": "Save a login once; Claude's cloud browser signs in next time.",
-    "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+    "title": "Thinking is always on in Sonnet 5.6",
+    "summary": "Sonnet 5.6 always thinks first; API requests skipping thinking need updating.",
+    "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
    }
   ],
-  "updated": "Dec 23",
+  "updated": "Dec 24",
   "weekly": {
    "label": "Week of Dec 14",
    "items": [
-    {
-     "title": "Claude for PowerPoint builds slides in parallel",
-     "summary": "Decks come together faster with several slides built at once.",
-     "url": "https://claude.com/changelog/claude-for-powerpoint-parallel-slides"
-    },
-    {
-     "title": "MCP tunnels generally available on Enterprise",
-     "summary": "Connect Claude to private-network tools without opening firewall ports.",
-     "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available"
-    },
-    {
-     "title": "Also shipped this week: December 14–18",
-     "summary": "Claude Code fullscreen selection, VS Code fixes, gateway sign-in and more.",
-     "url": "https://claude.com/changelog/also-shipped-december-14-2026"
-    },
-    {
-     "title": "Transfer files with connectors",
-     "summary": "Claude can send files to connected apps and save files from them.",
-     "url": "https://claude.com/changelog/files-now-work-with-connectors"
-    },
-    {
-     "title": "Saved logins for Claude's browser tasks",
-     "summary": "Save a login once; Claude's cloud browser signs in next time.",
-     "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
-    },
     {
      "title": "Skills from MCP servers are now generally available",
      "summary": "Skills bundled with MCP tools are on by default for paid plans.",
@@ -172,6 +147,31 @@
      "title": "Academy enrollments in the Admin API",
      "summary": "Enterprise admins can read members' course enrollments and status.",
      "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api"
+    },
+    {
+     "title": "Projects can now message each other",
+     "summary": "One project can send messages to your other projects (beta).",
+     "url": "https://claude.com/changelog/projects-can-message-each-other"
+    },
+    {
+     "title": "Choose model and effort in Claude Duet",
+     "summary": "Pro, Max and Ultra users can now pick Duet's model and effort.",
+     "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+    },
+    {
+     "title": "Better time estimates in Opus 5.6 and Sonnet 5.6",
+     "summary": "Both models now estimate how long their own work will take.",
+     "url": "https://claude.com/changelog/better-time-estimates"
+    },
+    {
+     "title": "Claude 3D Builds now in beta",
+     "summary": "Describe a part and Claude designs a 3D model you can refine.",
+     "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+    },
+    {
+     "title": "Thinking is always on in Sonnet 5.6",
+     "summary": "Sonnet 5.6 always thinks first; API requests skipping thinking need updating.",
+     "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
     }
    ]
   }
