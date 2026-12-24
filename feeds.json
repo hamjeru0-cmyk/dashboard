@@ -58,7 +58,7 @@
     "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
    }
   ],
-  "updated": "Dec 24",
+  "updated": "Dec 25",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -79,37 +79,37 @@
  "feed/news": {
   "items": [
    {
-    "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
-    "summary": "Both models are generally available for coding and professional work.",
-    "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
-   },
-   {
     "title": "Projects can now message each other",
     "summary": "One project can send messages to your other projects (beta).",
     "url": "https://claude.com/changelog/projects-can-message-each-other"
    },
    {
     "title": "Choose model and effort in Claude Duet",
-    "summary": "Pro, Max and Ultra users can now pick Duet's model and effort.",
+    "summary": "Duet users can now pick the model and effort level.",
     "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
    },
    {
     "title": "Better time estimates in Opus 5.6 and Sonnet 5.6",
-    "summary": "Both models now estimate how long their own work will take.",
+    "summary": "Both models now predict how long their own work takes.",
     "url": "https://claude.com/changelog/better-time-estimates"
    },
    {
     "title": "Claude 3D Builds now in beta",
-    "summary": "Describe a part and Claude designs a 3D model you can refine.",
+    "summary": "Describe a part and Claude designs a 3D model to refine.",
     "url": "https://claude.com/changelog/design-3d-parts-in-claude"
    },
    {
-    "title": "Thinking is always on in Sonnet 5.6",
-    "summary": "Sonnet 5.6 always thinks first; API requests skipping thinking need updating.",
-    "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+    "title": "Claude Code advisor turns off in January",
+    "summary": "From Jan 5, 2027 the experimental advisor is off by default.",
+    "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
+   },
+   {
+    "title": "Transfer files with connectors",
+    "summary": "Claude can send and save files with connected apps; now generally available.",
+    "url": "https://claude.com/changelog/files-now-work-with-connectors"
    }
   ],
-  "updated": "Dec 24",
+  "updated": "Dec 25",
   "weekly": {
    "label": "Week of Dec 14",
    "items": [
