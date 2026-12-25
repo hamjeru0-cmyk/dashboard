@@ -3,9 +3,9 @@
   "runs": [
    {
     "title": "Mt. Ulap Day Hike (Baguio/La Trinidad pick-up)",
-    "date": "Dec 24 (listing text says Dec 31)",
+    "date": "Dec 31",
     "place": "Mt. Ulap, Itogon, Benguet",
-    "note": "Day hike; confirm date on the page",
+    "note": "Day hike with free solo drone shots; confirm on the page",
     "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
    },
    {
@@ -58,7 +58,7 @@
     "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
    }
   ],
-  "updated": "Dec 25",
+  "updated": "Dec 26",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -84,14 +84,9 @@
     "url": "https://claude.com/changelog/projects-can-message-each-other"
    },
    {
-    "title": "Choose model and effort in Claude Duet",
-    "summary": "Duet users can now pick the model and effort level.",
-    "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
-   },
-   {
-    "title": "Better time estimates in Opus 5.6 and Sonnet 5.6",
-    "summary": "Both models now predict how long their own work takes.",
-    "url": "https://claude.com/changelog/better-time-estimates"
+    "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
+    "summary": "New models for coding, analysis and visual work, same API prices.",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
    },
    {
     "title": "Claude 3D Builds now in beta",
@@ -99,35 +94,25 @@
     "url": "https://claude.com/changelog/design-3d-parts-in-claude"
    },
    {
+    "title": "Choose model and effort in Claude Duet",
+    "summary": "Duet users can now pick the model and effort level.",
+    "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
+   },
+   {
+    "title": "Updating Claude's constitution",
+    "summary": "A revised document on the character and behavior Anthropic aims for.",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+   },
+   {
     "title": "Claude Code advisor turns off in January",
     "summary": "From Jan 5, 2027 the experimental advisor is off by default.",
     "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
-   },
-   {
-    "title": "Transfer files with connectors",
-    "summary": "Claude can send and save files with connected apps; now generally available.",
-    "url": "https://claude.com/changelog/files-now-work-with-connectors"
    }
   ],
-  "updated": "Dec 25",
+  "updated": "Dec 26",
   "weekly": {
    "label": "Week of Dec 14",
    "items": [
-    {
-     "title": "Skills from MCP servers are now generally available",
-     "summary": "Skills bundled with MCP tools are on by default for paid plans.",
-     "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
-    },
-    {
-     "title": "Auto mode changes on February 16, 2027",
-     "summary": "Update Claude apps and check gateways before then to keep auto mode.",
-     "url": "https://claude.com/changelog/auto-mode-changes-february-16"
-    },
-    {
-     "title": "Privacy mode for Personal Finance",
-     "summary": "Open Personal Finance without showing balances to people nearby.",
-     "url": "https://claude.com/changelog/personal-finance-privacy-mode"
-    },
     {
      "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
      "summary": "New models arrive at the same API prices as before.",
@@ -172,6 +157,21 @@
      "title": "Thinking is always on in Sonnet 5.6",
      "summary": "Sonnet 5.6 always thinks first; API requests skipping thinking need updating.",
      "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+    },
+    {
+     "title": "Updating Claude's constitution",
+     "summary": "A revised document on the character and behavior Anthropic aims for.",
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    },
+    {
+     "title": "Claude Code advisor turns off in January",
+     "summary": "From Jan 5, 2027 the experimental advisor is off by default.",
+     "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
+    },
+    {
+     "title": "Piloting a speed limit on AI self-improvement",
+     "summary": "Anthropic held a new model out of AI research work for 14 days.",
+     "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
     }
    ]
   }
