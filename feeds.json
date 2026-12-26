@@ -58,7 +58,7 @@
     "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
    }
   ],
-  "updated": "Dec 26",
+  "updated": "Dec 27",
   "workshops": [
    {
     "date": "No schedule posted yet",
@@ -99,39 +99,39 @@
     "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
    },
    {
+    "title": "Piloting a speed limit on AI self-improvement",
+    "summary": "Anthropic held a new model out of AI research work for 14 days.",
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+   },
+   {
     "title": "Updating Claude's constitution",
     "summary": "A revised document on the character and behavior Anthropic aims for.",
     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-   },
-   {
-    "title": "Claude Code advisor turns off in January",
-    "summary": "From Jan 5, 2027 the experimental advisor is off by default.",
-    "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
    }
   ],
-  "updated": "Dec 26",
+  "updated": "Dec 27",
   "weekly": {
-   "label": "Week of Dec 14",
+   "label": "Week of Dec 21",
    "items": [
     {
      "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
      "summary": "New models arrive at the same API prices as before.",
-     "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     },
     {
      "title": "Claude 3D Builds in beta",
      "summary": "Design and export 3D-printable models from a chat prompt.",
-     "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+     "url": "https://claude.com/changelog/design-3d-parts-in-claude"
     },
     {
-     "title": "Usage limits doubled on paid plans",
-     "summary": "Higher limits on paid plans through January 3, 2027.",
-     "url": "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution"
+     "title": "Updating Claude's constitution",
+     "summary": "A revised document on the character and behavior Anthropic aims for.",
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
     },
     {
-     "title": "Academy enrollments in the Admin API",
-     "summary": "Enterprise admins can read members' course enrollments and status.",
-     "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api"
+     "title": "Piloting a speed limit on AI self-improvement",
+     "summary": "Anthropic held a new model out of AI research work for 14 days.",
+     "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
     },
     {
      "title": "Projects can now message each other",
@@ -140,38 +140,8 @@
     },
     {
      "title": "Choose model and effort in Claude Duet",
-     "summary": "Pro, Max and Ultra users can now pick Duet's model and effort.",
+     "summary": "Duet users can now pick the model and effort level.",
      "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
-    },
-    {
-     "title": "Better time estimates in Opus 5.6 and Sonnet 5.6",
-     "summary": "Both models now estimate how long their own work will take.",
-     "url": "https://claude.com/changelog/better-time-estimates"
-    },
-    {
-     "title": "Claude 3D Builds now in beta",
-     "summary": "Describe a part and Claude designs a 3D model you can refine.",
-     "url": "https://claude.com/changelog/design-3d-parts-in-claude"
-    },
-    {
-     "title": "Thinking is always on in Sonnet 5.6",
-     "summary": "Sonnet 5.6 always thinks first; API requests skipping thinking need updating.",
-     "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
-    },
-    {
-     "title": "Updating Claude's constitution",
-     "summary": "A revised document on the character and behavior Anthropic aims for.",
-     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
-    },
-    {
-     "title": "Claude Code advisor turns off in January",
-     "summary": "From Jan 5, 2027 the experimental advisor is off by default.",
-     "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
-    },
-    {
-     "title": "Piloting a speed limit on AI self-improvement",
-     "summary": "Anthropic held a new model out of AI research work for 14 days.",
-     "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
     }
    ]
   }
