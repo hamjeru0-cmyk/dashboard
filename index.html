@@ -1406,8 +1406,6 @@ select.pick option{color:#000}
     chicken:{n:"Chicken breast fillet",u:"g",pr:.26,g:"Meat & fish"},
     thigh:{n:"Chicken thigh or leg (skinless)",u:"g",pr:.20,g:"Meat & fish"},
     beef:{n:"Lean ground beef",u:"g",pr:.42,g:"Meat & fish"},
-    bangus:{n:"Bangus",u:"g",pr:.22,g:"Meat & fish"},
-    tilapia:{n:"Tilapia",u:"g",pr:.15,g:"Meat & fish"},
     tuna:{n:"Tuna in water (155 g can)",u:"can",pr:40,g:"Meat & fish"},
     egg:{n:"Eggs",u:"pc",pr:9,g:"Eggs, tokwa & dairy"},
     tokwa:{n:"Tokwa (firm tofu)",u:"block",pr:20,g:"Eggs, tokwa & dairy"},
@@ -1425,16 +1423,12 @@ select.pick option{color:#000}
     cabbage:{n:"Cabbage",u:"g",pr:.06,g:"Fruit & veg"},
     carrot:{n:"Carrots",u:"g",pr:.08,g:"Fruit & veg"},
     lettuce:{n:"Lettuce",u:"g",pr:.15,g:"Fruit & veg"},
-    talong:{n:"Talong",u:"g",pr:.08,g:"Fruit & veg"},
-    sitaw:{n:"Sitaw",u:"g",pr:.08,g:"Fruit & veg"},
-    kangkong:{n:"Kangkong",u:"bundle",pr:20,g:"Fruit & veg"},
     malunggay:{n:"Malunggay",u:"bundle",pr:10,g:"Fruit & veg"},
     tomato:{n:"Tomatoes",u:"g",pr:.08,g:"Fruit & veg"},
     onion:{n:"Onions",u:"g",pr:.15,g:"Fruit & veg"},
     garlic:{n:"Garlic",u:"g",pr:.18,g:"Fruit & veg"},
     ginger:{n:"Ginger",u:"g",pr:.15,g:"Fruit & veg"},
     calamansi:{n:"Calamansi",u:"g",pr:.10,g:"Fruit & veg"},
-    sinigang:{n:"Sinigang mix",u:"pack",pr:25,g:"Pantry"}
   };
   // per serving: kcal, protein (p) and carbs (c) in grams; fat is worked out from the rest
   const MEALS=[
@@ -1446,8 +1440,6 @@ select.pick option{color:#000}
     {id:"m2",s:"m",n:"Chicken adobo with sayote and rice",kcal:515,p:35,c:52,ing:{thigh:150,sayote:100,garlic:10,rice:60},tip:"Tastes better on day 2"},
     {id:"m3",s:"m",n:"Tinolang manok with rice",kcal:475,p:35,c:54,ing:{thigh:150,sayote:150,malunggay:.5,ginger:10,rice:60}},
     {id:"m4",s:"m",n:"Ginisang monggo with chicken and rice",kcal:500,p:36,c:75,ing:{monggo:60,chicken:60,malunggay:.5,garlic:5,onion:20,rice:45},tip:"Freezes well in the molds"},
-    {id:"m5",s:"m",n:"Sinigang na bangus with rice",kcal:525,p:41,c:55,ing:{bangus:180,kangkong:.5,sitaw:50,tomato:60,sinigang:.5,rice:60}},
-    {id:"m6",s:"m",n:"Inihaw na tilapia, ensaladang talong, rice",kcal:405,p:31,c:58,ing:{tilapia:200,talong:150,tomato:50,onion:20,rice:60}},
     {id:"m7",s:"m",n:"Beef giniling wraps in lumpia wrappers",kcal:440,p:28,c:40,ing:{beef:120,potato:80,carrot:50,sayote:60,lumpia:3},tip:"Bread swap: wrappers instead of bread"},
     {id:"m8",s:"m",n:"Beef and oat patties on high fiber bread",kcal:420,p:30,c:40,ing:{beef:100,oats:20,bread:2,lettuce:30,tomato:40},tip:"Oats give the patty a bready bite"},
     {id:"m9",s:"m",n:"Tuna, egg and pechay stir-fry with rice",kcal:475,p:38,c:50,ing:{tuna:1,egg:1,pechay:150,garlic:5,rice:60}},
@@ -1467,10 +1459,10 @@ select.pick option{color:#000}
   const DNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   // starting week (used until you pick your own meals)
   const DEFAULT_MENU={
-    sun:{b:"b2",l:"m1",d:"m5",s:"s4"}, mon:{b:"b1",l:"m1",d:"m3",s:"s1"},
+    sun:{b:"b2",l:"m1",d:"m10",s:"s4"}, mon:{b:"b1",l:"m1",d:"m3",s:"s1"},
     tue:{b:"b3",l:"m2",d:"m8",s:"s3"}, wed:{b:"b4",l:"m4",d:"m11",s:"s1"},
     thu:{b:"b1",l:"m2",d:"m9",s:"s5"}, fri:{b:"b3",l:"m10",d:"m7",s:"s3"},
-    sat:{b:"b2",l:"m4",d:"m6",s:"s2"}
+    sat:{b:"b2",l:"m4",d:"m3",s:"s2"}
   };
   const SWAPS=[
     ["Lettuce or pechay leaf cups","about 5 kcal a leaf"],
