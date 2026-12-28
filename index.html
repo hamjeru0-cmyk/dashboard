@@ -1423,6 +1423,7 @@ select.pick option{color:#000}
     potato:{n:"Potato",u:"g",pr:.08,g:"Fruit & veg"},
     sayote:{n:"Sayote",u:"g",pr:.04,g:"Fruit & veg"},
     pechay:{n:"Pechay",u:"g",pr:.06,g:"Fruit & veg"},
+    zucchini:{n:"Zucchini",u:"g",pr:.12,g:"Fruit & veg"},
     broccoli:{n:"Broccoli",u:"g",pr:.15,g:"Fruit & veg"},
     bellpepper:{n:"Bell pepper",u:"g",pr:.20,g:"Fruit & veg"},
     cabbage:{n:"Cabbage",u:"g",pr:.06,g:"Fruit & veg"},
@@ -1434,8 +1435,6 @@ select.pick option{color:#000}
     garlic:{n:"Garlic",u:"g",pr:.18,g:"Fruit & veg"},
     ginger:{n:"Ginger",u:"g",pr:.15,g:"Fruit & veg"},
     calamansi:{n:"Calamansi",u:"g",pr:.10,g:"Fruit & veg"},
-    bihon:{n:"Bihon noodles",u:"g",pr:.10,g:"Rice, grains & bread"},
-    canton:{n:"Canton noodles",u:"g",pr:.12,g:"Rice, grains & bread"},
     pasta:{n:"Pasta",u:"g",pr:.10,g:"Rice, grains & bread"},
     butter:{n:"Butter",u:"g",pr:1.1,g:"Eggs, tokwa & dairy"},
     cheese:{n:"Cheese slices",u:"slice",pr:10,g:"Eggs, tokwa & dairy"},
@@ -1466,8 +1465,8 @@ select.pick option{color:#000}
     {id:"m12",s:"m",n:"Beef and broccoli stir-fry with rice",kcal:565,p:38,c:60,ing:{beef:150,broccoli:150,garlic:8,rice:60},tip:"Wok dish, savory soy-garlic sauce"},
     {id:"m13",s:"m",n:"Garlic-pepper beef stir-fry with rice",kcal:565,p:36,c:58,ing:{beef:150,onion:50,bellpepper:80,garlic:10,rice:60},tip:"Wok dish, black pepper and garlic"},
     {id:"m14",s:"m",n:"Beef and pechay stir-fry with rice",kcal:535,p:35,c:52,ing:{beef:150,pechay:150,garlic:8,ginger:8,rice:60},tip:"Wok dish, quick weeknight"},
-    {id:"m15",s:"m",n:"Pancit bihon with chicken and vegetables",kcal:470,p:41,c:55,ing:{bihon:60,chicken:120,cabbage:80,carrot:40,garlic:5,onion:30},tip:"Noodles, savory soy-calamansi"},
-    {id:"m16",s:"m",n:"Garlic butter beef canton noodles",kcal:560,p:33,c:52,ing:{canton:70,beef:120,pechay:100,garlic:10,butter:10},tip:"Noodles · 10 g butter"},
+    {id:"m15",s:"m",n:"Sayote noodle pancit with chicken",kcal:330,p:39,c:25,ing:{sayote:250,chicken:120,cabbage:80,carrot:40,garlic:5,onion:30,calamansi:10},tip:"Low-calorie noodles: spiralized sayote, savory soy-calamansi"},
+    {id:"m16",s:"m",n:"Garlic butter beef with zucchini noodles",kcal:360,p:28,c:14,ing:{zucchini:250,beef:120,pechay:100,garlic:10,butter:10},tip:"Low-calorie noodles: zucchini · 10 g butter"},
     {id:"m17",s:"m",n:"Lazy chicken curry with a sauce mix, with rice",kcal:600,p:50,c:70,ing:{chicken:150,curry:.25,potato:80,carrot:40,rice:60},tip:"Lazy day: one pan, a curry mix"},
     {id:"m18",s:"m",n:"Lazy tuna tomato pasta with cheese",kcal:480,p:41,c:58,ing:{pasta:70,tuna:1,tomsauce:.5,cheese:1,onion:20,garlic:5},tip:"Lazy day: canned tuna, a sauce pouch, one 20 g cheese slice"},
     {id:"m19",s:"m",n:"Lazy chicken adobo with an adobo mix, with rice",kcal:515,p:33,c:50,ing:{thigh:150,adobomix:.5,garlic:5,rice:60},tip:"Lazy day: savory adobo mix pack"},
@@ -1497,8 +1496,8 @@ select.pick option{color:#000}
     m12:["Slice the beef thin against the grain, season with soy sauce and pepper.","Blanch the broccoli 1 minute.","Sear the beef in a very hot wok in small batches, then set aside.","Fry garlic, add broccoli and beef, a splash of soy sauce and water, toss and serve with rice."],
     m13:["Slice the beef thin, season with lots of black pepper and a little soy sauce.","Sear in a very hot wok, then set aside.","Stir-fry garlic, onion and bell pepper 2 minutes.","Return the beef, add more cracked pepper, toss and serve with rice."],
     m14:["Slice the beef thin and season.","Sear the beef in the wok with garlic and ginger, then set aside.","Stir-fry the pechay stems, then the leaves.","Return the beef, season with soy sauce and pepper, serve with rice."],
-    m15:["Soak the bihon in water 10 minutes, then drain.","Saute garlic and onion, add sliced chicken and cook through.","Add cabbage, carrot and a cup of water with soy sauce.","Add the noodles, toss until the liquid is absorbed. Squeeze calamansi on top."],
-    m16:["Boil the canton noodles 3 minutes and drain.","Sear thin-sliced beef in the wok, then set aside.","Melt the 10 g butter, fry the garlic, then add pechay.","Add noodles and beef, season with soy sauce and pepper, toss."],
+    m15:["Peel the sayote and cut it into long thin strips with a spiralizer, julienne peeler or knife.","Saute garlic and onion, add sliced chicken and cook through.","Add cabbage, carrot and a splash of soy sauce and water, cook 2 minutes.","Add the sayote noodles and toss 2 to 3 minutes so they stay a little crisp. Squeeze calamansi on top."],
+    m16:["Cut the zucchini into long thin strips with a spiralizer, julienne peeler or knife. Pat dry.","Sear thin-sliced beef in a very hot wok, then set aside.","Melt the 10 g butter, fry the garlic, then add pechay.","Add the zucchini noodles for 1 to 2 minutes, return the beef, season with soy sauce and pepper, toss."],
     m17:["Brown the chicken cubes in a pot.","Add potato, carrot and water as the curry mix says.","Stir in a quarter pack of the curry mix and simmer until thick.","Serve with rice. Freezes well in the molds."],
     m18:["Boil the pasta and drain.","Saute garlic and onion, add half a pouch of tomato sauce.","Add the drained tuna and simmer 3 minutes.","Toss with the pasta and tear the cheese slice on top."],
     m19:["Brown the chicken in a pot.","Add garlic, half a pack of the adobo mix and water as the pack says.","Simmer 25 minutes until tender and the sauce thickens.","Serve with rice."],
@@ -1517,6 +1516,7 @@ select.pick option{color:#000}
   const DKEY=["sun","mon","tue","wed","thu","fri","sat"];
   const DNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const SWAPS=[
+    ["Noodle add-on: sayote or zucchini noodles","250 g is about 45 kcal, swap it for rice (1 cup is about 215 kcal) in any dish"],
     ["Lettuce or pechay leaf cups","about 5 kcal a leaf"],
     ["Lumpia wrapper","about 35 kcal a sheet (est.)"],
     ["Rice paper wrapper","about 35 kcal a sheet (est.)"],
@@ -1646,7 +1646,7 @@ select.pick option{color:#000}
     h+='<div class="sub">Breakfast for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="b").map(m=>pickRow(m,P.b===m.id,'data-pb="'+m.id+'"')).join("");
     h+='<div class="sub">Snack for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="s").map(m=>pickRow(m,P.s===m.id,'data-ps="'+m.id+'"')).join("");
     h+='<div class="sub">A typical day with these picks</div>'+macHtml("Calories",day.kcal,TARGET.kcal," kcal")+macHtml("Protein",day.p,TARGET.p," g")+macHtml("Carbs",day.c,TARGET.c," g")+macHtml("Fat",day.f,TARGET.f," g");
-    h+='<div class="sub">Lighter bread swaps for beef</div>'+SWAPS.map(([a,b])=>'<div class="row"><div class="nm"><b>'+a+'</b><i>'+b+'</i></div></div>').join("");
+    h+='<div class="sub">Add-ons and lighter swaps</div>'+SWAPS.map(([a,b])=>'<div class="row"><div class="nm"><b>'+a+'</b><i>'+b+'</i></div></div>').join("");
     h+='<div class="note">Pita and 6.5 inch figure from FatSecret (USDA), high fiber bread from Eat This Much.</div></div></div>';
     const g=grocery(), gt=(PL.groc.week===weekStart()&&PL.groc.ids)||{};
     h+='<div class="col"><div class="ch">Shopping list for the week<span>about '+peso(g.cost)+' of '+peso(BUDGET_WEEK)+'</span></div>'+barHtml(g.cost,BUDGET_WEEK);
@@ -1742,6 +1742,7 @@ select.pick option{color:#000}
     const per=Object.entries(cur.ing).map(([k,q])=>ING[k].n+' '+(ING[k].u==="g"||ING[k].u==="ml"?Math.round(q)+' '+ING[k].u:(q<1?q.toFixed(2).replace(/0$/,''):q)+' '+ING[k].u+(q>1?'s':''))).join(" · ");
     h+='<div class="col" style="grid-column:span 2"><div class="ch">'+esc(cur.n)+'<span>'+cur.kcal+' kcal · '+cur.p+' g protein · '+cur.c+' g carbs · '+fatOf(cur)+' g fat</span></div><div class="sc">';
     h+='<div class="note" style="margin:0">One serving: '+esc(per)+(cur.tip?'. '+esc(cur.tip):'')+'</div>';
+    if(cur.s==="m"&&cur.ing.rice) h+='<div class="note">Add-on: swap the rice for 250 g sayote or zucchini noodles to save about 170 kcal.</div>';
     h+='<div class="sub">How to cook it</div>'+(STEPS[cur.id]||[]).map((t,i)=>'<div class="row"><span class="amt" style="min-width:18px">'+(i+1)+'</span><div class="nm">'+esc(t)+'</div></div>').join("");
     h+='<div class="sub">How I like it</div><textarea id="rec-note" data-note="'+cur.id+'" aria-label="How I like it" placeholder="Your own tweaks: more chili, less salt, cook time…" style="width:100%;min-height:80px;resize:vertical;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+esc((PL.notes.ids||{})[cur.id]||"")+'</textarea>';
     h+='</div></div>';
