@@ -1443,6 +1443,9 @@ select.pick option{color:#000}
     tomsauce:{n:"Tomato sauce pouch",u:"pack",pr:30,g:"Sauces"},
     adobomix:{n:"Adobo sauce mix",u:"pack",pr:20,g:"Sauces"},
     orange:{n:"Orange",u:"pc",pr:20,g:"Fruit & veg"},
+    sitaw:{n:"Sitaw",u:"g",pr:.08,g:"Fruit & veg"},
+    chili:{n:"Siling haba (long green chili)",u:"g",pr:.2,g:"Fruit & veg"},
+    coconut:{n:"Light coconut milk",u:"ml",pr:.2,g:"Sauces"},
     cornstarch:{n:"Cornstarch",u:"g",pr:.08,g:"Pantry"},
   };
   // per serving: kcal, protein (p) and carbs (c) in grams; fat is worked out from the rest
@@ -1469,6 +1472,7 @@ select.pick option{color:#000}
     {id:"m18",s:"m",n:"Lazy tuna tomato pasta with cheese",kcal:480,p:41,c:58,ing:{pasta:70,tuna:1,tomsauce:.5,cheese:1,onion:20,garlic:5},tip:"Lazy day: canned tuna, a sauce pouch, one 20 g cheese slice"},
     {id:"m19",s:"m",n:"Lazy chicken adobo with an adobo mix, with rice",kcal:515,p:33,c:50,ing:{thigh:150,adobomix:.5,garlic:5,rice:60},tip:"Lazy day: savory adobo mix pack"},
     {id:"m20",s:"m",n:"Lighter orange chicken, baked, with rice",kcal:590,p:47,c:68,ing:{chicken:150,cornstarch:10,orange:1,garlic:5,rice:60},tip:"Baked, not fried · 1 tsp honey in the sauce"},
+    {id:"m21",s:"m",n:"Beef Bicol Express with sitaw and rice",kcal:600,p:37,c:58,ing:{beef:150,coconut:80,sitaw:100,chili:30,garlic:8,onion:30,rice:60},tip:"Our version: lean beef, 80 ml light coconut milk, no shrimp paste"},
     {id:"s1",s:"s",n:"2 boiled eggs and a banana",kcal:240,p:13,c:27,ing:{egg:2,banana:1}},
     {id:"s2",s:"s",n:"Boiled kamote and an egg",kcal:270,p:8,c:45,ing:{kamote:150,egg:1},tip:"Carbs for long-run days"},
     {id:"s3",s:"s",n:"Tokwa with soy-vinegar dip",kcal:180,p:15,c:4,ing:{tokwa:.5}},
@@ -1499,6 +1503,7 @@ select.pick option{color:#000}
     m18:["Boil the pasta and drain.","Saute garlic and onion, add half a pouch of tomato sauce.","Add the drained tuna and simmer 3 minutes.","Toss with the pasta and tear the cheese slice on top."],
     m19:["Brown the chicken in a pot.","Add garlic, half a pack of the adobo mix and water as the pack says.","Simmer 25 minutes until tender and the sauce thickens.","Serve with rice."],
     m20:["Cube the chicken, season, and toss in the cornstarch.","Bake on a tray at 200°C for 18 to 20 minutes, turning once, instead of deep frying.","Simmer the orange juice and zest, soy sauce, garlic and 1 teaspoon honey until glossy.","Toss the chicken in the sauce and serve with rice."],
+    m21:["Slice the beef thin and season with salt and pepper.","Saute garlic and onion in the wok, then brown the beef.","Add the 80 ml light coconut milk and a splash of water, simmer 15 minutes until the beef is tender.","Add sitaw and sliced siling haba, cook 4 to 5 minutes until the sauce thickens. Season with soy sauce instead of shrimp paste, serve with rice."],
     s1:["Boil the eggs 9 minutes, cool and peel. Eat with the banana."],
     s2:["Boil or steam the kamote until soft, about 20 minutes.","Boil an egg alongside it."],
     s3:["Cube the tokwa and pan-fry with a little oil until golden.","Dip in soy sauce, vinegar, onion and chili."],
