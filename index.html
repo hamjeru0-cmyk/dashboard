@@ -280,7 +280,7 @@ body.offhome .backdrop,body.offhome .backdrop-tint{opacity:1}
 body.offhome .home>*:not(canvas){opacity:0;filter:blur(12px)}
 /* ===== planner (daily / weekly / monthly / quarterly) ===== */
 .pl-tabs{display:flex;gap:6px}
-.tab{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--mute);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;min-height:36px}
+.tab{background:transparent;border:1px solid rgba(255,255,255,.22);color:var(--mute);border-radius:999px;padding:6px 11px;font:inherit;font-size:14px;font-weight:600;min-height:36px}
 .tab.on{background:rgba(65,105,225,.6);border-color:rgba(190,210,255,.55);color:#fff}
 .pane{flex:1;min-height:0;display:none;gap:10px}
 .pane.on{display:grid}
@@ -335,6 +335,7 @@ select.pick option{color:#000}
 .addrow input,.addrow select{min-width:0;flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:7px 9px;font:inherit;font-size:16px}
 .addrow select option{color:#000}
 .x2{background:none;border:0;color:#8f9ccc;font-size:20px;padding:0 4px}
+#pl-r{grid-template-columns:repeat(3,minmax(0,1fr))}
 #pl-p{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
 #pl-c{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
 </style>
@@ -374,6 +375,7 @@ select.pick option{color:#000}
         <div class="pl-tabs" id="pl-tabs">
           <button class="tab" type="button" data-t="d">Daily</button>
           <button class="tab" type="button" data-t="w">Weekly</button>
+          <button class="tab" type="button" data-t="r">Recipes</button>
           <button class="tab" type="button" data-t="m">Monthly</button>
           <button class="tab" type="button" data-t="q">Quarterly</button>
           <button class="tab" type="button" data-t="c">Content</button>
@@ -382,6 +384,7 @@ select.pick option{color:#000}
       </div>
       <div class="pane" id="pl-d"></div>
       <div class="pane" id="pl-w"></div>
+      <div class="pane" id="pl-r"></div>
       <div class="pane" id="pl-m"></div>
       <div class="pane" id="pl-q"></div>
       <div class="pane" id="pl-c"></div>
@@ -1439,6 +1442,8 @@ select.pick option{color:#000}
     curry:{n:"Curry sauce mix",u:"pack",pr:35,g:"Sauces"},
     tomsauce:{n:"Tomato sauce pouch",u:"pack",pr:30,g:"Sauces"},
     adobomix:{n:"Adobo sauce mix",u:"pack",pr:20,g:"Sauces"},
+    orange:{n:"Orange",u:"pc",pr:20,g:"Fruit & veg"},
+    cornstarch:{n:"Cornstarch",u:"g",pr:.08,g:"Pantry"},
   };
   // per serving: kcal, protein (p) and carbs (c) in grams; fat is worked out from the rest
   const MEALS=[
@@ -1463,12 +1468,43 @@ select.pick option{color:#000}
     {id:"m17",s:"m",n:"Lazy chicken curry with a sauce mix, with rice",kcal:600,p:50,c:70,ing:{chicken:150,curry:.25,potato:80,carrot:40,rice:60},tip:"Lazy day: one pan, a curry mix"},
     {id:"m18",s:"m",n:"Lazy tuna tomato pasta with cheese",kcal:480,p:41,c:58,ing:{pasta:70,tuna:1,tomsauce:.5,cheese:1,onion:20,garlic:5},tip:"Lazy day: canned tuna, a sauce pouch, one 20 g cheese slice"},
     {id:"m19",s:"m",n:"Lazy chicken adobo with an adobo mix, with rice",kcal:515,p:33,c:50,ing:{thigh:150,adobomix:.5,garlic:5,rice:60},tip:"Lazy day: savory adobo mix pack"},
+    {id:"m20",s:"m",n:"Lighter orange chicken, baked, with rice",kcal:590,p:47,c:68,ing:{chicken:150,cornstarch:10,orange:1,garlic:5,rice:60},tip:"Baked, not fried · 1 tsp honey in the sauce"},
     {id:"s1",s:"s",n:"2 boiled eggs and a banana",kcal:240,p:13,c:27,ing:{egg:2,banana:1}},
     {id:"s2",s:"s",n:"Boiled kamote and an egg",kcal:270,p:8,c:45,ing:{kamote:150,egg:1},tip:"Carbs for long-run days"},
     {id:"s3",s:"s",n:"Tokwa with soy-vinegar dip",kcal:180,p:15,c:4,ing:{tokwa:.5}},
     {id:"s4",s:"s",n:"Milk and a banana after the run",kcal:250,p:8,c:37,ing:{milk:250,banana:1}},
     {id:"s5",s:"s",n:"Oat banana bites, baked in the molds",kcal:250,p:10,c:40,ing:{oats:40,banana:1,egg:1},tip:"Bake a tray on Sunday"}
   ];
+  // short cooking steps for each dish (2-burner stove, wok, oven, small rice cooker; molds for batch prep)
+  const STEPS={
+    b1:["Cook rice in the rice cooker, or reheat a portion from the molds.","Crumble the tokwa into a hot pan with a little oil, brown it 3 to 4 minutes.","Add onion and tomato, cook 2 minutes, then pour in the beaten eggs.","Stir gently until just set. Season with salt, pepper and a dash of soy sauce."],
+    b2:["The night before, mix the oats and milk in a jar and chill.","In the morning, slice the banana on top.","Boil the eggs 9 minutes, cool in water and peel."],
+    b3:["Cube the chicken, season with salt, pepper and half the garlic.","Fry the rest of the garlic in a little oil until golden, then add the rice and toss for garlic rice.","Sear the chicken in the wok 5 to 6 minutes until cooked through.","Fry the egg in the same pan and serve together."],
+    b4:["Toast the bread.","Beat 3 eggs with chopped pechay, salt and pepper.","Cook in a non-stick pan on low heat, fold, and serve with the toast."],
+    m1:["Boil or pan-sear the chicken until cooked, then chop it small.","Cube and pan-fry the tokwa until crisp.","Saute onion and chili, add the chicken and tokwa, then season with soy sauce, calamansi and pepper.","Serve with rice. Freeze extra portions in the 1-cup molds."],
+    m2:["Brown the chicken in the wok.","Add garlic, soy sauce, vinegar, bay leaf, peppercorns and a cup of water. Do not stir until it boils.","Simmer 25 minutes, add the sayote for the last 8 minutes.","Reduce the sauce and serve with rice."],
+    m3:["Saute ginger, garlic and onion in a pot.","Add the chicken, season with a little salt, and cook until it turns white.","Add water and simmer 20 minutes, then add sayote for 8 minutes.","Add malunggay at the end and serve with rice."],
+    m4:["Boil the monggo in water until soft, about 30 to 40 minutes.","In another pan, saute garlic and onion, then the chicken until cooked.","Add the monggo with its liquid, simmer 5 minutes, add malunggay.","Season and serve with rice. Freezes well in the molds."],
+    m7:["Brown the beef in the wok, drain any fat.","Add diced potato, carrot and sayote with a splash of water, cook until tender.","Season with soy sauce, salt and pepper.","Spoon into lumpia wrappers and roll, or bake the rolls in the oven for 10 minutes to crisp."],
+    m8:["Mix beef, oats, salt and pepper, then shape into 2 patties.","Pan-fry 4 minutes a side or bake 15 minutes in the oven.","Top with the cheese slice for the last minute.","Serve on toasted bread with lettuce and tomato."],
+    m9:["Drain the tuna.","Saute garlic in the wok, add the pechay stems, then the leaves.","Add the tuna and the beaten egg, stir until set.","Season with soy sauce and pepper, serve with rice."],
+    m10:["Slice the chicken thin and season.","Stir-fry in a very hot wok until cooked, then set aside.","Stir-fry cabbage and carrot 2 minutes, return the chicken.","Season with soy sauce and pepper, serve with rice."],
+    m11:["Make the sisig as in the chicken tofu sisig recipe.","Spoon it into lettuce cups instead of serving it with rice."],
+    m12:["Slice the beef thin against the grain, season with soy sauce and pepper.","Blanch the broccoli 1 minute.","Sear the beef in a very hot wok in small batches, then set aside.","Fry garlic, add broccoli and beef, a splash of soy sauce and water, toss and serve with rice."],
+    m13:["Slice the beef thin, season with lots of black pepper and a little soy sauce.","Sear in a very hot wok, then set aside.","Stir-fry garlic, onion and bell pepper 2 minutes.","Return the beef, add more cracked pepper, toss and serve with rice."],
+    m14:["Slice the beef thin and season.","Sear the beef in the wok with garlic and ginger, then set aside.","Stir-fry the pechay stems, then the leaves.","Return the beef, season with soy sauce and pepper, serve with rice."],
+    m15:["Soak the bihon in water 10 minutes, then drain.","Saute garlic and onion, add sliced chicken and cook through.","Add cabbage, carrot and a cup of water with soy sauce.","Add the noodles, toss until the liquid is absorbed. Squeeze calamansi on top."],
+    m16:["Boil the canton noodles 3 minutes and drain.","Sear thin-sliced beef in the wok, then set aside.","Melt the 10 g butter, fry the garlic, then add pechay.","Add noodles and beef, season with soy sauce and pepper, toss."],
+    m17:["Brown the chicken cubes in a pot.","Add potato, carrot and water as the curry mix says.","Stir in a quarter pack of the curry mix and simmer until thick.","Serve with rice. Freezes well in the molds."],
+    m18:["Boil the pasta and drain.","Saute garlic and onion, add half a pouch of tomato sauce.","Add the drained tuna and simmer 3 minutes.","Toss with the pasta and tear the cheese slice on top."],
+    m19:["Brown the chicken in a pot.","Add garlic, half a pack of the adobo mix and water as the pack says.","Simmer 25 minutes until tender and the sauce thickens.","Serve with rice."],
+    m20:["Cube the chicken, season, and toss in the cornstarch.","Bake on a tray at 200°C for 18 to 20 minutes, turning once, instead of deep frying.","Simmer the orange juice and zest, soy sauce, garlic and 1 teaspoon honey until glossy.","Toss the chicken in the sauce and serve with rice."],
+    s1:["Boil the eggs 9 minutes, cool and peel. Eat with the banana."],
+    s2:["Boil or steam the kamote until soft, about 20 minutes.","Boil an egg alongside it."],
+    s3:["Cube the tokwa and pan-fry with a little oil until golden.","Dip in soy sauce, vinegar, onion and chili."],
+    s4:["Pour a glass of milk and eat a banana after your run."],
+    s5:["Mash the bananas, mix in the oats and egg.","Spoon into the silicone molds.","Bake at 180°C for 18 to 20 minutes, cool, and keep in the fridge."]
+  };
   const MEAL=Object.fromEntries(MEALS.map(m=>[m.id,m]));
   const fatOf=m=>Math.max(0,Math.round((m.kcal-4*m.p-4*m.c)/9));
   const costOf=m=>Object.entries(m.ing).reduce((a,[k,q])=>a+q*ING[k].pr,0);
@@ -1529,12 +1565,13 @@ select.pick option{color:#000}
   const PL={
     checks:lsGet("pl-checks")||{ids:{}},
     week:lsGet("pl-week")||{weeks:{}},
+    notes:lsGet("pl-notes")||{ids:{}},
     eaten:lsGet("pl-eaten")||{date:"",slots:{}},
     groc:lsGet("pl-groc")||{ids:{}},
     extra:lsGet("pl-extra")||{items:{}},
     content:lsGet("pl-content")||{targets:{},posts:{},ideas:{}}
   };
-  let plTab=lsGet("pl-tab")||"d", jobs=null;
+  let plTab=lsGet("pl-tab")||"d", plRec=lsGet("pl-rec")||"m1", jobs=null;
   function plSave(k){
     PL[k].at=Date.now(); lsSet("pl-"+k,PL[k]);
     if(db){ try{ db.doc("plan/"+k).set(PL[k]); }catch(e){ toast("Saved on this phone only"); } }
@@ -1690,12 +1727,27 @@ select.pick option{color:#000}
   function privAdd(k){ const inp=$("pv-"+k); if(!inp) return; const v=inp.value.trim(); if(!v) return;
     PRIV.lists=PRIV.lists||{}; PRIV.lists[k]=PRIV.lists[k]||{}; PRIV.lists[k]["p"+Date.now()]={t:v,done:false};
     inp.value=""; inp.blur(); privSave(); toast("Saved on this phone"); renderPlanner(); }
+
+  function paneRecipes(){
+    const P=picks(), cur=MEAL[plRec]||MEALS[0], groups=[["m","Main dishes"],["b","Breakfasts"],["s","Snacks"]];
+    let h='<div class="col"><div class="ch">Recipes<span>'+MEALS.length+' dishes</span></div><div class="sc">';
+    h+=groups.map(([k,lab])=>'<div class="sub">'+lab+'</div>'+MEALS.filter(m=>m.s===k).map(m=>{ const on=m.id===cur.id, pk=P.m.includes(m.id)||P.b===m.id||P.s===m.id;
+      return '<div class="row'+(on?' done':'')+'"><button class="mini" type="button" data-rec="'+m.id+'" style="text-align:left;flex:1;border-radius:10px'+(on?';background:rgba(65,105,225,.55)':'')+'">'+esc(m.n)+(pk?' · this week':'')+'</button></div>'; }).join("")).join("");
+    h+='</div></div>';
+    const per=Object.entries(cur.ing).map(([k,q])=>ING[k].n+' '+(ING[k].u==="g"||ING[k].u==="ml"?Math.round(q)+' '+ING[k].u:(q<1?q.toFixed(2).replace(/0$/,''):q)+' '+ING[k].u+(q>1?'s':''))).join(" · ");
+    h+='<div class="col" style="grid-column:span 2"><div class="ch">'+esc(cur.n)+'<span>'+cur.kcal+' kcal · '+cur.p+' g protein · '+cur.c+' g carbs · '+fatOf(cur)+' g fat</span></div><div class="sc">';
+    h+='<div class="note" style="margin:0">One serving: '+esc(per)+(cur.tip?'. '+esc(cur.tip):'')+'</div>';
+    h+='<div class="sub">How to cook it</div>'+(STEPS[cur.id]||[]).map((t,i)=>'<div class="row"><span class="amt" style="min-width:18px">'+(i+1)+'</span><div class="nm">'+esc(t)+'</div></div>').join("");
+    h+='<div class="sub">How I like it</div><textarea id="rec-note" data-note="'+cur.id+'" aria-label="How I like it" placeholder="Your own tweaks: more chili, less salt, cook time…" style="width:100%;min-height:80px;resize:vertical;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+esc((PL.notes.ids||{})[cur.id]||"")+'</textarea>';
+    h+='</div></div>';
+    return h;
+  }
   function renderPlanner(){
     const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#planner")&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return; // don't redraw under the keyboard or a picker
     [...$("pl-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===plTab));
-    ["d","w","m","q","c","p"].forEach(t=>$("pl-"+t).classList.toggle("on",t===plTab));
+    ["d","w","r","m","q","c","p"].forEach(t=>$("pl-"+t).classList.toggle("on",t===plTab));
     const p=$("pl-"+plTab), sc=[...p.querySelectorAll(".sc")].map(e=>e.scrollTop);
-    p.innerHTML = plTab==="d"?paneDaily():plTab==="w"?paneWeekly():plTab==="m"?paneMonthly():plTab==="c"?paneContent():plTab==="p"?panePrivate():paneQuarterly();
+    p.innerHTML = plTab==="d"?paneDaily():plTab==="w"?paneWeekly():plTab==="r"?paneRecipes():plTab==="m"?paneMonthly():plTab==="c"?paneContent():plTab==="p"?panePrivate():paneQuarterly();
     [...p.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; });
   }
   $("pl-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; plTab=b.dataset.t; lsSet("pl-tab",plTab); renderPlanner(); });
@@ -1717,6 +1769,7 @@ select.pick option{color:#000}
     else if(b.id==="pl-add-b"){ plAdd(); return; }
     else if(d.addi){ addIdea(d.addi); return; }
     else if(d.pvadd){ privAdd(d.pvadd); return; }
+    else if(d.rec){ plRec=d.rec; lsSet("pl-rec",plRec); }
     else if(d.pv){ const [k,id]=d.pv.split("|"); const x=PRIV.lists[k]&&PRIV.lists[k][id]; if(x){ x.done=!x.done; privSave(); } }
     else if(d.pvx){ const [k,id]=d.pvx.split("|"); if(PRIV.lists[k]) delete PRIV.lists[k][id]; privSave(); }
     else if(d.post){ const C=PL.content; C.posts=C.posts||{}; const p=C.posts[d.post]=C.posts[d.post]||{}; p[todayKey]=(p[todayKey]||0)+1; plSave("content"); toast("Post logged"); }
@@ -1731,11 +1784,12 @@ select.pick option{color:#000}
     inp.value=""; inp.blur(); plSave("extra"); toast("Added"); renderPlanner();
   }
   $("planner").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.keyCode===13){ if(e.target.id==="pl-add-t"){ e.preventDefault(); plAdd(); } else if(e.target.dataset&&e.target.dataset.ci){ e.preventDefault(); addIdea(e.target.dataset.ci); } else if(e.target.dataset&&e.target.dataset.pva){ e.preventDefault(); privAdd(e.target.dataset.pva); } } });
-  let pvT; $("planner").addEventListener("input",e=>{ if(e.target.id==="pv-note"){ PRIV.note=e.target.value; clearTimeout(pvT); pvT=setTimeout(privSave,400); } });
+  let pvT, rnT; $("planner").addEventListener("input",e=>{ if(e.target.id==="pv-note"){ PRIV.note=e.target.value; clearTimeout(pvT); pvT=setTimeout(privSave,400); }
+    else if(e.target.id==="rec-note"){ PL.notes.ids=PL.notes.ids||{}; const v=e.target.value, id=e.target.dataset.note; if(v.trim()) PL.notes.ids[id]=v; else delete PL.notes.ids[id]; clearTimeout(rnT); rnT=setTimeout(()=>plSave("notes"),800); } });
   $("planner").addEventListener("focusout",()=>setTimeout(renderPlanner,50));
   function bindPlanner(){
     if(!db) return;
-    ["checks","week","eaten","groc","extra","content"].forEach(k=>{ try{ db.doc("plan/"+k).onSnapshot(s=>{ const d=dataOf(s); if(d&&(d.at||0)>=(PL[k]&&PL[k].at||0)&&JSON.stringify(d)!==JSON.stringify(PL[k])){ PL[k]=copy(d); lsSet("pl-"+k,PL[k]); renderPlanner(); } }); }catch(e){} });
+    ["checks","week","eaten","groc","extra","content","notes"].forEach(k=>{ try{ db.doc("plan/"+k).onSnapshot(s=>{ const d=dataOf(s); if(d&&(d.at||0)>=(PL[k]&&PL[k].at||0)&&JSON.stringify(d)!==JSON.stringify(PL[k])){ PL[k]=copy(d); lsSet("pl-"+k,PL[k]); renderPlanner(); } }); }catch(e){} });
   }
   /* job postings: jobs.json in this repo, filled by a scheduled search, checked every 10 minutes */
   async function pullJobs(){ try{ const r=await fetch("jobs.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); if(JSON.stringify(j)!==JSON.stringify(jobs)){ jobs=j; renderPlanner(); } }catch(e){} }
