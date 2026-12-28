@@ -1584,6 +1584,20 @@ select.pick option{color:#000}
     ["Gardenia High Fiber Wheat","about 75 kcal a slice"],
     ["Pita, 6.5 inch","about 165 kcal each, the heaviest here"]
   ];
+  const PANTRY=[
+    {id:"p-almond",g:"Coffee milk and creamer",t:"Almond Breeze unsweetened almond milk, 946 ml",kc:"about 25 kcal a cup (label)",pr:221,url:"https://www.lazada.com.ph/products/blue-diamond-almond-breeze-almond-milk-unsweetened-original-946ml-i988904487.html",note:"Use in place of creamer or full cream milk"},
+    {id:"p-cmate",g:"Coffee milk and creamer",t:"Coffee-mate Zero Sugar, 289 g",kc:"about 15 kcal a tbsp (est.)",pr:658,url:"https://www.lazada.com.ph/products/coffee-mate-zero-sugar-289g-i4763389070.html",note:"French Vanilla showed out of stock, Hazelnut listed"},
+    {id:"p-d2x",g:"Sweetener",t:"D2X Naturally Stevia, 100 sachets",kc:"0 kcal",pr:229,url:"https://www.lazada.com.ph/products/d2x-naturally-stevia-1g-x-100-sachets-low-calorie-sweeter-i990392094.html",note:"Cheapest per sachet"},
+    {id:"p-truvia",g:"Sweetener",t:"Truvia stevia, 80 sachets",kc:"0 kcal",pr:551,url:"https://www.lazada.com.ph/products/truvia-stevia-leaf-sweetener-1-box-x-80-sachets-160g-zero-calories-sugar-free-i4079985004.html",note:"Pricier, well-known brand"},
+    {id:"p-mustard",g:"Low-calorie sauces",t:"French's Classic Yellow Mustard, 850 g",kc:"about 0 to 5 kcal a tsp",pr:253,url:"https://www.lazada.com.ph/products/frenchs-classic-yellow-mustard-850-g-i587950053.html",note:"Subway-style wraps, beef patties"},
+    {id:"p-tabasco",g:"Low-calorie sauces",t:"Tabasco Original hot sauce, 60 ml",kc:"about 0 kcal a tsp",pr:159,url:"https://www.lazada.com.ph/products/tabasco-original-hot-sauce-60ml-i1335472109.html",note:"Sisig, wraps, wrap pizza"},
+    {id:"p-rabeko",g:"Low-calorie sauces",t:"Rabeko Zero Sauce (mayo, garlic, sriracha, burger, BBQ and more)",kc:"about 5 to 10 kcal a tbsp (est.)",pr:0,url:"https://www.lazada.com.ph/products/rabeko-zero-sauce-low-calorie-zero-sugar-zero-fat-i4980654155.html",note:"Subway-style sauces; no price showed today, may be out of stock"}
+  ];
+  function pantryRows(withTick,gt){ let h="",last="";
+    PANTRY.forEach(x=>{ if(x.g!==last){ h+='<div class="sub">'+x.g+'</div>'; last=x.g; } const u=safeUrl(x.url), on=withTick&&!!gt[x.id];
+      const nm=(u?'<a href="'+u+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>':'<b>'+esc(x.t)+'</b>')+'<i>'+esc(x.kc+' · '+x.note)+'</i>';
+      h+='<div class="row'+(on?' done':'')+'">'+(withTick?'<button class="box" type="button" data-gr="'+x.id+'" aria-label="bought">'+(on?'✓':'')+'</button>':'')+'<div class="nm">'+nm+'</div><span class="amt">'+(x.pr?peso(x.pr):'')+'</span></div>'; });
+    return h; }
   const BUY={
     kitchen:{t:"Kitchen",budget:10000,when:"Buy first, Q1",items:[
       {id:"k-molds",t:"Silicone molds for ingredient prep",est:750,note:"Top pick · est. ₱500 to 1,000"},
@@ -1712,7 +1726,8 @@ select.pick option{color:#000}
     h+='<div class="sub">Snack for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="s").map(m=>pickRow(m,P.s===m.id,'data-ps="'+m.id+'"')).join("");
     h+='<div class="sub">A typical day with these picks</div>'+macHtml("Calories",day.kcal,TARGET.kcal," kcal")+macHtml("Protein",day.p,TARGET.p," g")+macHtml("Carbs",day.c,TARGET.c," g")+macHtml("Fat",day.f,TARGET.f," g");
     h+='<div class="sub">Add-ons and lighter swaps</div>'+SWAPS.map(([a,b])=>'<div class="row"><div class="nm"><b>'+a+'</b><i>'+b+'</i></div></div>').join("");
-    h+='<div class="note">Pita and 6.5 inch figure from FatSecret (USDA), high fiber bread from Eat This Much.</div></div></div>';
+    h+='<div class="note">Pita and 6.5 inch figure from FatSecret (USDA), high fiber bread from Eat This Much.</div>';
+    h+='<div class="sub" style="color:#9fb4ff">Pantry swaps (Lazada)</div>'+pantryRows(false)+'<div class="note">Prices as seen on Lazada on Dec 28. Buy once, they last for weeks.</div></div></div>';
     const g=grocery(), gt=(PL.groc.week===weekStart()&&PL.groc.ids)||{};
     h+='<div class="col"><div class="ch">Shopping list for the week<span>about '+peso(g.cost)+' of '+peso(BUDGET_WEEK)+'</span></div>'+barHtml(g.cost,BUDGET_WEEK);
     h+='<div class="note" style="margin:0 0 4px">One market trip: Sunday after your long run, or Monday after a short run.</div><div class="sc">';
@@ -1720,6 +1735,7 @@ select.pick option{color:#000}
     for(const grp in g.groups){ h+='<div class="sub">'+grp+'</div>'+g.groups[grp].map(x=>{ const on=!!gt[x.k];
       return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-gr="'+x.k+'" aria-label="bought">'+(on?'✓':'')+'</button><div class="nm"><b>'+ING[x.k].n+'</b><i>'+qtyTxt(x.k,x.q)+'</i></div><span class="amt">'+peso(x.c)+'</span></div>'; }).join(""); }
     h+='<div class="note">Plus pantry: oil, soy sauce, vinegar, salt, pepper, chili. Prices are rough market guesses.</div>';
+    h+='<div class="sub" style="color:#9fb4ff">Pantry swaps, buy when you run out</div>'+pantryRows(true,gt);
     const chosen=[...P.m,...P.v,P.b,P.s].filter(Boolean), wk=weekStart();
     h+='<div class="sub">Cook schedule</div>'+SCHEDULE.map(([d,t])=>'<div class="row"><div class="nm"><b>'+d+'</b><i>'+t+'</i></div></div>').join("");
     h+='<div class="sub">Sunday prep checklist</div>';
