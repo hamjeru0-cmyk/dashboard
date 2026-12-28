@@ -1521,6 +1521,46 @@ select.pick option{color:#000}
     s4:["Pour a glass of milk and eat a banana after your run."],
     s5:["Mash the bananas, mix in the oats and egg.","Spoon into the silicone molds.","Bake at 180°C for 18 to 20 minutes, cool, and keep in the fridge."]
   };
+  // Sunday ingredient prep for each dish, and how the prepped food keeps.
+  // Cook schedule: Sunday = market, ingredient prep, sandwiches or one dish. Monday and Thursday = cook the viands.
+  const SCHEDULE=[["Sunday","Market after your long run, ingredient prep, and your sandwiches or one dish."],["Monday","Cook your viands for Monday to Wednesday."],["Thursday","Cook your viands for Thursday to Saturday, and Sunday if needed."]];
+  const PREP={
+    m2:{p:["Cut the chicken and sayote, crush the garlic.","Mix the soy sauce, vinegar, bay leaf and peppercorns in a jar."],k:"Raw chicken: fridge 2 days or freezer 1 month. Cut sayote: fridge 4 days."},
+    m3:{p:["Cut the chicken and sayote, slice the ginger.","Bag the malunggay leaves."],k:"Raw chicken: fridge 2 days or freezer 1 month. Malunggay: fridge 2 days."},
+    m4:{p:["Rinse the monggo and soak it overnight so it cooks faster.","Dice the chicken, onion and garlic."],k:"Soaked monggo: fridge 2 days. Raw chicken: fridge 2 days or freezer 1 month."},
+    m17:{p:["Cube the chicken, potato and carrot."],k:"Raw chicken: fridge 2 days or freezer 1 month. Keep cut potato in water in the fridge, 1 day."},
+    m19:{p:["Cut the chicken and crush the garlic."],k:"Raw chicken: fridge 2 days or freezer 1 month."},
+    m21:{p:["Slice the beef thin and season, portion into molds.","Cut the sitaw and slice the chili."],k:"Raw beef: fridge 2 days or freezer 1 month. Cut sitaw: fridge 4 days."},
+    b1:{p:["Cook a batch of rice and freeze it in 1-cup molds.","Dice onion and tomato into a container."],k:"Rice freezes up to 1 month. Diced onion and tomato keep 3 days in the fridge."},
+    b2:{p:["Boil a batch of eggs for the week."],k:"Boiled eggs keep 5 days in the fridge, unpeeled."},
+    b3:{p:["Cube the chicken and season with salt, pepper and garlic, then portion into molds.","Cook a batch of rice and freeze it in 1-cup molds."],k:"Seasoned raw chicken: fridge 2 days, or freezer up to 1 month."},
+    b4:{p:["Wash and chop the pechay into a container lined with paper towel."],k:"Pechay is best fresh: fridge only, 2 to 3 days. Don't freeze it."},
+    m1:{p:["Boil or sear the chicken, chop it small, and cube and pan-fry the tokwa.","Mix and portion into 1-cup molds.","Slice onion and chili into a container."],k:"Cooked sisig freezes up to 1 month in the molds."},
+    m7:{p:["Cook the giniling filling and let it cool.","Portion it into molds."],k:"Filling freezes up to 1 month. Roll the wrappers on the day."},
+    m8:{p:["Mix the beef, oats, salt and pepper and shape the patties.","Freeze them flat between baking paper."],k:"Raw patties freeze up to 1 month. Cook from frozen, 1 to 2 minutes longer a side."},
+    m9:{p:["Wash and cut the pechay."],k:"Pechay: fridge only, 2 to 3 days."},
+    m10:{p:["Slice the chicken thin and season, portion into molds.","Shred the cabbage and slice the carrot into a container."],k:"Raw sliced chicken: fridge 2 days or freezer 1 month. Cut cabbage and carrot: fridge 4 to 5 days."},
+    m11:{p:["Make the sisig as in the chicken tofu sisig prep.","Wash and dry the lettuce leaves, wrap in paper towel."],k:"Sisig freezes up to 1 month. Lettuce: fridge only, 3 to 4 days."},
+    m12:{p:["Slice the beef thin against the grain, season with soy sauce and pepper, portion into molds.","Cut the broccoli into florets."],k:"Seasoned raw beef: fridge 2 days or freezer 1 month. Broccoli florets freeze well, or keep 4 days in the fridge."},
+    m13:{p:["Slice the beef thin, season with pepper and soy sauce, portion into molds.","Slice onion and bell pepper into a container."],k:"Raw beef: fridge 2 days or freezer 1 month. Sliced onion and pepper: fridge 4 days."},
+    m14:{p:["Slice and season the beef, portion into molds.","Slice garlic and ginger."],k:"Raw beef: fridge 2 days or freezer 1 month. Buy pechay fresh and cut it on the day, or 2 days ahead at most."},
+    m15:{p:["Slice and season the chicken, portion into molds.","Spiralize the sayote, shred the cabbage and carrot."],k:"Sayote noodles: fridge 3 to 4 days in a sealed container, or freeze them. Chicken: fridge 2 days or freezer 1 month."},
+    m16:{p:["Slice and season the beef, portion into molds.","Spiralize the zucchini, pat dry and store with paper towel."],k:"Zucchini noodles: fridge 3 days, don't freeze. Beef: fridge 2 days or freezer 1 month."},
+    m18:{p:["Chop the onion and garlic.","Cook a batch of pasta, cool, toss with a drop of oil and portion."],k:"Cooked pasta: fridge 4 days, or freezer 1 month."},
+    m20:{p:["Cube and season the chicken, toss in cornstarch and freeze on a tray, then bag it.","Make the orange sauce and keep it in a jar."],k:"Coated chicken freezes up to 1 month, bake from frozen 5 minutes longer. Sauce: fridge 5 days."},
+    v1:{p:["Cut and blanch the broccoli 1 minute, cool in cold water, drain."],k:"Blanched broccoli freezes well, up to 1 month."},
+    v2:{p:["Wash the pechay and dry it in paper towel."],k:"Pechay is best fresh: fridge only, 2 to 3 days. Cooked pechay gets limp after freezing."},
+    v3:{p:["Cut sayote and carrots into strips."],k:"Cut sayote and carrots: fridge 4 days, or blanch and freeze up to 1 month."},
+    v4:{p:["Shred the cabbage and carrot, slice the onion, mix the dressing in a jar."],k:"Undressed slaw: fridge 4 days. Dress it on the day."},
+    v5:{p:["Cut the sitaw into 2-inch pieces and blanch 2 minutes."],k:"Blanched sitaw freezes well, up to 1 month."},
+    v6:{p:["Spiralize the sayote or zucchini and store with paper towel."],k:"Sayote noodles: fridge 3 to 4 days. Zucchini noodles: fridge 3 days."},
+    s1:{p:["Boil a batch of eggs."],k:"Boiled eggs: fridge 5 days, unpeeled."},
+    s2:{p:["Boil a batch of kamote and eggs."],k:"Boiled kamote: fridge 4 days."},
+    s3:{p:["Cube the tokwa and mix the soy-vinegar dip in a jar."],k:"Cubed tokwa in water: fridge 3 days, change the water daily."},
+    s5:{p:["Bake the oat banana bites in the molds."],k:"Fridge 5 days, or freezer 1 month."}
+  };
+  const prepOf=id=>PREP[id]||{p:[],k:""};
+  const cookOf=id=>STEPS[id]||[];
   const MEAL=Object.fromEntries(MEALS.map(m=>[m.id,m]));
   const fatOf=m=>Math.max(0,Math.round((m.kcal-4*m.p-4*m.c)/9));
   const costOf=m=>Object.entries(m.ing).reduce((a,[k,q])=>a+q*ING[k].pr,0);
@@ -1617,6 +1657,8 @@ select.pick option{color:#000}
     h+= w==="Rest" ? '<div class="wo">Rest day</div><div class="note">Walk, stretch, prep food.</div>'
       : '<div class="row'+(med.wk?' done':'')+'"><button class="box" type="button" data-wk="1" aria-label="tick">'+(med.wk?'✓':'')+'</button><div class="nm"><div class="wo">'+w+'</div><i>Today\'s workout</i></div></div>';
     h+='<div class="strip">'+PLAN.map((p,i)=>'<span'+(i===di?' class="on"':'')+'><b>'+DAYS[i]+'</b>'+(p==="Long run"?"Long":p==="Lifting"?"Lift":p)+'</span>').join("")+'</div>';
+    const kj=di===0?"Prep day: market, ingredient prep, sandwiches or one dish":di===1?"Cook day: viands for Monday to Wednesday":di===4?"Cook day: viands for Thursday to Saturday":"";
+    if(kj) h+='<div class="sub">Kitchen today</div><div class="note" style="margin:0;color:#fff">'+kj+'</div>';
     h+='<div class="sub">Weigh-in</div><div class="row"><div class="nm"><b>'+(last?last.kg.toFixed(1)+' kg':'No weight yet')+'</b><i>'+(last?(last.date===key?'Logged today':'Last logged '+last.date.slice(5)):'Log it every morning')+'</i></div><button class="mini" type="button" data-go="w">Log weight</button></div>';
     h+='</div></div>';
     h+='<div class="col"><div class="ch">Today\'s meals<span>'+planned.kcal.toLocaleString("en-US")+' kcal planned</span></div><div class="sc">';
@@ -1670,6 +1712,12 @@ select.pick option{color:#000}
     for(const grp in g.groups){ h+='<div class="sub">'+grp+'</div>'+g.groups[grp].map(x=>{ const on=!!gt[x.k];
       return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-gr="'+x.k+'" aria-label="bought">'+(on?'✓':'')+'</button><div class="nm"><b>'+ING[x.k].n+'</b><i>'+qtyTxt(x.k,x.q)+'</i></div><span class="amt">'+peso(x.c)+'</span></div>'; }).join(""); }
     h+='<div class="note">Plus pantry: oil, soy sauce, vinegar, salt, pepper, chili. Prices are rough market guesses.</div>';
+    const chosen=[...P.m,...P.v,P.b,P.s].filter(Boolean), wk=weekStart();
+    h+='<div class="sub">Cook schedule</div>'+SCHEDULE.map(([d,t])=>'<div class="row"><div class="nm"><b>'+d+'</b><i>'+t+'</i></div></div>').join("");
+    h+='<div class="sub">Sunday prep checklist</div>';
+    h+= chosen.length ? chosen.map(id=>{ const pr=prepOf(id); return pr.p.map((t,i)=>{ const cid="prep-"+wk+"-"+id+"-"+i;
+        return row(cid,'<b>'+esc(MEAL[id].n)+'</b><i>'+esc(t)+'</i>','',ck(cid)); }).join(""); }).join("")+'<div class="note">Cook pechay, lettuce and zucchini fresh. Everything in molds goes in the freezer.</div>'
+      : '<div class="note" style="margin:0">Pick your dishes and your Sunday prep list shows here.</div>';
     h+='</div></div>';
     return h;
   }
@@ -1758,7 +1806,10 @@ select.pick option{color:#000}
     h+='<div class="col" style="grid-column:span 2"><div class="ch">'+esc(cur.n)+'<span>'+cur.kcal+' kcal · '+cur.p+' g protein · '+cur.c+' g carbs · '+fatOf(cur)+' g fat</span></div><div class="sc">';
     h+='<div class="note" style="margin:0">One serving: '+esc(per)+(cur.tip?'. '+esc(cur.tip):'')+'</div>';
     if(cur.s==="m"&&cur.ing.rice) h+='<div class="note">Add-on: swap the rice for 250 g sayote or zucchini noodles to save about 170 kcal.</div>';
-    h+='<div class="sub">How to cook it</div>'+(STEPS[cur.id]||[]).map((t,i)=>'<div class="row"><span class="amt" style="min-width:18px">'+(i+1)+'</span><div class="nm">'+esc(t)+'</div></div>').join("");
+    const pr=prepOf(cur.id), stepRows=a=>a.map((t,i)=>'<div class="row"><span class="amt" style="min-width:18px">'+(i+1)+'</span><div class="nm">'+esc(t)+'</div></div>').join("");
+    if(pr.p.length) h+='<div class="sub">Prep on Sunday</div>'+stepRows(pr.p)+(pr.k?'<div class="note">Keeps: '+esc(pr.k)+'</div>':'');
+    h+='<div class="sub">'+(cur.s==="m"?'Cook on Monday or Thursday':'Cook')+'</div>'+stepRows(cookOf(cur.id));
+    if(cur.s==="m") h+='<div class="note">Cook enough for 3 days. Cooked viands keep 3 to 4 days in the fridge, and extra portions freeze in the molds. Reheat in a pan with a splash of water, about 5 minutes.</div>';
     h+='<div class="sub">How I like it</div><textarea id="rec-note" data-note="'+cur.id+'" aria-label="How I like it" placeholder="Your own tweaks: more chili, less salt, cook time…" style="width:100%;min-height:80px;resize:vertical;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+esc((PL.notes.ids||{})[cur.id]||"")+'</textarea>';
     h+='</div></div>';
     return h;
