@@ -1442,6 +1442,8 @@ select.pick option{color:#000}
     tomsauce:{n:"Tomato sauce pouch",u:"pack",pr:30,g:"Sauces"},
     adobomix:{n:"Adobo sauce mix",u:"pack",pr:20,g:"Sauces"},
     orange:{n:"Orange",u:"pc",pr:20,g:"Fruit & veg"},
+    wrap:{n:"Whole wheat tortilla wrap",u:"pc",pr:20,g:"Rice, grains & bread"},
+    mozza:{n:"Mozzarella",u:"g",pr:.6,g:"Eggs, tokwa & dairy"},
     sitaw:{n:"Sitaw",u:"g",pr:.08,g:"Fruit & veg"},
     chili:{n:"Siling haba (long green chili)",u:"g",pr:.2,g:"Fruit & veg"},
     coconut:{n:"Light coconut milk",u:"ml",pr:.2,g:"Sauces"},
@@ -1472,6 +1474,8 @@ select.pick option{color:#000}
     {id:"m19",s:"m",n:"Lazy chicken adobo with an adobo mix, with rice",kcal:515,p:33,c:50,ing:{thigh:150,adobomix:.5,garlic:5,rice:60},tip:"Lazy day: savory adobo mix pack"},
     {id:"m20",s:"m",n:"Lighter orange chicken, baked, with rice",kcal:590,p:47,c:68,ing:{chicken:150,cornstarch:10,orange:1,garlic:5,rice:60},tip:"Baked, not fried · 1 tsp honey in the sauce"},
     {id:"m21",s:"m",n:"Beef Bicol Express with sitaw and rice",kcal:600,p:37,c:58,ing:{beef:150,coconut:80,sitaw:100,chili:30,garlic:8,onion:30,rice:60},tip:"Our version: lean beef, 80 ml light coconut milk, no shrimp paste"},
+    {id:"m22",s:"m",n:"Wrap pizza with chicken and vegetables",kcal:415,p:42,c:30,ing:{wrap:1,tomsauce:.25,mozza:30,chicken:100,bellpepper:40,onion:20},tip:"Beginner oven dish · 30 g mozzarella · a whole wheat wrap as the crust"},
+    {id:"m23",s:"m",n:"Subway-style chicken wrap",kcal:420,p:45,c:30,ing:{wrap:1,chicken:120,lettuce:40,tomato:40,onion:15,bellpepper:30,cheese:1},tip:"Lots of veg, mustard or a light sauce · cheese slice optional (about 60 kcal)"},
     {id:"v1",s:"v",n:"Garlic broccoli",kcal:90,p:4,c:10,ing:{broccoli:150,garlic:5}},
     {id:"v2",s:"v",n:"Ginisang pechay",kcal:75,p:3,c:7,ing:{pechay:150,garlic:5,onion:15,tomato:30}},
     {id:"v3",s:"v",n:"Sauteed sayote and carrots",kcal:95,p:2,c:13,ing:{sayote:150,carrot:50,garlic:5}},
@@ -1509,6 +1513,8 @@ select.pick option{color:#000}
     m19:["Brown the chicken in a pot.","Add garlic, half a pack of the adobo mix and water as the pack says.","Simmer 25 minutes until tender and the sauce thickens.","Serve with rice."],
     m20:["Cube the chicken, season, and toss in the cornstarch.","Bake on a tray at 200°C for 18 to 20 minutes, turning once, instead of deep frying.","Simmer the orange juice and zest, soy sauce, garlic and 1 teaspoon honey until glossy.","Toss the chicken in the sauce and serve with rice."],
     m21:["Slice the beef thin and season with salt and pepper.","Saute garlic and onion in the wok, then brown the beef.","Add the 80 ml light coconut milk and a splash of water, simmer 15 minutes until the beef is tender.","Add sitaw and sliced siling haba, cook 4 to 5 minutes until the sauce thickens. Season with soy sauce instead of shrimp paste, serve with rice."],
+    m22:["Heat the oven to 200°C for 10 minutes.","Cook the sliced chicken in a pan 5 to 6 minutes until done (or use chicken you cooked on Monday or Thursday).","Lay the wrap on a baking tray or foil, spread 2 to 3 tablespoons of tomato sauce, leaving a thin edge.","Add the chicken, bell pepper and onion, then scatter the 30 g mozzarella on top.","Bake 8 to 10 minutes until the cheese melts and the edge turns crisp. Cut into 4 and eat right away."],
+    m23:["Warm the wrap in a dry pan 20 seconds a side.","Lay on lettuce, tomato, onion and bell pepper, then the sliced chicken.","Add the cheese slice if you want it, and a line of mustard or a light sauce.","Fold the bottom up, roll tightly, and cut in half. Takes about 5 minutes."],
     v1:["Cut the broccoli into florets and blanch 1 minute.","Fry the garlic in 1 teaspoon oil, add the broccoli, toss 2 minutes, season with salt and pepper."],
     v2:["Saute garlic, onion and tomato in 1 teaspoon oil.","Add the pechay stems, then the leaves, cook 2 minutes and season."],
     v3:["Cut sayote and carrots into thin strips.","Saute garlic in 1 teaspoon oil, add the vegetables and a splash of water, cook 4 to 5 minutes until just tender. Season."],
@@ -1525,6 +1531,8 @@ select.pick option{color:#000}
   // Cook schedule: Sunday = market, ingredient prep, sandwiches or one dish. Monday and Thursday = cook the viands.
   const SCHEDULE=[["Sunday","Market after your long run, ingredient prep, and your sandwiches or one dish."],["Monday","Cook your viands for Monday to Wednesday."],["Thursday","Cook your viands for Thursday to Saturday, and Sunday if needed."]];
   const PREP={
+    m23:{p:["Grill or pan-cook the chicken breasts, cool, slice, and keep in a container.","Wash and slice the lettuce, tomato, onion and bell pepper into separate containers."],k:"Cooked chicken: fridge 3 to 4 days. Lettuce: fridge 3 to 4 days with paper towel. Assemble the wrap on the day so it stays crisp."},
+    m22:{p:["Slice the chicken thin and season, portion into molds.","Slice the bell pepper and onion into a container."],k:"Raw chicken: fridge 2 days or freezer 1 month. Wraps keep in the freezer 1 month, thaw 10 minutes."},
     m2:{p:["Cut the chicken and sayote, crush the garlic.","Mix the soy sauce, vinegar, bay leaf and peppercorns in a jar."],k:"Raw chicken: fridge 2 days or freezer 1 month. Cut sayote: fridge 4 days."},
     m3:{p:["Cut the chicken and sayote, slice the ginger.","Bag the malunggay leaves."],k:"Raw chicken: fridge 2 days or freezer 1 month. Malunggay: fridge 2 days."},
     m4:{p:["Rinse the monggo and soak it overnight so it cooks faster.","Dice the chicken, onion and garlic."],k:"Soaked monggo: fridge 2 days. Raw chicken: fridge 2 days or freezer 1 month."},
