@@ -1472,6 +1472,12 @@ select.pick option{color:#000}
     {id:"m19",s:"m",n:"Lazy chicken adobo with an adobo mix, with rice",kcal:515,p:33,c:50,ing:{thigh:150,adobomix:.5,garlic:5,rice:60},tip:"Lazy day: savory adobo mix pack"},
     {id:"m20",s:"m",n:"Lighter orange chicken, baked, with rice",kcal:590,p:47,c:68,ing:{chicken:150,cornstarch:10,orange:1,garlic:5,rice:60},tip:"Baked, not fried · 1 tsp honey in the sauce"},
     {id:"m21",s:"m",n:"Beef Bicol Express with sitaw and rice",kcal:600,p:37,c:58,ing:{beef:150,coconut:80,sitaw:100,chili:30,garlic:8,onion:30,rice:60},tip:"Our version: lean beef, 80 ml light coconut milk, no shrimp paste"},
+    {id:"v1",s:"v",n:"Garlic broccoli",kcal:90,p:4,c:10,ing:{broccoli:150,garlic:5}},
+    {id:"v2",s:"v",n:"Ginisang pechay",kcal:75,p:3,c:7,ing:{pechay:150,garlic:5,onion:15,tomato:30}},
+    {id:"v3",s:"v",n:"Sauteed sayote and carrots",kcal:95,p:2,c:13,ing:{sayote:150,carrot:50,garlic:5}},
+    {id:"v4",s:"v",n:"Cabbage slaw with calamansi",kcal:45,p:2,c:9,ing:{cabbage:120,carrot:30,onion:10,calamansi:10},tip:"No mayo, calamansi-vinegar dressing"},
+    {id:"v5",s:"v",n:"Garlic sitaw",kcal:70,p:3,c:10,ing:{sitaw:120,garlic:5}},
+    {id:"v6",s:"v",n:"Noodle add-on: sayote or zucchini noodles",kcal:50,p:2,c:10,ing:{sayote:250},tip:"Add to any chicken or beef dish, or use in place of rice"},
     {id:"s1",s:"s",n:"2 boiled eggs and a banana",kcal:240,p:13,c:27,ing:{egg:2,banana:1}},
     {id:"s2",s:"s",n:"Boiled kamote and an egg",kcal:270,p:8,c:45,ing:{kamote:150,egg:1},tip:"Carbs for long-run days"},
     {id:"s3",s:"s",n:"Tokwa with soy-vinegar dip",kcal:180,p:15,c:4,ing:{tokwa:.5}},
@@ -1503,6 +1509,12 @@ select.pick option{color:#000}
     m19:["Brown the chicken in a pot.","Add garlic, half a pack of the adobo mix and water as the pack says.","Simmer 25 minutes until tender and the sauce thickens.","Serve with rice."],
     m20:["Cube the chicken, season, and toss in the cornstarch.","Bake on a tray at 200°C for 18 to 20 minutes, turning once, instead of deep frying.","Simmer the orange juice and zest, soy sauce, garlic and 1 teaspoon honey until glossy.","Toss the chicken in the sauce and serve with rice."],
     m21:["Slice the beef thin and season with salt and pepper.","Saute garlic and onion in the wok, then brown the beef.","Add the 80 ml light coconut milk and a splash of water, simmer 15 minutes until the beef is tender.","Add sitaw and sliced siling haba, cook 4 to 5 minutes until the sauce thickens. Season with soy sauce instead of shrimp paste, serve with rice."],
+    v1:["Cut the broccoli into florets and blanch 1 minute.","Fry the garlic in 1 teaspoon oil, add the broccoli, toss 2 minutes, season with salt and pepper."],
+    v2:["Saute garlic, onion and tomato in 1 teaspoon oil.","Add the pechay stems, then the leaves, cook 2 minutes and season."],
+    v3:["Cut sayote and carrots into thin strips.","Saute garlic in 1 teaspoon oil, add the vegetables and a splash of water, cook 4 to 5 minutes until just tender. Season."],
+    v4:["Shred the cabbage and carrot thinly, slice the onion.","Toss with calamansi juice, a splash of vinegar, salt and pepper. Keeps 2 days in the fridge."],
+    v5:["Cut the sitaw into 2-inch pieces and blanch 2 minutes.","Fry garlic in 1 teaspoon oil, add the sitaw, toss and season with soy sauce."],
+    v6:["Peel the sayote, or wash the zucchini, and cut into long thin strips with a spiralizer, julienne peeler or knife.","Toss in a hot wok 1 to 2 minutes with a little garlic, or add straight into your main dish at the end."],
     s1:["Boil the eggs 9 minutes, cool and peel. Eat with the banana."],
     s2:["Boil or steam the kamote until soft, about 20 minutes.","Boil an egg alongside it."],
     s3:["Cube the tokwa and pan-fry with a little oil until golden.","Dip in soy sauce, vinegar, onion and chili."],
@@ -1512,7 +1524,7 @@ select.pick option{color:#000}
   const MEAL=Object.fromEntries(MEALS.map(m=>[m.id,m]));
   const fatOf=m=>Math.max(0,Math.round((m.kcal-4*m.p-4*m.c)/9));
   const costOf=m=>Object.entries(m.ing).reduce((a,[k,q])=>a+q*ING[k].pr,0);
-  const SLOTS=[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snack"]];
+  const SLOTS=[["b","Breakfast"],["l","Lunch"],["lv","Side with lunch"],["d","Dinner"],["dv","Side with dinner"],["s","Snack"]];
   const DKEY=["sun","mon","tue","wed","thu","fri","sat"];
   const DNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const SWAPS=[
@@ -1582,10 +1594,11 @@ select.pick option{color:#000}
     if(db){ try{ db.doc("plan/"+k).set(PL[k]); }catch(e){ toast("Saved on this phone only"); } }
   }
   // each week: pick 2 or 3 main dishes (eaten all week for lunch and dinner), plus a breakfast and a snack
-  const picks=()=>{ const w=(PL.week.weeks||{})[weekStart()]||{}; return {m:(w.m||[]).filter(id=>MEAL[id]),b:MEAL[w.b]?w.b:"",s:MEAL[w.s]?w.s:""}; };
+  const picks=()=>{ const w=(PL.week.weeks||{})[weekStart()]||{}; return {m:(w.m||[]).filter(id=>MEAL[id]),v:(w.v||[]).filter(id=>MEAL[id]),b:MEAL[w.b]?w.b:"",s:MEAL[w.s]?w.s:""}; };
   const servOf=n=>n?Math.round(14/n):0;   // 14 lunches and dinners a week, split across the dishes
   function dayPlan(di){ const P=picks(), n=P.m.length;
-    return {b:MEAL[P.b]||null, l:n?MEAL[P.m[(di*2)%n]]:null, d:n?MEAL[P.m[(di*2+1)%n]]:null, s:MEAL[P.s]||null}; }
+    const nv=P.v.length;
+    return {b:MEAL[P.b]||null, l:n?MEAL[P.m[(di*2)%n]]:null, lv:nv?MEAL[P.v[(di*2)%nv]]:null, d:n?MEAL[P.m[(di*2+1)%n]]:null, dv:nv?MEAL[P.v[(di*2+1)%nv]]:null, s:MEAL[P.s]||null}; }
   const dayMeals=di=>{ const d=dayPlan(di); return SLOTS.map(([k])=>d[k]).filter(Boolean); };
   const sumOf=list=>list.reduce((a,m)=>({kcal:a.kcal+m.kcal,p:a.p+m.p,c:a.c+m.c,f:a.f+fatOf(m)}),{kcal:0,p:0,c:0,f:0});
   const ck=id=>!!(PL.checks.ids&&PL.checks.ids[id]);
@@ -1624,7 +1637,7 @@ select.pick option{color:#000}
   function grocery(){
     const tot={}; let cost=0;
     const P=picks(), add=(id,n)=>{ const m=MEAL[id]; if(!m) return; for(const k in m.ing){ tot[k]=(tot[k]||0)+m.ing[k]*n; } };
-    P.m.forEach(id=>add(id,servOf(P.m.length))); if(P.b) add(P.b,7); if(P.s) add(P.s,7);
+    P.m.forEach(id=>add(id,servOf(P.m.length))); P.v.forEach(id=>add(id,servOf(P.v.length))); if(P.b) add(P.b,7); if(P.s) add(P.s,7);
     const groups={};
     Object.keys(tot).forEach(k=>{ const g=ING[k].g, q=tot[k], c=q*ING[k].pr; cost+=c; (groups[g]=groups[g]||[]).push({k,q,c}); });
     return {groups,cost};
@@ -1639,10 +1652,12 @@ select.pick option{color:#000}
     const day={kcal:0,p:0,c:0,f:0};
     if(n){ ["kcal","p","c","f"].forEach(k=>day[k]=2*avgMain[k]/n); }
     [P.b,P.s].forEach(id=>{ const m=MEAL[id]; if(m){ day.kcal+=m.kcal; day.p+=m.p; day.c+=m.c; day.f+=fatOf(m); } });
+    if(P.v.length){ const sv2=sumOf(P.v.map(id=>MEAL[id])); ["kcal","p","c","f"].forEach(k=>day[k]+=2*sv2[k]/P.v.length); }
     const pickRow=(m,on,attr,extra)=>'<div class="row'+(on?' done':'')+'"><button class="box" type="button" '+attr+' aria-label="pick">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(m.n)+'</b><i>'+m.kcal+' kcal · '+m.p+' g protein · about '+peso(costOf(m))+' a serving'+(m.tip?' · '+esc(m.tip):'')+(extra||'')+'</i></div></div>';
     let h='<div class="col"><div class="ch">This week\'s dishes<span>'+n+' of 2 to 3 picked</span></div>';
     h+='<div class="note" style="margin:0 0 4px">Pick 2 or 3 dishes to eat all week for lunch and dinner. Next week, pick new ones.</div><div class="sc">';
     h+='<div class="sub" style="margin-top:0">Main dishes</div>'+MEALS.filter(m=>m.s==="m").map(m=>{ const on=P.m.includes(m.id); return pickRow(m,on,'data-pm="'+m.id+'"',on?' · '+sv+' servings':''); }).join("");
+    h+='<div class="sub">Sides and add-ons (pick up to 3, eaten with lunch and dinner)</div>'+MEALS.filter(m=>m.s==="v").map(m=>{ const on=P.v.includes(m.id); return pickRow(m,on,'data-pv2="'+m.id+'"',on?' · '+servOf(P.v.length)+' servings':''); }).join("");
     h+='<div class="sub">Breakfast for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="b").map(m=>pickRow(m,P.b===m.id,'data-pb="'+m.id+'"')).join("");
     h+='<div class="sub">Snack for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="s").map(m=>pickRow(m,P.s===m.id,'data-ps="'+m.id+'"')).join("");
     h+='<div class="sub">A typical day with these picks</div>'+macHtml("Calories",day.kcal,TARGET.kcal," kcal")+macHtml("Protein",day.p,TARGET.p," g")+macHtml("Carbs",day.c,TARGET.c," g")+macHtml("Fat",day.f,TARGET.f," g");
@@ -1734,9 +1749,9 @@ select.pick option{color:#000}
     inp.value=""; inp.blur(); privSave(); toast("Saved on this phone"); renderPlanner(); }
 
   function paneRecipes(){
-    const P=picks(), cur=MEAL[plRec]||MEALS[0], groups=[["m","Main dishes"],["b","Breakfasts"],["s","Snacks"]];
+    const P=picks(), cur=MEAL[plRec]||MEALS[0], groups=[["m","Main dishes"],["v","Sides and add-ons"],["b","Breakfasts"],["s","Snacks"]];
     let h='<div class="col"><div class="ch">Recipes<span>'+MEALS.length+' dishes</span></div><div class="sc">';
-    h+=groups.map(([k,lab])=>'<div class="sub">'+lab+'</div>'+MEALS.filter(m=>m.s===k).map(m=>{ const on=m.id===cur.id, pk=P.m.includes(m.id)||P.b===m.id||P.s===m.id;
+    h+=groups.map(([k,lab])=>'<div class="sub">'+lab+'</div>'+MEALS.filter(m=>m.s===k).map(m=>{ const on=m.id===cur.id, pk=P.m.includes(m.id)||P.v.includes(m.id)||P.b===m.id||P.s===m.id;
       return '<div class="row'+(on?' done':'')+'"><button class="mini" type="button" data-rec="'+m.id+'" style="text-align:left;flex:1;border-radius:10px'+(on?';background:rgba(65,105,225,.55)':'')+'">'+esc(m.n)+(pk?' · this week':'')+'</button></div>'; }).join("")).join("");
     h+='</div></div>';
     const per=Object.entries(cur.ing).map(([k,q])=>ING[k].n+' '+(ING[k].u==="g"||ING[k].u==="ml"?Math.round(q)+' '+ING[k].u:(q<1?q.toFixed(2).replace(/0$/,''):q)+' '+ING[k].u+(q>1?'s':''))).join(" · ");
@@ -1764,8 +1779,9 @@ select.pick option{color:#000}
     else if(d.wk){ med.wk=!med.wk; renderCL(); saveMed(); }
     else if(d.eat){ if(PL.eaten.date!==todayKey) PL.eaten={date:todayKey,slots:{}}; if(PL.eaten.slots[d.eat]) delete PL.eaten.slots[d.eat]; else PL.eaten.slots[d.eat]=true; plSave("eaten"); }
     else if(d.gr){ const wk=weekStart(); if(PL.groc.week!==wk) PL.groc={week:wk,ids:{}}; PL.groc.ids=PL.groc.ids||{}; if(PL.groc.ids[d.gr]) delete PL.groc.ids[d.gr]; else PL.groc.ids[d.gr]=true; plSave("groc"); }
-    else if(d.pm||d.pb||d.ps){ const wk=weekStart(); PL.week.weeks=PL.week.weeks||{}; const w=Object.assign({m:[],b:"",s:""},copy(PL.week.weeks[wk]||{}));
-      w.m=(w.m||[]).filter(id=>MEAL[id]);
+    else if(d.pm||d.pb||d.ps||d.pv2){ const wk=weekStart(); PL.week.weeks=PL.week.weeks||{}; const w=Object.assign({m:[],v:[],b:"",s:""},copy(PL.week.weeks[wk]||{}));
+      w.m=(w.m||[]).filter(id=>MEAL[id]); w.v=(w.v||[]).filter(id=>MEAL[id]);
+      if(d.pv2){ const i=w.v.indexOf(d.pv2); if(i>=0) w.v.splice(i,1); else if(w.v.length>=3){ toast("Up to 3 sides a week. Untick one first."); return; } else w.v.push(d.pv2); }
       if(d.pm){ const i=w.m.indexOf(d.pm); if(i>=0) w.m.splice(i,1); else if(w.m.length>=3){ toast("Up to 3 dishes a week. Untick one first."); return; } else w.m.push(d.pm); }
       if(d.pb) w.b = w.b===d.pb?"":d.pb;
       if(d.ps) w.s = w.s===d.ps?"":d.ps;
