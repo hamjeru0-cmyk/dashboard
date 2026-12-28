@@ -1420,6 +1420,8 @@ select.pick option{color:#000}
     potato:{n:"Potato",u:"g",pr:.08,g:"Fruit & veg"},
     sayote:{n:"Sayote",u:"g",pr:.04,g:"Fruit & veg"},
     pechay:{n:"Pechay",u:"g",pr:.06,g:"Fruit & veg"},
+    broccoli:{n:"Broccoli",u:"g",pr:.15,g:"Fruit & veg"},
+    bellpepper:{n:"Bell pepper",u:"g",pr:.20,g:"Fruit & veg"},
     cabbage:{n:"Cabbage",u:"g",pr:.06,g:"Fruit & veg"},
     carrot:{n:"Carrots",u:"g",pr:.08,g:"Fruit & veg"},
     lettuce:{n:"Lettuce",u:"g",pr:.15,g:"Fruit & veg"},
@@ -1429,22 +1431,38 @@ select.pick option{color:#000}
     garlic:{n:"Garlic",u:"g",pr:.18,g:"Fruit & veg"},
     ginger:{n:"Ginger",u:"g",pr:.15,g:"Fruit & veg"},
     calamansi:{n:"Calamansi",u:"g",pr:.10,g:"Fruit & veg"},
+    bihon:{n:"Bihon noodles",u:"g",pr:.10,g:"Rice, grains & bread"},
+    canton:{n:"Canton noodles",u:"g",pr:.12,g:"Rice, grains & bread"},
+    pasta:{n:"Pasta",u:"g",pr:.10,g:"Rice, grains & bread"},
+    butter:{n:"Butter",u:"g",pr:1.1,g:"Eggs, tokwa & dairy"},
+    cheese:{n:"Cheese slices",u:"slice",pr:10,g:"Eggs, tokwa & dairy"},
+    curry:{n:"Curry sauce mix",u:"pack",pr:35,g:"Sauces"},
+    tomsauce:{n:"Tomato sauce pouch",u:"pack",pr:30,g:"Sauces"},
+    adobomix:{n:"Adobo sauce mix",u:"pack",pr:20,g:"Sauces"},
   };
   // per serving: kcal, protein (p) and carbs (c) in grams; fat is worked out from the rest
   const MEALS=[
     {id:"b1",s:"b",n:"Tokwa and egg scramble with rice",kcal:520,p:31,c:50,ing:{egg:2,tokwa:.5,rice:60,onion:20,tomato:40}},
     {id:"b2",s:"b",n:"Oats with milk and banana, 2 eggs",kcal:620,p:28,c:77,ing:{oats:60,milk:250,banana:1,egg:2},tip:"Good before a long run"},
-    {id:"b3",s:"b",n:"Chicken tapa, garlic rice and egg",kcal:525,p:47,c:48,ing:{chicken:120,rice:60,egg:1,garlic:8},tip:"Marinate a batch, freeze in the molds"},
+    {id:"b3",s:"b",n:"Garlic chicken, garlic rice and egg",kcal:525,p:47,c:48,ing:{chicken:120,rice:60,egg:1,garlic:10},tip:"Savory, no sweet marinade"},
     {id:"b4",s:"b",n:"High fiber toast, 3-egg pechay omelette",kcal:380,p:26,c:28,ing:{bread:2,egg:3,pechay:40},tip:"Light day, rest day"},
     {id:"m1",s:"m",n:"Chicken tofu sisig with rice",kcal:620,p:56,c:55,ing:{chicken:120,tokwa:.5,onion:40,calamansi:20,rice:60},tip:"Batch cook, freeze in 1-cup molds"},
     {id:"m2",s:"m",n:"Chicken adobo with sayote and rice",kcal:515,p:35,c:52,ing:{thigh:150,sayote:100,garlic:10,rice:60},tip:"Tastes better on day 2"},
     {id:"m3",s:"m",n:"Tinolang manok with rice",kcal:475,p:35,c:54,ing:{thigh:150,sayote:150,malunggay:.5,ginger:10,rice:60}},
     {id:"m4",s:"m",n:"Ginisang monggo with chicken and rice",kcal:500,p:36,c:75,ing:{monggo:60,chicken:60,malunggay:.5,garlic:5,onion:20,rice:45},tip:"Freezes well in the molds"},
     {id:"m7",s:"m",n:"Beef giniling wraps in lumpia wrappers",kcal:440,p:28,c:40,ing:{beef:120,potato:80,carrot:50,sayote:60,lumpia:3},tip:"Bread swap: wrappers instead of bread"},
-    {id:"m8",s:"m",n:"Beef and oat patties on high fiber bread",kcal:420,p:30,c:40,ing:{beef:100,oats:20,bread:2,lettuce:30,tomato:40},tip:"Oats give the patty a bready bite"},
+    {id:"m8",s:"m",n:"Cheesy beef and oat patties on high fiber bread",kcal:480,p:34,c:41,ing:{beef:100,oats:20,bread:2,cheese:1,lettuce:30,tomato:40},tip:"One 20 g cheese slice · oats give a bready bite"},
     {id:"m9",s:"m",n:"Tuna, egg and pechay stir-fry with rice",kcal:475,p:38,c:50,ing:{tuna:1,egg:1,pechay:150,garlic:5,rice:60}},
     {id:"m10",s:"m",n:"Chicken and cabbage stir-fry with rice",kcal:545,p:50,c:55,ing:{chicken:150,cabbage:120,carrot:40,garlic:5,rice:60}},
     {id:"m11",s:"m",n:"Chicken tofu sisig in lettuce cups",kcal:405,p:52,c:8,ing:{chicken:120,tokwa:.5,onion:40,calamansi:20,lettuce:60},tip:"No rice, for a rest day"},
+    {id:"m12",s:"m",n:"Beef and broccoli stir-fry with rice",kcal:565,p:38,c:60,ing:{beef:150,broccoli:150,garlic:8,rice:60},tip:"Wok dish, savory soy-garlic sauce"},
+    {id:"m13",s:"m",n:"Garlic-pepper beef stir-fry with rice",kcal:565,p:36,c:58,ing:{beef:150,onion:50,bellpepper:80,garlic:10,rice:60},tip:"Wok dish, black pepper and garlic"},
+    {id:"m14",s:"m",n:"Beef and pechay stir-fry with rice",kcal:535,p:35,c:52,ing:{beef:150,pechay:150,garlic:8,ginger:8,rice:60},tip:"Wok dish, quick weeknight"},
+    {id:"m15",s:"m",n:"Pancit bihon with chicken and vegetables",kcal:470,p:41,c:55,ing:{bihon:60,chicken:120,cabbage:80,carrot:40,garlic:5,onion:30},tip:"Noodles, savory soy-calamansi"},
+    {id:"m16",s:"m",n:"Garlic butter beef canton noodles",kcal:560,p:33,c:52,ing:{canton:70,beef:120,pechay:100,garlic:10,butter:10},tip:"Noodles · 10 g butter"},
+    {id:"m17",s:"m",n:"Lazy chicken curry with a sauce mix, with rice",kcal:600,p:50,c:70,ing:{chicken:150,curry:.25,potato:80,carrot:40,rice:60},tip:"Lazy day: one pan, a curry mix"},
+    {id:"m18",s:"m",n:"Lazy tuna tomato pasta with cheese",kcal:480,p:41,c:58,ing:{pasta:70,tuna:1,tomsauce:.5,cheese:1,onion:20,garlic:5},tip:"Lazy day: canned tuna, a sauce pouch, one 20 g cheese slice"},
+    {id:"m19",s:"m",n:"Lazy chicken adobo with an adobo mix, with rice",kcal:515,p:33,c:50,ing:{thigh:150,adobomix:.5,garlic:5,rice:60},tip:"Lazy day: savory adobo mix pack"},
     {id:"s1",s:"s",n:"2 boiled eggs and a banana",kcal:240,p:13,c:27,ing:{egg:2,banana:1}},
     {id:"s2",s:"s",n:"Boiled kamote and an egg",kcal:270,p:8,c:45,ing:{kamote:150,egg:1},tip:"Carbs for long-run days"},
     {id:"s3",s:"s",n:"Tokwa with soy-vinegar dip",kcal:180,p:15,c:4,ing:{tokwa:.5}},
@@ -1457,13 +1475,6 @@ select.pick option{color:#000}
   const SLOTS=[["b","Breakfast"],["l","Lunch"],["d","Dinner"],["s","Snack"]];
   const DKEY=["sun","mon","tue","wed","thu","fri","sat"];
   const DNAME=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  // starting week (used until you pick your own meals)
-  const DEFAULT_MENU={
-    sun:{b:"b2",l:"m1",d:"m10",s:"s4"}, mon:{b:"b1",l:"m1",d:"m3",s:"s1"},
-    tue:{b:"b3",l:"m2",d:"m8",s:"s3"}, wed:{b:"b4",l:"m4",d:"m11",s:"s1"},
-    thu:{b:"b1",l:"m2",d:"m9",s:"s5"}, fri:{b:"b3",l:"m10",d:"m7",s:"s3"},
-    sat:{b:"b2",l:"m4",d:"m3",s:"s2"}
-  };
   const SWAPS=[
     ["Lettuce or pechay leaf cups","about 5 kcal a leaf"],
     ["Lumpia wrapper","about 35 kcal a sheet (est.)"],
@@ -1517,19 +1528,23 @@ select.pick option{color:#000}
   // saved state: kept on this phone and synced like the rest of the dashboard
   const PL={
     checks:lsGet("pl-checks")||{ids:{}},
-    menu:lsGet("pl-menu")||null,
+    week:lsGet("pl-week")||{weeks:{}},
     eaten:lsGet("pl-eaten")||{date:"",slots:{}},
     groc:lsGet("pl-groc")||{ids:{}},
     extra:lsGet("pl-extra")||{items:{}},
     content:lsGet("pl-content")||{targets:{},posts:{},ideas:{}}
   };
-  let plTab=lsGet("pl-tab")||"d", plDay=new Date().getDay(), jobs=null;
+  let plTab=lsGet("pl-tab")||"d", jobs=null;
   function plSave(k){
     PL[k].at=Date.now(); lsSet("pl-"+k,PL[k]);
     if(db){ try{ db.doc("plan/"+k).set(PL[k]); }catch(e){ toast("Saved on this phone only"); } }
   }
-  const menu=()=>(PL.menu&&PL.menu.days)||DEFAULT_MENU;
-  const dayMeals=di=>{ const m=menu()[DKEY[di]]||{}; return SLOTS.map(([k])=>MEAL[m[k]]).filter(Boolean); };
+  // each week: pick 2 or 3 main dishes (eaten all week for lunch and dinner), plus a breakfast and a snack
+  const picks=()=>{ const w=(PL.week.weeks||{})[weekStart()]||{}; return {m:(w.m||[]).filter(id=>MEAL[id]),b:MEAL[w.b]?w.b:"",s:MEAL[w.s]?w.s:""}; };
+  const servOf=n=>n?Math.round(14/n):0;   // 14 lunches and dinners a week, split across the dishes
+  function dayPlan(di){ const P=picks(), n=P.m.length;
+    return {b:MEAL[P.b]||null, l:n?MEAL[P.m[(di*2)%n]]:null, d:n?MEAL[P.m[(di*2+1)%n]]:null, s:MEAL[P.s]||null}; }
+  const dayMeals=di=>{ const d=dayPlan(di); return SLOTS.map(([k])=>d[k]).filter(Boolean); };
   const sumOf=list=>list.reduce((a,m)=>({kcal:a.kcal+m.kcal,p:a.p+m.p,c:a.c+m.c,f:a.f+fatOf(m)}),{kcal:0,p:0,c:0,f:0});
   const ck=id=>!!(PL.checks.ids&&PL.checks.ids[id]);
   const row=(id,body,amt,done)=>'<div class="row'+(done?' done':'')+'"><button class="box" type="button" data-ck="'+id+'" aria-label="tick">'+(done?'✓':'')+'</button><div class="nm">'+body+'</div>'+(amt?'<span class="amt">'+amt+'</span>':'')+'</div>';
@@ -1539,8 +1554,8 @@ select.pick option{color:#000}
   function paneDaily(){
     const di=new Date().getDay(), w=PLAN[di], key=todayKey;
     if(PL.eaten.date!==key) PL.eaten={date:key,slots:{}};
-    const ml=menu()[DKEY[di]]||{};
-    const eaten=SLOTS.map(([k])=>PL.eaten.slots[k]?MEAL[ml[k]]:null).filter(Boolean);
+    const dp=dayPlan(di);
+    const eaten=SLOTS.map(([k])=>PL.eaten.slots[k]?dp[k]:null).filter(Boolean);
     const e=sumOf(eaten), planned=sumOf(dayMeals(di));
     const last=weights[weights.length-1];
     let h='<div class="col"><div class="ch">Today<span>'+DNAME[di]+'</span></div><div class="sc">';
@@ -1550,7 +1565,8 @@ select.pick option{color:#000}
     h+='<div class="sub">Weigh-in</div><div class="row"><div class="nm"><b>'+(last?last.kg.toFixed(1)+' kg':'No weight yet')+'</b><i>'+(last?(last.date===key?'Logged today':'Last logged '+last.date.slice(5)):'Log it every morning')+'</i></div><button class="mini" type="button" data-go="w">Log weight</button></div>';
     h+='</div></div>';
     h+='<div class="col"><div class="ch">Today\'s meals<span>'+planned.kcal.toLocaleString("en-US")+' kcal planned</span></div><div class="sc">';
-    h+=SLOTS.map(([k,lab])=>{ const m=MEAL[ml[k]]; if(!m) return ''; const on=!!PL.eaten.slots[k];
+    if(!dayMeals(di).length) h+='<div class="note" style="margin:0">Pick this week\'s dishes in the Weekly tab.</div>';
+    h+=SLOTS.map(([k,lab])=>{ const m=dp[k]; if(!m) return ''; const on=!!PL.eaten.slots[k];
       return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-eat="'+k+'" aria-label="ate it">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(m.n)+'</b><i>'+lab+' · '+m.kcal+' kcal · '+m.p+' g protein</i></div></div>'; }).join("");
     h+='<div class="sub">Eaten so far</div>'+macHtml("Calories",e.kcal,TARGET.kcal," kcal")+macHtml("Protein",e.p,TARGET.p," g")+macHtml("Carbs",e.c,TARGET.c," g")+macHtml("Fat",e.f,TARGET.f," g");
     h+='</div></div>';
@@ -1565,7 +1581,8 @@ select.pick option{color:#000}
   }
   function grocery(){
     const tot={}; let cost=0;
-    for(let i=0;i<7;i++) dayMeals(i).forEach(m=>{ for(const k in m.ing){ tot[k]=(tot[k]||0)+m.ing[k]; } });
+    const P=picks(), add=(id,n)=>{ const m=MEAL[id]; if(!m) return; for(const k in m.ing){ tot[k]=(tot[k]||0)+m.ing[k]*n; } };
+    P.m.forEach(id=>add(id,servOf(P.m.length))); if(P.b) add(P.b,7); if(P.s) add(P.s,7);
     const groups={};
     Object.keys(tot).forEach(k=>{ const g=ING[k].g, q=tot[k], c=q*ING[k].pr; cost+=c; (groups[g]=groups[g]||[]).push({k,q,c}); });
     return {groups,cost};
@@ -1575,23 +1592,28 @@ select.pick option{color:#000}
     if(u==="ml") return (q/1000).toFixed(2).replace(/0$/,"")+" L";
     const n=Math.ceil(q-1e-9); return n+" "+(u==="pc"?"":u+(n>1?"s":"")); };
   function paneWeekly(){
-    const di=plDay, ml=menu()[DKEY[di]]||{}, s=sumOf(dayMeals(di));
-    let h='<div class="col"><div class="ch">Menu · pick your meals<span>'+DNAME[di]+' · '+PLAN[di]+'</span></div>';
-    h+='<div class="days">'+DAYS.map((d,i)=>'<button type="button" data-day="'+i+'" class="'+(i===di?'on':'')+(i===new Date().getDay()?' td':'')+'">'+d+'</button>').join("")+'</div><div class="sc">';
-    h+=SLOTS.map(([k,lab])=>{ const opts=MEALS.filter(m=>m.s===(k==="l"||k==="d"?"m":k)); const cur=MEAL[ml[k]];
-      return '<div class="slot"><label for="pk-'+k+'">'+lab+'</label><select class="pick" id="pk-'+k+'" data-slot="'+k+'"><option value="">None</option>'+
-        opts.map(m=>'<option value="'+m.id+'"'+(cur&&cur.id===m.id?' selected':'')+'>'+esc(m.n)+'</option>').join("")+'</select>'+
-        (cur?'<i>'+cur.kcal+' kcal · '+cur.p+' g protein · about '+peso(costOf(cur))+(cur.tip?' · '+esc(cur.tip):'')+'</i>':'')+'</div>'; }).join("");
-    h+='<div class="sub">'+DNAME[di]+' total</div>'+macHtml("Calories",s.kcal,TARGET.kcal," kcal")+macHtml("Protein",s.p,TARGET.p," g")+macHtml("Carbs",s.c,TARGET.c," g")+macHtml("Fat",s.f,TARGET.f," g");
+    const P=picks(), n=P.m.length, sv=servOf(n);
+    const avgMain=n?sumOf(P.m.map(id=>MEAL[id])):null;
+    const day={kcal:0,p:0,c:0,f:0};
+    if(n){ ["kcal","p","c","f"].forEach(k=>day[k]=2*avgMain[k]/n); }
+    [P.b,P.s].forEach(id=>{ const m=MEAL[id]; if(m){ day.kcal+=m.kcal; day.p+=m.p; day.c+=m.c; day.f+=fatOf(m); } });
+    const pickRow=(m,on,attr,extra)=>'<div class="row'+(on?' done':'')+'"><button class="box" type="button" '+attr+' aria-label="pick">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(m.n)+'</b><i>'+m.kcal+' kcal · '+m.p+' g protein · about '+peso(costOf(m))+' a serving'+(m.tip?' · '+esc(m.tip):'')+(extra||'')+'</i></div></div>';
+    let h='<div class="col"><div class="ch">This week\'s dishes<span>'+n+' of 2 to 3 picked</span></div>';
+    h+='<div class="note" style="margin:0 0 4px">Pick 2 or 3 dishes to eat all week for lunch and dinner. Next week, pick new ones.</div><div class="sc">';
+    h+='<div class="sub" style="margin-top:0">Main dishes</div>'+MEALS.filter(m=>m.s==="m").map(m=>{ const on=P.m.includes(m.id); return pickRow(m,on,'data-pm="'+m.id+'"',on?' · '+sv+' servings':''); }).join("");
+    h+='<div class="sub">Breakfast for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="b").map(m=>pickRow(m,P.b===m.id,'data-pb="'+m.id+'"')).join("");
+    h+='<div class="sub">Snack for the week (pick 1)</div>'+MEALS.filter(m=>m.s==="s").map(m=>pickRow(m,P.s===m.id,'data-ps="'+m.id+'"')).join("");
+    h+='<div class="sub">A typical day with these picks</div>'+macHtml("Calories",day.kcal,TARGET.kcal," kcal")+macHtml("Protein",day.p,TARGET.p," g")+macHtml("Carbs",day.c,TARGET.c," g")+macHtml("Fat",day.f,TARGET.f," g");
     h+='<div class="sub">Lighter bread swaps for beef</div>'+SWAPS.map(([a,b])=>'<div class="row"><div class="nm"><b>'+a+'</b><i>'+b+'</i></div></div>').join("");
     h+='<div class="note">Pita and 6.5 inch figure from FatSecret (USDA), high fiber bread from Eat This Much.</div></div></div>';
-    const g=grocery();
-    h+='<div class="col"><div class="ch">Grocery list<span>about '+peso(g.cost)+' of '+peso(BUDGET_WEEK)+'</span></div>'+barHtml(g.cost,BUDGET_WEEK);
-    h+='<div class="note" style="margin:0 0 4px">Market day: Sunday after your long run, or Monday after a short run.</div><div class="sc">';
-    for(const grp in g.groups){ h+='<div class="sub">'+grp+'</div>'+g.groups[grp].map(x=>{ const on=!!(PL.groc.ids&&PL.groc.ids[x.k]);
+    const g=grocery(), gt=(PL.groc.week===weekStart()&&PL.groc.ids)||{};
+    h+='<div class="col"><div class="ch">Shopping list for the week<span>about '+peso(g.cost)+' of '+peso(BUDGET_WEEK)+'</span></div>'+barHtml(g.cost,BUDGET_WEEK);
+    h+='<div class="note" style="margin:0 0 4px">One market trip: Sunday after your long run, or Monday after a short run.</div><div class="sc">';
+    if(!Object.keys(g.groups).length) h+='<div class="empty">Pick your dishes and the list fills in here.</div>';
+    for(const grp in g.groups){ h+='<div class="sub">'+grp+'</div>'+g.groups[grp].map(x=>{ const on=!!gt[x.k];
       return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-gr="'+x.k+'" aria-label="bought">'+(on?'✓':'')+'</button><div class="nm"><b>'+ING[x.k].n+'</b><i>'+qtyTxt(x.k,x.q)+'</i></div><span class="amt">'+peso(x.c)+'</span></div>'; }).join(""); }
     h+='<div class="note">Plus pantry: oil, soy sauce, vinegar, salt, pepper, chili. Prices are rough market guesses.</div>';
-    h+='</div><div style="flex:none;margin-top:6px"><button class="mini" type="button" data-gclear="1">Clear ticks for a new week</button></div></div>';
+    h+='</div></div>';
     return h;
   }
   function buyCol(key){
@@ -1683,9 +1705,13 @@ select.pick option{color:#000}
     if(d.ck){ PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[d.ck]) delete PL.checks.ids[d.ck]; else PL.checks.ids[d.ck]=true; plSave("checks"); }
     else if(d.wk){ med.wk=!med.wk; renderCL(); saveMed(); }
     else if(d.eat){ if(PL.eaten.date!==todayKey) PL.eaten={date:todayKey,slots:{}}; if(PL.eaten.slots[d.eat]) delete PL.eaten.slots[d.eat]; else PL.eaten.slots[d.eat]=true; plSave("eaten"); }
-    else if(d.gr){ PL.groc.ids=PL.groc.ids||{}; if(PL.groc.ids[d.gr]) delete PL.groc.ids[d.gr]; else PL.groc.ids[d.gr]=true; plSave("groc"); }
-    else if(d.gclear){ PL.groc={ids:{}}; plSave("groc"); toast("Grocery ticks cleared"); }
-    else if(d.day!==undefined){ plDay=+d.day; }
+    else if(d.gr){ const wk=weekStart(); if(PL.groc.week!==wk) PL.groc={week:wk,ids:{}}; PL.groc.ids=PL.groc.ids||{}; if(PL.groc.ids[d.gr]) delete PL.groc.ids[d.gr]; else PL.groc.ids[d.gr]=true; plSave("groc"); }
+    else if(d.pm||d.pb||d.ps){ const wk=weekStart(); PL.week.weeks=PL.week.weeks||{}; const w=Object.assign({m:[],b:"",s:""},copy(PL.week.weeks[wk]||{}));
+      w.m=(w.m||[]).filter(id=>MEAL[id]);
+      if(d.pm){ const i=w.m.indexOf(d.pm); if(i>=0) w.m.splice(i,1); else if(w.m.length>=3){ toast("Up to 3 dishes a week. Untick one first."); return; } else w.m.push(d.pm); }
+      if(d.pb) w.b = w.b===d.pb?"":d.pb;
+      if(d.ps) w.s = w.s===d.ps?"":d.ps;
+      PL.week.weeks[wk]=w; plSave("week"); }
     else if(d.rm){ delete PL.extra.items[d.rm]; plSave("extra"); }
     else if(d.go==="w"){ const i=[...track.children].findIndex(s=>s.contains($("wheel"))); if(i>=0){ go(i); hold(); } return; }
     else if(b.id==="pl-add-b"){ plAdd(); return; }
@@ -1699,12 +1725,6 @@ select.pick option{color:#000}
     else return;
     renderPlanner();
   });
-  $("planner").addEventListener("change",e=>{
-    const s=e.target; if(!s.dataset||!s.dataset.slot) return;
-    const days=copy(menu()); const k=DKEY[plDay]; days[k]=Object.assign({},days[k]); 
-    if(s.value) days[k][s.dataset.slot]=s.value; else delete days[k][s.dataset.slot];
-    PL.menu={days}; plSave("menu"); s.blur(); setTimeout(renderPlanner,0);
-  });
   function plAdd(){
     const inp=$("pl-add-t"); if(!inp) return; const v=inp.value.trim(); if(!v) return;
     PL.extra.items=PL.extra.items||{}; PL.extra.items["x"+Date.now()]={t:v,list:$("pl-add-l").value};
@@ -1715,7 +1735,7 @@ select.pick option{color:#000}
   $("planner").addEventListener("focusout",()=>setTimeout(renderPlanner,50));
   function bindPlanner(){
     if(!db) return;
-    ["checks","menu","eaten","groc","extra","content"].forEach(k=>{ try{ db.doc("plan/"+k).onSnapshot(s=>{ const d=dataOf(s); if(d&&(d.at||0)>=(PL[k]&&PL[k].at||0)&&JSON.stringify(d)!==JSON.stringify(PL[k])){ PL[k]=copy(d); lsSet("pl-"+k,PL[k]); renderPlanner(); } }); }catch(e){} });
+    ["checks","week","eaten","groc","extra","content"].forEach(k=>{ try{ db.doc("plan/"+k).onSnapshot(s=>{ const d=dataOf(s); if(d&&(d.at||0)>=(PL[k]&&PL[k].at||0)&&JSON.stringify(d)!==JSON.stringify(PL[k])){ PL[k]=copy(d); lsSet("pl-"+k,PL[k]); renderPlanner(); } }); }catch(e){} });
   }
   /* job postings: jobs.json in this repo, filled by a scheduled search, checked every 10 minutes */
   async function pullJobs(){ try{ const r=await fetch("jobs.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); if(JSON.stringify(j)!==JSON.stringify(jobs)){ jobs=j; renderPlanner(); } }catch(e){} }
