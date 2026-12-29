@@ -338,6 +338,20 @@ select.pick option{color:#000}
 #pl-r{grid-template-columns:repeat(3,minmax(0,1fr))}
 #pl-p{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
 #pl-c{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
+.hpane{flex:1;min-height:0;display:none;gap:10px}
+.hpane.on{display:grid}
+#h-todo.on{display:flex;flex-direction:column;gap:0}
+#h-goals{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
+#h-news{grid-template-columns:repeat(3,minmax(0,1fr))}
+#h-baguio{grid-template-columns:repeat(2,minmax(0,1fr))}
+#h-market.on{display:flex;flex-direction:column}
+#hub .sc .ev:first-child,#hub .sc .item:first-child{border-top:0}
+.hsub{display:flex;justify-content:space-between;align-items:baseline;flex:none;margin-bottom:6px;font-size:13px;color:var(--mute)}
+#hub .head h1{font-size:22px}
+#hub .ev{padding:9px 0}
+#hub .ev a,#hub .ev .tt{font-size:15px}
+#hub .ev .m{font-size:13px}
+#hub .tab{padding:6px 12px}
 </style>
 </head>
 <body>
@@ -358,14 +372,36 @@ select.pick option{color:#000}
       <canvas class="g-fg" id="g-fg"></canvas>
     </section>
 
-    <!-- 1 PRIORITIES -->
-    <section class="slide">
-      <div class="head"><h1>Tasks</h1><small id="cl-count"></small></div>
-      <div class="prog"><i id="cl-bar"></i></div>
-      <div class="list" id="cl-list"></div>
-      <div class="add" id="cl-form">
-        <input id="cl-input" placeholder="Add a task…" maxlength="80" autocomplete="off" enterkeyhint="done">
-        <button class="btn addbtn" type="button" id="cl-add">Add task</button>
+    <!-- 1 HUB: things to do, goals, news, market, Baguio in tabs -->
+    <section class="slide" id="hub">
+      <div class="head"><h1 id="hub-h">Things to do</h1>
+        <div class="pl-tabs" id="hub-tabs">
+          <button class="tab" type="button" data-h="todo">Things to do</button>
+          <button class="tab" type="button" data-h="goals">Goals</button>
+          <button class="tab" type="button" data-h="news">News</button>
+          <button class="tab" type="button" data-h="market">Market</button>
+          <button class="tab" type="button" data-h="baguio">What's up Baguio</button>
+        </div>
+      </div>
+      <div class="hpane" id="h-todo">
+        <div class="hsub"><span>Your list</span><small id="cl-count"></small></div>
+        <div class="prog"><i id="cl-bar"></i></div>
+        <div class="list" id="cl-list"></div>
+        <div class="add" id="cl-form">
+          <input id="cl-input" placeholder="Add a task…" maxlength="80" autocomplete="off" enterkeyhint="done">
+          <button class="btn addbtn" type="button" id="cl-add">Add task</button>
+        </div>
+      </div>
+      <div class="hpane" id="h-goals"></div>
+      <div class="hpane" id="h-news">
+        <div class="col"><div class="ch">What Claude can do<span id="u-news"></span></div><div class="sc" id="p-news"><div class="empty">Loading…</div></div></div>
+        <div class="col"><div class="ch">Brownouts · Loakan<span id="u-bo"></span></div><div class="sc" id="p-bo"><div class="empty">Loading…</div></div></div>
+        <div class="col"><div class="ch">Apple Maps job watch<span id="u-am"></span></div><div class="sc" id="p-am"><div class="empty">Loading…</div></div></div>
+      </div>
+      <div class="hpane" id="h-market"><small id="u-ch" style="display:none"></small><div class="charts" id="p-ch"><div class="empty">Loading…</div></div></div>
+      <div class="hpane" id="h-baguio">
+        <div class="col"><div class="ch">Runs and fitness<span id="u-runs"></span></div><div class="sc" id="p-runs"><div class="empty">Loading…</div></div></div>
+        <div class="col"><div class="ch">Weekend photo and video workshops<span id="u-ws"></span></div><div class="sc" id="p-ws"><div class="empty">Loading…</div></div></div>
       </div>
     </section>
 
@@ -377,7 +413,6 @@ select.pick option{color:#000}
           <button class="tab" type="button" data-t="w">Weekly</button>
           <button class="tab" type="button" data-t="r">Recipes</button>
           <button class="tab" type="button" data-t="m">Monthly</button>
-          <button class="tab" type="button" data-t="q">Quarterly</button>
           <button class="tab" type="button" data-t="c">Content</button>
           <button class="tab" type="button" data-t="p">Private</button>
         </div>
@@ -386,7 +421,6 @@ select.pick option{color:#000}
       <div class="pane" id="pl-w"></div>
       <div class="pane" id="pl-r"></div>
       <div class="pane" id="pl-m"></div>
-      <div class="pane" id="pl-q"></div>
       <div class="pane" id="pl-c"></div>
       <div class="pane" id="pl-p"></div>
     </section>
@@ -407,39 +441,6 @@ select.pick option{color:#000}
           <div id="w-week" style="display:none"></div>
         </div>
       </div>
-    </section>
-
-    <!-- 4 MARKET TRENDS -->
-    <section class="slide">
-      <div class="head" style="display:none"><small id="u-ch"></small></div>
-      <div class="charts" id="p-ch"><div class="empty">Loading…</div></div>
-    </section>
-
-    <!-- 5 WHAT'S UP BAGUIO -->
-    <section class="slide">
-      <div class="head"><h1>What's up Baguio</h1><small id="u-runs"></small><small id="u-ws" style="display:none"></small></div>
-      <div class="bag">
-        <div class="bcol"><div class="bh">Runs &amp; fitness</div><div class="feed1" id="p-runs"><div class="empty">Loading…</div></div></div>
-        <div class="bcol"><div class="bh">Weekend photo &amp; video workshops</div><div class="feed1" id="p-ws"><div class="empty">Loading…</div></div></div>
-      </div>
-    </section>
-
-    <!-- 4b BROWNOUT -->
-    <section class="slide">
-      <div class="head"><h1>Brownouts · Loakan</h1><small id="u-bo"></small></div>
-      <div class="feed" id="p-bo"><div class="empty">Loading…</div></div>
-    </section>
-
-    <!-- 4c APPLE MAPS JOB WATCH -->
-    <section class="slide">
-      <div class="head"><h1>Apple Maps job watch</h1><small id="u-am"></small></div>
-      <div class="feed" id="p-am"><div class="empty">Loading…</div></div>
-    </section>
-
-    <!-- 5 CLAUDE NEWS -->
-    <section class="slide">
-      <div class="head"><h1>What Claude can do</h1><small id="u-news"></small></div>
-      <div class="feed" id="p-news"><div class="empty">Loading…</div></div>
     </section>
 
   </div>
@@ -1653,7 +1654,7 @@ select.pick option{color:#000}
     extra:lsGet("pl-extra")||{items:{}},
     content:lsGet("pl-content")||{targets:{},posts:{},ideas:{}}
   };
-  let plTab=lsGet("pl-tab")||"d", plRec=lsGet("pl-rec")||"m1", jobs=null;
+  let plTab=lsGet("pl-tab")||"d"; if(plTab==="q") plTab="d"; let plRec=lsGet("pl-rec")||"m1", jobs=null;
   function plSave(k){
     PL[k].at=Date.now(); lsSet("pl-"+k,PL[k]);
     if(db){ try{ db.doc("plan/"+k).set(PL[k]); }catch(e){ toast("Saved on this phone only"); } }
@@ -1844,11 +1845,24 @@ select.pick option{color:#000}
   function renderPlanner(){
     const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#planner")&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return; // don't redraw under the keyboard or a picker
     [...$("pl-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===plTab));
-    ["d","w","r","m","q","c","p"].forEach(t=>$("pl-"+t).classList.toggle("on",t===plTab));
+    ["d","w","r","m","c","p"].forEach(t=>$("pl-"+t).classList.toggle("on",t===plTab));
     const p=$("pl-"+plTab), sc=[...p.querySelectorAll(".sc")].map(e=>e.scrollTop);
     p.innerHTML = plTab==="d"?paneDaily():plTab==="w"?paneWeekly():plTab==="r"?paneRecipes():plTab==="m"?paneMonthly():plTab==="c"?paneContent():plTab==="p"?panePrivate():paneQuarterly();
     [...p.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; });
+    if(typeof renderHub==="function") renderHub();
   }
+  /* hub page: things to do, goals, news, market, Baguio, one tab at a time */
+  const HUB_T={todo:"Things to do",goals:"Goals",news:"News",market:"Market",baguio:"What's up Baguio"};
+  let hubTab=lsGet("hub-tab")||"todo"; if(!HUB_T[hubTab]) hubTab="todo";
+  function renderHub(){
+    [...$("hub-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.h===hubTab));
+    Object.keys(HUB_T).forEach(t=>$("h-"+t).classList.toggle("on",t===hubTab));
+    $("hub-h").textContent=HUB_T[hubTab];
+    if(hubTab==="goals"){ const g=$("h-goals"), sc=[...g.querySelectorAll(".sc")].map(e=>e.scrollTop); g.innerHTML=paneQuarterly(); [...g.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); }
+  }
+  $("hub-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; hubTab=b.dataset.h; lsSet("hub-tab",hubTab); renderHub(); });
+  $("h-goals").addEventListener("click",e=>{ const b=e.target.closest("button[data-ck]"); if(!b) return; const k=b.dataset.ck;
+    PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[k]) delete PL.checks.ids[k]; else PL.checks.ids[k]=true; plSave("checks"); });
   $("pl-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; plTab=b.dataset.t; lsSet("pl-tab",plTab); renderPlanner(); });
   $("planner").addEventListener("click",e=>{
     const b=e.target.closest("button"); if(!b||b.closest("#pl-tabs")) return;
