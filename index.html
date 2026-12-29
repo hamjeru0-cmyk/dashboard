@@ -344,7 +344,7 @@ select.pick option{color:#000}
 #h-goals{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
 #h-news{grid-template-columns:repeat(3,minmax(0,1fr))}
 #h-baguio{grid-template-columns:repeat(2,minmax(0,1fr))}
-#h-market.on{display:flex;flex-direction:column}
+#h-market.on,#h-food.on{display:flex;flex-direction:column}
 #hub .sc .ev:first-child,#hub .sc .item:first-child{border-top:0}
 .hsub{display:flex;justify-content:space-between;align-items:baseline;flex:none;margin-bottom:6px;font-size:13px;color:var(--mute)}
 #hub .head h1{font-size:22px}
@@ -377,6 +377,7 @@ select.pick option{color:#000}
       <div class="head"><h1 id="hub-h">Things to do</h1>
         <div class="pl-tabs" id="hub-tabs">
           <button class="tab" type="button" data-h="todo">Things to do</button>
+          <button class="tab" type="button" data-h="food">Food</button>
           <button class="tab" type="button" data-h="goals">Goals</button>
           <button class="tab" type="button" data-h="news">News</button>
           <button class="tab" type="button" data-h="market">Market</button>
@@ -391,6 +392,14 @@ select.pick option{color:#000}
           <input id="cl-input" placeholder="Add a task…" maxlength="80" autocomplete="off" enterkeyhint="done">
           <button class="btn addbtn" type="button" id="cl-add">Add task</button>
         </div>
+      </div>
+      <div class="hpane" id="h-food">
+        <div class="pl-tabs" id="food-tabs" style="flex:none;margin-bottom:8px">
+          <button class="tab" type="button" data-f="w">This week's menu and shopping</button>
+          <button class="tab" type="button" data-f="r">Recipes</button>
+        </div>
+        <div class="pane" id="pl-w"></div>
+        <div class="pane" id="pl-r"></div>
       </div>
       <div class="hpane" id="h-goals"></div>
       <div class="hpane" id="h-news">
@@ -410,16 +419,12 @@ select.pick option{color:#000}
       <div class="head"><h1>Planner</h1>
         <div class="pl-tabs" id="pl-tabs">
           <button class="tab" type="button" data-t="d">Daily</button>
-          <button class="tab" type="button" data-t="w">Weekly</button>
-          <button class="tab" type="button" data-t="r">Recipes</button>
           <button class="tab" type="button" data-t="m">Monthly</button>
           <button class="tab" type="button" data-t="c">Content</button>
           <button class="tab" type="button" data-t="p">Private</button>
         </div>
       </div>
       <div class="pane" id="pl-d"></div>
-      <div class="pane" id="pl-w"></div>
-      <div class="pane" id="pl-r"></div>
       <div class="pane" id="pl-m"></div>
       <div class="pane" id="pl-c"></div>
       <div class="pane" id="pl-p"></div>
@@ -1654,7 +1659,7 @@ select.pick option{color:#000}
     extra:lsGet("pl-extra")||{items:{}},
     content:lsGet("pl-content")||{targets:{},posts:{},ideas:{}}
   };
-  let plTab=lsGet("pl-tab")||"d"; if(plTab==="q") plTab="d"; let plRec=lsGet("pl-rec")||"m1", jobs=null;
+  let plTab=lsGet("pl-tab")||"d"; if(!["d","m","c","p"].includes(plTab)) plTab="d"; let foodTab=lsGet("food-tab")==="r"?"r":"w"; let plRec=lsGet("pl-rec")||"m1", jobs=null;
   function plSave(k){
     PL[k].at=Date.now(); lsSet("pl-"+k,PL[k]);
     if(db){ try{ db.doc("plan/"+k).set(PL[k]); }catch(e){ toast("Saved on this phone only"); } }
@@ -1842,13 +1847,16 @@ select.pick option{color:#000}
     h+='</div></div>';
     return h;
   }
+  const PANES={d:()=>paneDaily(),w:()=>paneWeekly(),r:()=>paneRecipes(),m:()=>paneMonthly(),c:()=>paneContent(),p:()=>panePrivate()};
+  function drawPane(t){ const p=$("pl-"+t), sc=[...p.querySelectorAll(".sc")].map(e=>e.scrollTop); p.innerHTML=PANES[t](); [...p.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); }
   function renderPlanner(){
-    const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#planner")&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return; // don't redraw under the keyboard or a picker
+    const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#planner,#h-food")&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)) return; // don't redraw under the keyboard or a picker
     [...$("pl-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.t===plTab));
-    ["d","w","r","m","c","p"].forEach(t=>$("pl-"+t).classList.toggle("on",t===plTab));
-    const p=$("pl-"+plTab), sc=[...p.querySelectorAll(".sc")].map(e=>e.scrollTop);
-    p.innerHTML = plTab==="d"?paneDaily():plTab==="w"?paneWeekly():plTab==="r"?paneRecipes():plTab==="m"?paneMonthly():plTab==="c"?paneContent():plTab==="p"?panePrivate():paneQuarterly();
-    [...p.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; });
+    ["d","m","c","p"].forEach(t=>$("pl-"+t).classList.toggle("on",t===plTab));
+    drawPane(plTab);
+    [...$("food-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.f===foodTab));
+    ["w","r"].forEach(t=>$("pl-"+t).classList.toggle("on",t===foodTab));
+    drawPane(foodTab);
     if(typeof renderHub==="function") renderHub();
   }
   /* hub page: things to do, goals, news, market, Baguio, one tab at a time */
@@ -1864,8 +1872,9 @@ select.pick option{color:#000}
   $("h-goals").addEventListener("click",e=>{ const b=e.target.closest("button[data-ck]"); if(!b) return; const k=b.dataset.ck;
     PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[k]) delete PL.checks.ids[k]; else PL.checks.ids[k]=true; plSave("checks"); });
   $("pl-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; plTab=b.dataset.t; lsSet("pl-tab",plTab); renderPlanner(); });
-  $("planner").addEventListener("click",e=>{
-    const b=e.target.closest("button"); if(!b||b.closest("#pl-tabs")) return;
+  $("food-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; foodTab=b.dataset.f; lsSet("food-tab",foodTab); renderPlanner(); });
+  [$("planner"),$("h-food")].forEach(el=>el.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b||b.closest("#pl-tabs,#food-tabs")) return;
     const d=b.dataset;
     if(d.ck){ PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[d.ck]) delete PL.checks.ids[d.ck]; else PL.checks.ids[d.ck]=true; plSave("checks"); }
     else if(d.wk){ med.wk=!med.wk; renderCL(); saveMed(); }
@@ -1891,16 +1900,16 @@ select.pick option{color:#000}
     else if(d.rmi){ delete PL.content.ideas[d.rmi]; plSave("content"); }
     else return;
     renderPlanner();
-  });
+  }));
   function plAdd(){
     const inp=$("pl-add-t"); if(!inp) return; const v=inp.value.trim(); if(!v) return;
     PL.extra.items=PL.extra.items||{}; PL.extra.items["x"+Date.now()]={t:v,list:$("pl-add-l").value};
     inp.value=""; inp.blur(); plSave("extra"); toast("Added"); renderPlanner();
   }
-  $("planner").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.keyCode===13){ if(e.target.id==="pl-add-t"){ e.preventDefault(); plAdd(); } else if(e.target.dataset&&e.target.dataset.ci){ e.preventDefault(); addIdea(e.target.dataset.ci); } else if(e.target.dataset&&e.target.dataset.pva){ e.preventDefault(); privAdd(e.target.dataset.pva); } } });
-  let pvT, rnT; $("planner").addEventListener("input",e=>{ if(e.target.id==="pv-note"){ PRIV.note=e.target.value; clearTimeout(pvT); pvT=setTimeout(privSave,400); }
-    else if(e.target.id==="rec-note"){ PL.notes.ids=PL.notes.ids||{}; const v=e.target.value, id=e.target.dataset.note; if(v.trim()) PL.notes.ids[id]=v; else delete PL.notes.ids[id]; clearTimeout(rnT); rnT=setTimeout(()=>plSave("notes"),800); } });
-  $("planner").addEventListener("focusout",()=>setTimeout(renderPlanner,50));
+  [$("planner"),$("h-food")].forEach(el=>el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.keyCode===13){ if(e.target.id==="pl-add-t"){ e.preventDefault(); plAdd(); } else if(e.target.dataset&&e.target.dataset.ci){ e.preventDefault(); addIdea(e.target.dataset.ci); } else if(e.target.dataset&&e.target.dataset.pva){ e.preventDefault(); privAdd(e.target.dataset.pva); } } }));
+  let pvT, rnT; [$("planner"),$("h-food")].forEach(el=>el.addEventListener("input",e=>{ if(e.target.id==="pv-note"){ PRIV.note=e.target.value; clearTimeout(pvT); pvT=setTimeout(privSave,400); }
+    else if(e.target.id==="rec-note"){ PL.notes.ids=PL.notes.ids||{}; const v=e.target.value, id=e.target.dataset.note; if(v.trim()) PL.notes.ids[id]=v; else delete PL.notes.ids[id]; clearTimeout(rnT); rnT=setTimeout(()=>plSave("notes"),800); } }));
+  [$("planner"),$("h-food")].forEach(el=>el.addEventListener("focusout",()=>setTimeout(renderPlanner,50)));
   function bindPlanner(){
     if(!db) return;
     ["checks","week","eaten","groc","extra","content","notes"].forEach(k=>{ try{ db.doc("plan/"+k).onSnapshot(s=>{ const d=dataOf(s); if(d&&(d.at||0)>=(PL[k]&&PL[k].at||0)&&JSON.stringify(d)!==JSON.stringify(PL[k])){ PL[k]=copy(d); lsSet("pl-"+k,PL[k]); renderPlanner(); } }); }catch(e){} });
