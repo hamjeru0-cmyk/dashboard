@@ -1693,7 +1693,7 @@ select.pick option{color:#000}
     h+='<div class="sub">Weigh-in</div><div class="row"><div class="nm"><b>'+(last?last.kg.toFixed(1)+' kg':'No weight yet')+'</b><i>'+(last?(last.date===key?'Logged today':'Last logged '+last.date.slice(5)):'Log it every morning')+'</i></div><button class="mini" type="button" data-go="w">Log weight</button></div>';
     h+='</div></div>';
     h+='<div class="col"><div class="ch">Today\'s meals<span>'+planned.kcal.toLocaleString("en-US")+' kcal planned</span></div><div class="sc">';
-    if(!dayMeals(di).length) h+='<div class="note" style="margin:0">Pick this week\'s dishes in the Weekly tab.</div>';
+    if(!dayMeals(di).length) h+='<div class="note" style="margin:0">Pick this week\'s dishes in the Food tab on the page before this one.</div>';
     h+=SLOTS.map(([k,lab])=>{ const m=dp[k]; if(!m) return ''; const on=!!PL.eaten.slots[k];
       return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-eat="'+k+'" aria-label="ate it">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(m.n)+'</b><i>'+lab+' · '+m.kcal+' kcal · '+m.p+' g protein</i></div></div>'; }).join("");
     h+='<div class="sub">Eaten so far</div>'+macHtml("Calories",e.kcal,TARGET.kcal," kcal")+macHtml("Protein",e.p,TARGET.p," g")+macHtml("Carbs",e.c,TARGET.c," g")+macHtml("Fat",e.f,TARGET.f," g");
