@@ -9,13 +9,6 @@
         "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
       },
       {
-        "title": "Mt. Purgatory via Mangisi Traverse",
-        "date": "Dec 29",
-        "place": "Bokod, Benguet",
-        "note": "Day hike, pick-up at MCDO Insular, Baguio",
-        "url": "https://allevents.in/baguio/mt-purgatory-via-mangisi-traverse-day-hike/200031264184748"
-      },
-      {
         "title": "Alang Salacsac Dayhike with drone shots",
         "date": "Dec 30",
         "place": "Mt. Tugew, Kayapa, Nueva Vizcaya",
@@ -49,9 +42,30 @@
         "place": "Kayapa, Nueva Vizcaya",
         "note": "Trail running festival; check page for categories",
         "url": "https://allevents.in/baguio/2027-philippine-mountain-trail-festival/200030554453321"
+      },
+      {
+        "title": "VJ100 Ultra Trail Challenge",
+        "date": "Jan 9-10, 2027",
+        "place": "Camp John Hay, Baguio",
+        "note": "Ultra trail race; check page for distances",
+        "url": "https://www.hammernutrition.ph/pages/event/vj100-ultra-trail-challenge-2027-01-09"
+      },
+      {
+        "title": "New Year's Fun Run Baguio 2027",
+        "date": "Jan 10, 2027",
+        "place": "Burnham Park, Baguio",
+        "note": "Community fun run; check page for categories",
+        "url": "https://www.hammernutrition.ph/pages/event/new-years-fun-run-baguio-2027-01-10"
+      },
+      {
+        "title": "Arc of Champions Baguio - Leg 1",
+        "date": "Jan 24, 2027",
+        "place": "Burnham Park, Baguio",
+        "note": "Race series opener; check page for details",
+        "url": "https://www.hammernutrition.ph/pages/event/arc-of-champions-baguio-leg-1-2027-01-24"
       }
     ],
-    "updated": "Dec 29",
+    "updated": "Dec 30",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -102,7 +116,7 @@
         "url": "https://www.anthropic.com/research/aligning-claude"
       }
     ],
-    "updated": "Dec 29",
+    "updated": "Dec 30",
     "weekly": {
       "label": "Week of Dec 21",
       "items": [
