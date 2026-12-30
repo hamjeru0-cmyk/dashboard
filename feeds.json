@@ -9,13 +9,6 @@
         "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
       },
       {
-        "title": "Alang Salacsac Dayhike with drone shots",
-        "date": "Dec 30",
-        "place": "Mt. Tugew, Kayapa, Nueva Vizcaya",
-        "note": "Day hike by JD Wanders",
-        "url": "https://allevents.in/baguio/alang-salacsac-dayhike-with-solo-drone-shots-jd-wanders/200029528742546"
-      },
-      {
         "title": "2027 Baguio Backyard Ultra",
         "date": "Jan 8, 2027, 7 AM",
         "place": "Camp John Hay, Baguio City",
@@ -65,7 +58,7 @@
         "url": "https://www.hammernutrition.ph/pages/event/arc-of-champions-baguio-leg-1-2027-01-24"
       }
     ],
-    "updated": "Dec 30",
+    "updated": "Dec 31",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -86,40 +79,50 @@
   "feed/news": {
     "items": [
       {
-        "title": "Projects can now message each other",
-        "summary": "One project can send messages to your other projects (beta).",
-        "url": "https://claude.com/changelog/projects-can-message-each-other"
+        "title": "Desktop app update adds live artifacts",
+        "summary": "Dec 29 release: live artifacts, managed projects, faster Code mode, privacy options.",
+        "url": "https://claude.com/docs/cowork/changelog#v20-10192-0"
       },
       {
-        "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
-        "summary": "New models for coding, analysis and visual work, same API prices.",
-        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        "title": "Desktop update bundles Claude Code 2.1.358",
+        "summary": "Dec 30 release refreshes the bundled Claude Code and SSH host support.",
+        "url": "https://claude.com/docs/cowork/changelog#v20-10192-1"
       },
       {
-        "title": "Claude 3D Builds now in beta",
-        "summary": "Describe a part and Claude designs a 3D model to refine.",
-        "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+        "title": "Desktop update: stronger SSH, memory and media",
+        "summary": "Dec 28 release fixes browser and task bugs, adds admin controls.",
+        "url": "https://claude.com/docs/cowork/changelog#v20-3155-1"
       },
       {
-        "title": "Claude Code advisor turns off in January",
-        "summary": "The experimental advisor is off by default from Jan 5, 2027.",
-        "url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default"
-      },
-      {
-        "title": "Choose model and effort in Claude Duet",
-        "summary": "Duet users can now pick the model and effort level.",
-        "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans"
-      },
-      {
-        "title": "Sharing our current approach to aligning Claude",
-        "summary": "Two reports on how Anthropic trains and tests Claude's alignment.",
-        "url": "https://www.anthropic.com/research/aligning-claude"
+        "title": "Claude Code 2.1.358: safer auto mode on Windows",
+        "summary": "Auto mode now checks hidden rm targets in Git Bash.",
+        "url": "https://code.claude.com/docs/en/changelog"
       }
     ],
-    "updated": "Dec 30",
+    "updated": "Dec 31",
     "weekly": {
       "label": "Week of Dec 21",
       "items": [
+        {
+          "title": "Desktop app update adds live artifacts",
+          "summary": "Dec 29 release: live artifacts, managed projects, faster Code mode, privacy options.",
+          "url": "https://claude.com/docs/cowork/changelog#v20-10192-0"
+        },
+        {
+          "title": "Desktop update bundles Claude Code 2.1.358",
+          "summary": "Dec 30 release refreshes the bundled Claude Code and SSH host support.",
+          "url": "https://claude.com/docs/cowork/changelog#v20-10192-1"
+        },
+        {
+          "title": "Desktop update: stronger SSH, memory and media",
+          "summary": "Dec 28 release fixes browser and task bugs, adds admin controls.",
+          "url": "https://claude.com/docs/cowork/changelog#v20-3155-1"
+        },
+        {
+          "title": "Claude Code 2.1.358: safer auto mode on Windows",
+          "summary": "Auto mode now checks hidden rm targets in Git Bash.",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
         {
           "title": "Claude Opus 5.6 and Sonnet 5.6 launch",
           "summary": "New models arrive at the same API prices as before.",
