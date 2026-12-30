@@ -352,6 +352,60 @@ select.pick option{color:#000}
 #hub .ev a,#hub .ev .tt{font-size:15px}
 #hub .ev .m{font-size:13px}
 #hub .tab{padding:6px 12px}
+/* ===== breathing room (Dec 30): 8px grid, bigger type, 44px touch targets, at most 2 to 3 cards across ===== */
+.slide{padding:6px 6px 30px}
+.head{margin-bottom:14px;align-items:center}
+.head h1{font-size:24px}
+#hub-h{display:none}
+#hub .head{justify-content:flex-start}
+.pl-tabs{gap:8px;flex-wrap:nowrap}
+.tab{min-height:44px;padding:8px 15px;font-size:15px}
+.tab small{font-size:12px;color:inherit;opacity:.75;margin-left:2px}
+.pane,.hpane{gap:14px}
+.col{padding:14px 16px;border-radius:18px}
+.ch{font-size:12px;margin-bottom:8px}
+.ch span{font-size:12px}
+.row{padding:11px 0;gap:12px;font-size:16px;line-height:1.35}
+.slide:not(.home) .row .box{width:32px;height:32px;border-radius:10px;font-size:16px;flex:none}
+.nm i{font-size:13px;margin-top:2px;line-height:1.35}
+.amt{font-size:14px}
+.sub{font-size:12px;margin:16px 0 4px}
+.note{font-size:13px;line-height:1.45;margin-top:10px}
+.mac{font-size:14px}
+.bar{height:7px;margin:5px 0 10px}
+.mini{min-height:40px;padding:8px 14px;font-size:14px}
+.strip{gap:6px;margin:12px 0 8px}
+.strip span{font-size:11px;padding:6px 0;border-radius:10px}
+.strip span b{font-size:12px}
+.wo{font-size:26px}
+.goals{gap:12px}
+.goal{padding:10px 14px;border-radius:16px}
+.goal i{font-size:12px;margin-top:2px}
+.goal.big{margin-bottom:10px;padding:12px 14px}
+.goal.big b{font-size:17px}
+.goal.big i{font-size:13px}
+.addrow{gap:8px;margin-top:10px}
+.addrow input,.addrow select{padding:10px 12px;min-height:44px}
+.x2{min-width:44px;min-height:44px;font-size:22px}
+.item{padding:14px 0;font-size:19px}
+.add{margin-top:14px}
+.add input{min-height:48px}
+.ev{padding:12px 0}
+#hub .ev{padding:12px 0}
+#hub .ev a,#hub .ev .tt{font-size:16px}
+#hub .ev .m{font-size:14px;margin-top:4px}
+.charts{gap:14px}
+.bag{gap:14px}
+/* fewer cards across */
+#pl-d{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
+#pl-d>.col:nth-child(2){grid-column:2;grid-row:1/3}
+#pl-d>.col:nth-child(3){grid-column:1;grid-row:2}
+#pl-m{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#pl-p{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto repeat(2,minmax(0,1fr))}
+#pl-r{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.2fr)}
+#h-goals{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr)}
+#h-news{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+#h-news>.col:nth-child(1){grid-row:1/3}
 </style>
 </head>
 <body>
@@ -1775,12 +1829,17 @@ select.pick option{color:#000}
     h+='<div class="addrow"><input id="pl-add-t" placeholder="Add an item…" maxlength="60" autocomplete="off" enterkeyhint="done"><div><select id="pl-add-l" aria-label="List"><option value="todo">To do</option><option value="kitchen">Kitchen</option><option value="gym">Gym</option><option value="house">House</option></select><button class="mini" type="button" id="pl-add-b">Add</button></div></div></div>';
     return h;
   }
+  let goalQ=0;
   function paneQuarterly(){
     const now=new Date(), y=now.getFullYear(), qn=y<2027?1:Math.floor(now.getMonth()/3)+1;
-    let h='<div class="goals">'+GOALS.map(([a,b])=>'<div class="goal"><b>'+a+'</b><i>'+b+'</i></div>').join("")+'</div>';
-    h+=QUARTERS.map(Q=>{ const ids=Q.items.map((_,i)=>"q"+Q.q+"-"+i), d=ids.filter(ck).length;
-      return '<div class="col'+(Q.q===qn?' now':'')+'"><div class="ch">'+Q.t+'<span>'+d+'/'+ids.length+'</span></div><div class="wo" style="font-size:17px;margin-bottom:4px">'+Q.h+'</div><div class="sc">'+
-        Q.items.map((t,i)=>row(ids[i],'<b>'+esc(t)+'</b>','',ck(ids[i]))).join("")+'</div></div>'; }).join("");
+    const sel=goalQ||qn, Q=QUARTERS.find(x=>x.q===sel)||QUARTERS[0];
+    let h='<div class="col"><div class="ch">Big goals<span>2027</span></div><div class="sc">'+GOALS.map(([a,b])=>'<div class="goal big"><b>'+a+'</b><i>'+b+'</i></div>').join("")+'</div></div>';
+    const qpill=x=>{ const ids=x.items.map((_,i)=>"q"+x.q+"-"+i), d=ids.filter(ck).length;
+      return '<button class="tab'+(x.q===sel?' on':'')+'" type="button" data-gq="'+x.q+'">Q'+x.q+(x.q===qn?' · now':'')+' <small>'+d+'/'+ids.length+'</small></button>'; };
+    const ids=Q.items.map((_,i)=>"q"+Q.q+"-"+i), d=ids.filter(ck).length;
+    h+='<div class="col'+(Q.q===qn?' now':'')+'"><div class="pl-tabs" style="flex:none;margin-bottom:10px">'+QUARTERS.map(qpill).join("")+'</div>'+
+      '<div class="ch">'+Q.t+'<span>'+d+' of '+ids.length+' done</span></div><div class="wo" style="margin-bottom:8px">'+Q.h+'</div><div class="sc">'+
+      Q.items.map((t,i)=>row(ids[i],'<b>'+esc(t)+'</b>','',ck(ids[i]))).join("")+'</div></div>';
     return h;
   }
 
@@ -1869,7 +1928,8 @@ select.pick option{color:#000}
     if(hubTab==="goals"){ const g=$("h-goals"), sc=[...g.querySelectorAll(".sc")].map(e=>e.scrollTop); g.innerHTML=paneQuarterly(); [...g.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); }
   }
   $("hub-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; hubTab=b.dataset.h; lsSet("hub-tab",hubTab); renderHub(); });
-  $("h-goals").addEventListener("click",e=>{ const b=e.target.closest("button[data-ck]"); if(!b) return; const k=b.dataset.ck;
+  $("h-goals").addEventListener("click",e=>{ const q=e.target.closest("button[data-gq]"); if(q){ goalQ=+q.dataset.gq; renderHub(); return; }
+    const b=e.target.closest("button[data-ck]"); if(!b) return; const k=b.dataset.ck;
     PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[k]) delete PL.checks.ids[k]; else PL.checks.ids[k]=true; plSave("checks"); });
   $("pl-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; plTab=b.dataset.t; lsSet("pl-tab",plTab); renderPlanner(); });
   $("food-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; foodTab=b.dataset.f; lsSet("food-tab",foodTab); renderPlanner(); });
