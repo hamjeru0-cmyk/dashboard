@@ -2,13 +2,6 @@
   "feed/events": {
     "runs": [
       {
-        "title": "Mt. Ulap Day Hike (Baguio/La Trinidad pick-up)",
-        "date": "Dec 31",
-        "place": "Mt. Ulap, Itogon, Benguet",
-        "note": "Day hike with free solo drone shots; confirm on the page",
-        "url": "https://allevents.in/baguio/mt-ulap-day-hike-baguio-la-trinidad-pick-up/200030986104012"
-      },
-      {
         "title": "2027 Baguio Backyard Ultra",
         "date": "Jan 8, 2027, 7 AM",
         "place": "Camp John Hay, Baguio City",
@@ -58,7 +51,7 @@
         "url": "https://www.hammernutrition.ph/pages/event/arc-of-champions-baguio-leg-1-2027-01-24"
       }
     ],
-    "updated": "Dec 31",
+    "updated": "Jan 1",
     "workshops": [
       {
         "date": "No schedule posted yet",
@@ -99,7 +92,7 @@
         "url": "https://code.claude.com/docs/en/changelog"
       }
     ],
-    "updated": "Dec 31",
+    "updated": "Jan 1",
     "weekly": {
       "label": "Week of Dec 21",
       "items": [
