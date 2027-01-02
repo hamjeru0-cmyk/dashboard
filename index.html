@@ -2130,6 +2130,7 @@ body.desk.calm{cursor:none}
   const PRIV_LISTS=[["money","Money goals"],["body","Weight and health"],["other","Other private goals"]];
   const privSave=()=>lsSet(PRIV_KEY,PRIV);
   /* Pay monthly: bills, savings and debts, kept only on this device like the rest of this tab */
+  const PDRAFT={}; const dv=id=>esc(PDRAFT[id]||"");
   const PAY_KINDS=[["pay","Monthly payables"],["debt","Debts"]];
   const pesoM=n=>"₱"+Math.round(n).toLocaleString("en-US");
   const monKey=()=>todayKey.slice(0,7);
@@ -2148,7 +2149,7 @@ body.desk.calm{cursor:none}
     let h='<div class="goals payv"><div class="goal"><b>'+pesoM(tot)+' a month</b><i>'+month+': '+pesoM(done)+' paid, '+pesoM(tot-done)+' left</i></div>'+
       '<div class="goal" style="flex:0 0 auto;display:flex;gap:8px;align-items:center"><button class="mini" type="button" data-pvpaste="1">'+(PRIV.paste?'Close':'Paste a list')+'</button><button class="mini" type="button" data-pvview="goals">Goals and notes</button></div></div>';
     if(PRIV.paste){
-      h+='<div class="col" style="grid-column:1/-1"><div class="ch">Paste a list<span>one per line, like 2k Rent</span></div><textarea id="pay-paste" aria-label="Paste your list" placeholder="2k Rent&#10;500 Phone plan&#10;Debts&#10;1.5k Loan" style="flex:1;min-height:0;width:100%;resize:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px"></textarea>'+
+      h+='<div class="col" style="grid-column:1/-1"><div class="ch">Paste a list<span>one per line, like 2k Rent</span></div><textarea id="pay-paste" aria-label="Paste your list" placeholder="2k Rent&#10;500 Phone plan&#10;Debts&#10;1.5k Loan" style="flex:1;min-height:0;width:100%;resize:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+dv("pay-paste")+'</textarea>'+
         '<div class="note">A line without an amount, like Current Debt, starts a new group.</div><div class="addrow" style="flex-direction:row"><button class="btn" type="button" data-pvimport="1">Add these</button></div></div>';
       return h; }
     h+=PAY_KINDS.map(([k,lab])=>{ const R=L.filter(([,x])=>(k==="pay"?x.kind!=="debt":x.kind==="debt")).sort((a,b)=>(+a[1].day||32)-(+b[1].day||32));
@@ -2157,28 +2158,28 @@ body.desk.calm{cursor:none}
         (R.length?R.map(([id,x])=>{ const on=!!paid[id], c=x.kind==="cancel";
           return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-pvpaid="'+id+'" aria-label="paid this month">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(x.t)+'</b><i>'+pesoM(x.amt)+(x.day?' · due the '+x.day+(["th","st","nd","rd"][(x.day%100>10&&x.day%100<14)?0:(x.day%10<4?x.day%10:0)]):'')+(c?' · cancelling':'')+'</i></div>'+
             '<button class="x2" type="button" data-pvday="'+id+'" aria-label="set due day">◷</button><button class="x2" type="button" data-pvpx="'+id+'" aria-label="remove">×</button></div>'; }).join(""):'<div class="note" style="margin:0">Nothing here yet.</div>')+
-        '</div><div class="addrow" style="flex-direction:row;gap:6px"><input id="pay-t-'+k+'" placeholder="Name" maxlength="50" autocomplete="off" style="flex:2;min-width:0"><input id="pay-a-'+k+'" placeholder="₱" inputmode="decimal" maxlength="9" style="flex:1;min-width:0"><button class="mini" type="button" data-pvpadd="'+k+'">Add</button></div></div>'; }).join("");
+        '</div><div class="addrow" style="flex-direction:row;gap:6px"><input id="pay-t-'+k+'" value="'+dv("pay-t-"+k)+'" placeholder="Name" maxlength="50" autocomplete="off" style="flex:2;min-width:0"><input id="pay-a-'+k+'" value="'+dv("pay-a-"+k)+'" placeholder="₱" inputmode="decimal" maxlength="9" style="flex:1;min-width:0"><button class="mini" type="button" data-pvpadd="'+k+'">Add</button></div></div>'; }).join("");
     return h;
   }
   function payAdd(k){ const t=$("pay-t-"+k), a=$("pay-a-"+k); if(!t||!a) return; const v=t.value.trim(), n=parseFloat((a.value||"").replace(/[₱,\s]/g,"").replace(/k$/i,"e3"));
     if(!v||!(n>0)){ toast("Add a name and an amount"); return; }
-    payState().items["py"+Date.now()]={t:v,amt:n,kind:k}; t.value=""; a.value=""; if(document.activeElement) document.activeElement.blur(); privSave(); toast("Saved on this device"); renderPlanner(); }
+    payState().items["py"+Date.now()]={t:v,amt:n,kind:k}; t.value=""; a.value=""; delete PDRAFT["pay-t-"+k]; delete PDRAFT["pay-a-"+k]; if(document.activeElement) document.activeElement.blur(); privSave(); toast("Saved on this device"); renderPlanner(); }
   function payImport(){ const ta=$("pay-paste"); if(!ta) return; const rows=parsePay(ta.value); if(!rows.length){ toast("No amounts found in that list"); return; }
-    const P=payState(); rows.forEach((r,i)=>{ P.items["py"+Date.now()+"-"+i]=r; }); PRIV.paste=false; privSave(); toast(rows.length+" added"); renderPlanner(); }
+    const P=payState(); rows.forEach((r,i)=>{ P.items["py"+Date.now()+"-"+i]=r; }); PRIV.paste=false; delete PDRAFT["pay-paste"]; privSave(); toast(rows.length+" added"); renderPlanner(); }
   function panePrivate(){
     if((PRIV.view||"pay")==="pay") return panePay();
     let h='<div class="goals"><div class="goal"><b>This tab stays on this device</b><i>Not in the online files and not synced. Clearing this browser\'s data erases it.</i></div><div class="goal" style="flex:0 0 auto;display:flex;align-items:center"><button class="mini" type="button" data-pvview="pay">Pay monthly</button></div></div>';
     h+=PRIV_LISTS.map(([k,lab])=>{ const L=Object.entries((PRIV.lists||{})[k]||{});
       return '<div class="col"><div class="ch">'+lab+'<span>'+L.filter(([,x])=>x.done).length+'/'+L.length+'</span></div><div class="sc">'+
         (L.length?L.map(([id,x])=>'<div class="row'+(x.done?' done':'')+'"><button class="box" type="button" data-pv="'+k+'|'+id+'" aria-label="tick">'+(x.done?'✓':'')+'</button><div class="nm"><b>'+esc(x.t)+'</b></div><button class="x2" type="button" data-pvx="'+k+'|'+id+'" aria-label="remove">×</button></div>').join(""):'<div class="note" style="margin:0">Nothing here yet. Add your first goal below.</div>')+
-        '</div><div class="addrow" style="flex-direction:row"><input id="pv-'+k+'" data-pva="'+k+'" placeholder="Add a goal…" maxlength="80" autocomplete="off" enterkeyhint="done"><button class="mini" type="button" data-pvadd="'+k+'">Add</button></div></div>'; }).join("");
+        '</div><div class="addrow" style="flex-direction:row"><input id="pv-'+k+'" data-pva="'+k+'" value="'+dv("pv-"+k)+'" placeholder="Add a goal…" maxlength="80" autocomplete="off" enterkeyhint="done"><button class="mini" type="button" data-pvadd="'+k+'">Add</button></div></div>'; }).join("");
     h+='<div class="col"><div class="ch">Notes</div><textarea id="pv-note" aria-label="Private notes" placeholder="Numbers, plans, anything private…" style="flex:1;min-height:0;width:100%;resize:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+esc(PRIV.note||"")+'</textarea></div>';
     return h;
   }
   let pxArm=null, pxT; function confirmPx(x){ if(pxArm===x){ pxArm=null; return true; } pxArm=x; clearTimeout(pxT); pxT=setTimeout(()=>pxArm=null,3000); toast("Tap × again to remove"); return false; }
   function privAdd(k){ const inp=$("pv-"+k); if(!inp) return; const v=inp.value.trim(); if(!v) return;
     PRIV.lists=PRIV.lists||{}; PRIV.lists[k]=PRIV.lists[k]||{}; PRIV.lists[k]["p"+Date.now()]={t:v,done:false};
-    inp.value=""; inp.blur(); privSave(); toast("Saved on this phone"); renderPlanner(); }
+    inp.value=""; delete PDRAFT["pv-"+k]; inp.blur(); privSave(); toast("Saved on this device"); renderPlanner(); }
 
   function paneRecipes(){
     const P=picks(), cur=MEAL[plRec]||MEALS[0], groups=[["m","Main dishes"],["v","Sides and add-ons"],["b","Breakfasts"],["s","Snacks"]];
@@ -2335,7 +2336,11 @@ body.desk.calm{cursor:none}
   [$("planner"),$("h-food")].forEach(el=>el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.keyCode===13){ if(e.target.id==="pl-add-t"){ e.preventDefault(); plAdd(); } else if(e.target.dataset&&e.target.dataset.ci){ e.preventDefault(); addIdea(e.target.dataset.ci); } else if(e.target.dataset&&e.target.dataset.pva){ e.preventDefault(); privAdd(e.target.dataset.pva); } } }));
   let pvT, rnT; [$("planner"),$("h-food")].forEach(el=>el.addEventListener("input",e=>{ if(e.target.id==="pv-note"){ PRIV.note=e.target.value; clearTimeout(pvT); pvT=setTimeout(privSave,400); }
     else if(e.target.id==="rec-note"){ PL.notes.ids=PL.notes.ids||{}; const v=e.target.value, id=e.target.dataset.note; if(v.trim()) PL.notes.ids[id]=v; else delete PL.notes.ids[id]; clearTimeout(rnT); rnT=setTimeout(()=>plSave("notes"),800); } }));
-  [$("planner"),$("h-food")].forEach(el=>el.addEventListener("focusout",()=>setTimeout(renderPlanner,50)));
+  let ptrDown=false; document.addEventListener("pointerdown",()=>{ ptrDown=true; },true);
+  ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>setTimeout(()=>{ ptrDown=false; },0),true));
+  [$("planner"),$("h-food")].forEach(el=>el.addEventListener("focusout",()=>{ if(ptrDown) return; setTimeout(renderPlanner,50); }));
+  // keep what's typed in the Private tab boxes if the page redraws before Add is pressed
+  $("planner").addEventListener("input",e=>{ const id=e.target.id||""; if(/^pay-|^pv-(?!note)/.test(id)) PDRAFT[id]=e.target.value; });
   function bindPlanner(){
     if(!db) return;
     try{ db.collection("daily").onSnapshot(snap=>{ const m={}; listOf(snap).forEach(x=>{ if(x&&x.date&&x.workout) m[x.date]=true; }); if(JSON.stringify(m)!==JSON.stringify(FIT)){ FIT=m; lsSet("fit-days",FIT); renderPlanner(); } }); }catch(e){}
