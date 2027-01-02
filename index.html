@@ -2139,7 +2139,7 @@ body.desk.calm{cursor:none}
     txt.split(/\n+/).forEach(line=>{ const l=line.trim(); if(!l) return;
       const m=l.match(/^(?:php|₱)?\s*([\d][\d,]*(?:\.\d+)?)\s*(k)?\b\s*(?:php|₱|pesos?)?\s*(?:(?:per|a|\/)\s*month)?\s*(.*)$/i);
       if(!m||!m[3]){ if(/debt|loan|utang/i.test(l)) kind="debt"; else if(/payable|bill|monthly|subscri/i.test(l)) kind="pay"; return; }
-      const amt=parseFloat(m[1].replace(/,/g,""))*(m[2]?1000:1); let t=m[3].replace(/\s*=\s*/," for ").replace(/\s+/g," ").trim();
+      const amt=parseFloat(m[1].replace(/,/g,""))*(m[2]?1000:1); let t=m[3].replace(/\s+/g," ").trim(); const eq=t.split(/\s*=\s*/); if(eq.length===2&&eq[0]&&eq[1]) t=eq[1]+" ("+eq[0].toLowerCase()+")";
       t=t.charAt(0).toUpperCase()+t.slice(1); if(amt>0&&t) out.push({t,amt,kind}); });
     return out; }
   function panePay(){
@@ -2176,7 +2176,7 @@ body.desk.calm{cursor:none}
     h+='<div class="col"><div class="ch">Notes</div><textarea id="pv-note" aria-label="Private notes" placeholder="Numbers, plans, anything private…" style="flex:1;min-height:0;width:100%;resize:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+esc(PRIV.note||"")+'</textarea></div>';
     return h;
   }
-  let pxArm=null, pxT; function confirmPx(x){ if(pxArm===x){ pxArm=null; return true; } pxArm=x; clearTimeout(pxT); pxT=setTimeout(()=>pxArm=null,3000); toast("Tap × again to remove"); return false; }
+  let pxArm=null, pxT; function confirmPx(x){ if(pxArm===x){ pxArm=null; return true; } pxArm=x; clearTimeout(pxT); pxT=setTimeout(()=>pxArm=null,6000); toast("Tap × again to remove"); return false; }
   function privAdd(k){ const inp=$("pv-"+k); if(!inp) return; const v=inp.value.trim(); if(!v) return;
     PRIV.lists=PRIV.lists||{}; PRIV.lists[k]=PRIV.lists[k]||{}; PRIV.lists[k]["p"+Date.now()]={t:v,done:false};
     inp.value=""; delete PDRAFT["pv-"+k]; inp.blur(); privSave(); toast("Saved on this device"); renderPlanner(); }
