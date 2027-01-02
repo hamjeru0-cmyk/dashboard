@@ -1919,7 +1919,7 @@ select.pick option{color:#000}
     if(typeof renderHub==="function") renderHub();
   }
   /* hub page: things to do, goals, news, market, Baguio, one tab at a time */
-  const HUB_T={todo:"Things to do",goals:"Goals",news:"News",market:"Market",baguio:"What's up Baguio"};
+  const HUB_T={todo:"Things to do",food:"Food",goals:"Goals",news:"News",market:"Market",baguio:"What's up Baguio"};
   let hubTab=lsGet("hub-tab")||"todo"; if(!HUB_T[hubTab]) hubTab="todo";
   function renderHub(){
     [...$("hub-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.h===hubTab));
