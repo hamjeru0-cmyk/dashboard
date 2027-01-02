@@ -1704,6 +1704,8 @@ body.desk.calm{cursor:none}
     chili:{n:"Siling haba (long green chili)",u:"g",pr:.2,g:"Fruit & veg"},
     coconut:{n:"Light coconut milk",u:"ml",pr:.2,g:"Sauces"},
     cornstarch:{n:"Cornstarch",u:"g",pr:.08,g:"Pantry"},
+    beefslice:{n:"Lean beef, thin sliced (round or sirloin)",u:"g",pr:.5,g:"Meat & fish"},
+    soy:{n:"Soy sauce",u:"ml",pr:.08,g:"Sauces"},
   };
   // per serving: kcal, protein (p) and carbs (c) in grams; fat is worked out from the rest
   const MEALS=[
@@ -1711,6 +1713,7 @@ body.desk.calm{cursor:none}
     {id:"b2",s:"b",n:"Oats with milk and banana, 2 eggs",kcal:620,p:28,c:77,ing:{oats:60,milk:250,banana:1,egg:2},tip:"Good before a long run"},
     {id:"b3",s:"b",n:"Garlic chicken, garlic rice and egg",kcal:525,p:47,c:48,ing:{chicken:120,rice:60,egg:1,garlic:10},tip:"Savory, no sweet marinade"},
     {id:"b4",s:"b",n:"High fiber toast, 3-egg pechay omelette",kcal:380,p:26,c:28,ing:{bread:2,egg:3,pechay:40},tip:"Light day, rest day"},
+    {id:"b5",s:"b",n:"Savory beef tapa, garlic rice and egg",kcal:520,p:37,c:50,ing:{beefslice:120,rice:60,egg:1,garlic:10,calamansi:15,soy:15},tip:"Savory tapa: soy, calamansi, garlic, pepper, no sugar"},
     {id:"m1",s:"m",n:"Chicken tofu sisig with rice",kcal:620,p:56,c:55,ing:{chicken:120,tokwa:.5,onion:40,calamansi:20,rice:60},tip:"Batch cook, freeze in 1-cup molds"},
     {id:"m2",s:"m",n:"Chicken adobo with sayote and rice",kcal:515,p:35,c:52,ing:{thigh:150,sayote:100,garlic:10,rice:60},tip:"Tastes better on day 2"},
     {id:"m3",s:"m",n:"Tinolang manok with rice",kcal:475,p:35,c:54,ing:{thigh:150,sayote:150,malunggay:.5,ginger:10,rice:60}},
@@ -1749,6 +1752,7 @@ body.desk.calm{cursor:none}
   const STEPS={
     b1:["Cook rice in the rice cooker, or reheat a portion from the molds.","Crumble the tokwa into a hot pan with a little oil, brown it 3 to 4 minutes.","Add onion and tomato, cook 2 minutes, then pour in the beaten eggs.","Stir gently until just set. Season with salt, pepper and a dash of soy sauce."],
     b2:["The night before, mix the oats and milk in a jar and chill.","In the morning, slice the banana on top.","Boil the eggs 9 minutes, cool in water and peel."],
+    b5:["Take out one portion of marinated tapa from the freezer the night before.","Fry the rest of the garlic in a little oil until golden, then add the rice and toss for garlic rice.","Sear the tapa in a hot pan with a few drops of oil, 2 to 3 minutes a side, until browned.","Fry the egg in the same pan and serve with a squeeze of calamansi."],
     b3:["Cube the chicken, season with salt, pepper and half the garlic.","Fry the rest of the garlic in a little oil until golden, then add the rice and toss for garlic rice.","Sear the chicken in the wok 5 to 6 minutes until cooked through.","Fry the egg in the same pan and serve together."],
     b4:["Toast the bread.","Beat 3 eggs with chopped pechay, salt and pepper.","Cook in a non-stick pan on low heat, fold, and serve with the toast."],
     m1:["Boil or pan-sear the chicken until cooked, then chop it small.","Cube and pan-fry the tokwa until crisp.","Saute onion and chili, add the chicken and tokwa, then season with soy sauce, calamansi and pepper.","Serve with rice. Freeze extra portions in the 1-cup molds."],
@@ -1800,6 +1804,7 @@ body.desk.calm{cursor:none}
     m21:{p:["Slice the beef thin and season, portion into molds.","Cut the sitaw and slice the chili."],k:"Raw beef: fridge 2 days or freezer 1 month. Cut sitaw: fridge 4 days."},
     b1:{p:["Cook a batch of rice and freeze it in 1-cup molds.","Dice onion and tomato into a container."],k:"Rice freezes up to 1 month. Diced onion and tomato keep 3 days in the fridge."},
     b2:{p:["Boil a batch of eggs for the week."],k:"Boiled eggs keep 5 days in the fridge, unpeeled."},
+    b5:{p:["Slice the beef thin against the grain and pat it dry.","Marinate it in soy sauce, calamansi, half the garlic and lots of black pepper, no sugar, then portion into molds.","Cook a batch of rice and freeze it in 1-cup molds."],k:"Marinated raw tapa: fridge 2 days, or freezer up to 1 month."},
     b3:{p:["Cube the chicken and season with salt, pepper and garlic, then portion into molds.","Cook a batch of rice and freeze it in 1-cup molds."],k:"Seasoned raw chicken: fridge 2 days, or freezer up to 1 month."},
     b4:{p:["Wash and chop the pechay into a container lined with paper towel."],k:"Pechay is best fresh: fridge only, 2 to 3 days. Don't freeze it."},
     m1:{p:["Boil or sear the chicken, chop it small, and cube and pan-fry the tokwa.","Mix and portion into 1-cup molds.","Slice onion and chili into a container."],k:"Cooked sisig freezes up to 1 month in the molds."},
