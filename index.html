@@ -427,6 +427,7 @@ select.pick option{color:#000}
 .fq.on{background:var(--accent);box-shadow:0 0 6px var(--accent)}
 .fq.td{outline:1.5px solid #fff;outline-offset:1px}
 .goal b{font-size:20px}
+#planner #pl-p:has(.payv){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
 /* ===== clean look (Jan 1): dark cards, warm orange glow, side menu ===== */
 :root{--bg:#0a090c;--card:#141216;--line:#2a252d;--text:#f6f2ee;--mute:#aaa19b;--accent:#19e6ff;--accent2:#5ff5d2;--red:#ff4d4d;--field:#19161c}
 .backdrop{opacity:0 !important}
@@ -2042,8 +2043,45 @@ select.pick option{color:#000}
   let PRIV=lsGet(PRIV_KEY)||{lists:{money:{},body:{},other:{}},note:""};
   const PRIV_LISTS=[["money","Money goals"],["body","Weight and health"],["other","Other private goals"]];
   const privSave=()=>lsSet(PRIV_KEY,PRIV);
+  /* Pay monthly: bills, savings and debts, kept only on this device like the rest of this tab */
+  const PAY_KINDS=[["pay","Monthly payables"],["debt","Debts"]];
+  const pesoM=n=>"₱"+Math.round(n).toLocaleString("en-US");
+  const monKey=()=>todayKey.slice(0,7);
+  function payState(){ PRIV.pay=PRIV.pay||{items:{},paid:{}}; PRIV.pay.items=PRIV.pay.items||{}; PRIV.pay.paid=PRIV.pay.paid||{}; return PRIV.pay; }
+  function parsePay(txt){ const out=[]; let kind="pay";
+    txt.split(/\n+/).forEach(line=>{ const l=line.trim(); if(!l) return;
+      const m=l.match(/^(?:php|₱)?\s*([\d][\d,]*(?:\.\d+)?)\s*(k)?\b\s*(?:php|₱|pesos?)?\s*(?:(?:per|a|\/)\s*month)?\s*(.*)$/i);
+      if(!m||!m[3]){ if(/debt|loan|utang/i.test(l)) kind="debt"; else if(/payable|bill|monthly|subscri/i.test(l)) kind="pay"; return; }
+      const amt=parseFloat(m[1].replace(/,/g,""))*(m[2]?1000:1); let t=m[3].replace(/\s*=\s*/," for ").replace(/\s+/g," ").trim();
+      t=t.charAt(0).toUpperCase()+t.slice(1); if(amt>0&&t) out.push({t,amt,kind}); });
+    return out; }
+  function panePay(){
+    const P=payState(), mk=monKey(), paid=P.paid[mk]||{}, L=Object.entries(P.items);
+    const tot=L.reduce((a,[,x])=>a+(x.kind==="cancel"?0:+x.amt||0),0), done=L.filter(([id,x])=>paid[id]&&x.kind!=="cancel").reduce((a,[,x])=>a+(+x.amt||0),0);
+    const month=new Date().toLocaleDateString("en-US",{month:"long"});
+    let h='<div class="goals payv"><div class="goal"><b>'+pesoM(tot)+' a month</b><i>'+month+': '+pesoM(done)+' paid, '+pesoM(tot-done)+' left</i></div>'+
+      '<div class="goal" style="flex:0 0 auto;display:flex;gap:8px;align-items:center"><button class="mini" type="button" data-pvpaste="1">'+(PRIV.paste?'Close':'Paste a list')+'</button><button class="mini" type="button" data-pvview="goals">Goals and notes</button></div></div>';
+    if(PRIV.paste){
+      h+='<div class="col" style="grid-column:1/-1"><div class="ch">Paste a list<span>one per line, like 2k Rent</span></div><textarea id="pay-paste" aria-label="Paste your list" placeholder="2k Rent&#10;500 Phone plan&#10;Debts&#10;1.5k Loan" style="flex:1;min-height:0;width:100%;resize:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px"></textarea>'+
+        '<div class="note">A line without an amount, like Current Debt, starts a new group.</div><div class="addrow" style="flex-direction:row"><button class="btn" type="button" data-pvimport="1">Add these</button></div></div>';
+      return h; }
+    h+=PAY_KINDS.map(([k,lab])=>{ const R=L.filter(([,x])=>(k==="pay"?x.kind!=="debt":x.kind==="debt")).sort((a,b)=>(+a[1].day||32)-(+b[1].day||32));
+      const sub=R.filter(([,x])=>x.kind!=="cancel").reduce((a,[,x])=>a+(+x.amt||0),0);
+      return '<div class="col"><div class="ch">'+lab+'<span>'+pesoM(sub)+'</span></div><div class="sc">'+
+        (R.length?R.map(([id,x])=>{ const on=!!paid[id], c=x.kind==="cancel";
+          return '<div class="row'+(on?' done':'')+'"><button class="box" type="button" data-pvpaid="'+id+'" aria-label="paid this month">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(x.t)+'</b><i>'+pesoM(x.amt)+(x.day?' · due the '+x.day+(["th","st","nd","rd"][(x.day%100>10&&x.day%100<14)?0:(x.day%10<4?x.day%10:0)]):'')+(c?' · cancelling':'')+'</i></div>'+
+            '<button class="x2" type="button" data-pvday="'+id+'" aria-label="set due day">◷</button><button class="x2" type="button" data-pvpx="'+id+'" aria-label="remove">×</button></div>'; }).join(""):'<div class="note" style="margin:0">Nothing here yet.</div>')+
+        '</div><div class="addrow" style="flex-direction:row;gap:6px"><input id="pay-t-'+k+'" placeholder="Name" maxlength="50" autocomplete="off" style="flex:2;min-width:0"><input id="pay-a-'+k+'" placeholder="₱" inputmode="decimal" maxlength="9" style="flex:1;min-width:0"><button class="mini" type="button" data-pvpadd="'+k+'">Add</button></div></div>'; }).join("");
+    return h;
+  }
+  function payAdd(k){ const t=$("pay-t-"+k), a=$("pay-a-"+k); if(!t||!a) return; const v=t.value.trim(), n=parseFloat((a.value||"").replace(/[₱,\s]/g,"").replace(/k$/i,"e3"));
+    if(!v||!(n>0)){ toast("Add a name and an amount"); return; }
+    payState().items["py"+Date.now()]={t:v,amt:n,kind:k}; t.value=""; a.value=""; if(document.activeElement) document.activeElement.blur(); privSave(); toast("Saved on this device"); renderPlanner(); }
+  function payImport(){ const ta=$("pay-paste"); if(!ta) return; const rows=parsePay(ta.value); if(!rows.length){ toast("No amounts found in that list"); return; }
+    const P=payState(); rows.forEach((r,i)=>{ P.items["py"+Date.now()+"-"+i]=r; }); PRIV.paste=false; privSave(); toast(rows.length+" added"); renderPlanner(); }
   function panePrivate(){
-    let h='<div class="goals"><div class="goal"><b>This tab stays on this phone</b><i>Not in the online files and not synced. Clearing Safari data erases it.</i></div></div>';
+    if((PRIV.view||"pay")==="pay") return panePay();
+    let h='<div class="goals"><div class="goal"><b>This tab stays on this device</b><i>Not in the online files and not synced. Clearing this browser\'s data erases it.</i></div><div class="goal" style="flex:0 0 auto;display:flex;align-items:center"><button class="mini" type="button" data-pvview="pay">Pay monthly</button></div></div>';
     h+=PRIV_LISTS.map(([k,lab])=>{ const L=Object.entries((PRIV.lists||{})[k]||{});
       return '<div class="col"><div class="ch">'+lab+'<span>'+L.filter(([,x])=>x.done).length+'/'+L.length+'</span></div><div class="sc">'+
         (L.length?L.map(([id,x])=>'<div class="row'+(x.done?' done':'')+'"><button class="box" type="button" data-pv="'+k+'|'+id+'" aria-label="tick">'+(x.done?'✓':'')+'</button><div class="nm"><b>'+esc(x.t)+'</b></div><button class="x2" type="button" data-pvx="'+k+'|'+id+'" aria-label="remove">×</button></div>').join(""):'<div class="note" style="margin:0">Nothing here yet. Add your first goal below.</div>')+
@@ -2051,6 +2089,7 @@ select.pick option{color:#000}
     h+='<div class="col"><div class="ch">Notes</div><textarea id="pv-note" aria-label="Private notes" placeholder="Numbers, plans, anything private…" style="flex:1;min-height:0;width:100%;resize:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px;font:inherit;font-size:16px">'+esc(PRIV.note||"")+'</textarea></div>';
     return h;
   }
+  let pxArm=null, pxT; function confirmPx(x){ if(pxArm===x){ pxArm=null; return true; } pxArm=x; clearTimeout(pxT); pxT=setTimeout(()=>pxArm=null,3000); toast("Tap × again to remove"); return false; }
   function privAdd(k){ const inp=$("pv-"+k); if(!inp) return; const v=inp.value.trim(); if(!v) return;
     PRIV.lists=PRIV.lists||{}; PRIV.lists[k]=PRIV.lists[k]||{}; PRIV.lists[k]["p"+Date.now()]={t:v,done:false};
     inp.value=""; inp.blur(); privSave(); toast("Saved on this phone"); renderPlanner(); }
@@ -2135,6 +2174,13 @@ select.pick option{color:#000}
     else if(b.id==="pl-add-b"){ plAdd(); return; }
     else if(d.addi){ addIdea(d.addi); return; }
     else if(d.pvadd){ privAdd(d.pvadd); return; }
+    else if(d.pvview){ PRIV.view=d.pvview; privSave(); }
+    else if(d.pvpaste){ PRIV.paste=!PRIV.paste; privSave(); }
+    else if(d.pvimport){ payImport(); return; }
+    else if(d.pvpadd){ payAdd(d.pvpadd); return; }
+    else if(d.pvpaid){ const P=payState(), mk=monKey(); P.paid[mk]=P.paid[mk]||{}; if(P.paid[mk][d.pvpaid]) delete P.paid[mk][d.pvpaid]; else P.paid[mk][d.pvpaid]=true; privSave(); }
+    else if(d.pvpx){ const P=payState(), x=P.items[d.pvpx]; if(x&&confirmPx(x)){ delete P.items[d.pvpx]; privSave(); } }
+    else if(d.pvday){ const P=payState(), x=P.items[d.pvday]; if(x){ const v=window.prompt("Which day of the month is "+x.t+" due? (1 to 31, blank for none)", x.day||""); if(v!==null){ const n=parseInt(v,10); if(n>=1&&n<=31) x.day=n; else delete x.day; privSave(); } } }
     else if(d.rec){ plRec=d.rec; lsSet("pl-rec",plRec); }
     else if(d.pv){ const [k,id]=d.pv.split("|"); const x=PRIV.lists[k]&&PRIV.lists[k][id]; if(x){ x.done=!x.done; privSave(); } }
     else if(d.pvx){ const [k,id]=d.pvx.split("|"); if(PRIV.lists[k]) delete PRIV.lists[k][id]; privSave(); }
