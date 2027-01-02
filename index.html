@@ -428,6 +428,31 @@ select.pick option{color:#000}
 .fq.td{outline:1.5px solid #fff;outline-offset:1px}
 .goal b{font-size:20px}
 #planner #pl-p:has(.payv){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
+#h-skills{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr)}
+.plv{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}
+.plv b{font-size:30px;line-height:1;color:var(--accent)}
+.plv span{font-size:13px;color:var(--mute)}
+.sks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.sks span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}
+.skb{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 8px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14px;text-align:left}
+.skb.on{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.skb .sic{width:22px;text-align:center}
+.skb .skn{flex:1;min-width:0}
+.skb .skl{font-size:12px;color:var(--mute);font-weight:600}
+.skg{display:grid;gap:6px;margin:4px 0 2px}
+.sk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 1.6em;align-items:center;gap:10px;font-size:14px}
+.sk i{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.sk u{display:block;height:8px;border-radius:3px;background:color-mix(in srgb,var(--mute) 22%,transparent)}
+.sk u.f{background:var(--accent);box-shadow:0 0 6px color-mix(in srgb,var(--accent) 60%,transparent)}
+.sk b{text-align:right;font-size:13px}
+.qpath{position:relative;padding-left:4px}
+.qn{display:flex;align-items:center;gap:12px;padding:6px 0;position:relative}
+.qn:not(:last-child)::after{content:"";position:absolute;left:15px;top:38px;bottom:-6px;width:2px;background:color-mix(in srgb,var(--mute) 30%,transparent)}
+.qn.done:not(:last-child)::after{background:var(--accent)}
+.qd{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mute) 45%,transparent);background:transparent;color:#fff;font:inherit;font-weight:700}
+.qn.next .qd{border-color:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 60%,transparent)}
+.qn.done .qd{background:var(--accent);border-color:var(--accent)}
+.qn.done .nm b{color:var(--mute);text-decoration:line-through}
 /* ===== clean look (Jan 1): dark cards, warm orange glow, side menu ===== */
 :root{--bg:#0a090c;--card:#141216;--line:#2a252d;--text:#f6f2ee;--mute:#aaa19b;--accent:#19e6ff;--accent2:#5ff5d2;--red:#ff4d4d;--field:#19161c}
 .backdrop{opacity:0 !important}
@@ -511,6 +536,14 @@ select.pick option{color:#000}
 .fq.fut{background:rgba(25,230,255,.03)}
 .fq.on{background:#19e6ff;box-shadow:0 0 6px #19e6ff,0 0 12px rgba(25,230,255,.5)}
 .fq.td{outline:1.5px solid #5ff5d2}
+/* Mac and PC: the whole layout scales up to fill the window or the full screen */
+body.desk .stage{inset:auto;top:0;left:0;transform-origin:top left}
+.deskbar{display:none;position:absolute;right:10px;top:8px;z-index:20;gap:6px;transition:opacity .4s}
+body.desk .deskbar{display:flex}
+.deskbar button{font:inherit;font-size:12px;line-height:1;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);opacity:.55;cursor:pointer}
+.deskbar button:hover{opacity:1}
+body.desk.calm .deskbar{opacity:0;pointer-events:none}
+body.desk.calm{cursor:none}
 </style>
 </head>
 <body>
@@ -538,6 +571,7 @@ select.pick option{color:#000}
           <button class="tab" type="button" data-h="todo"><span class="ic">☀</span>Today</button>
           <button class="tab" type="button" data-h="food"><span class="ic">🍳</span>Food</button>
           <button class="tab" type="button" data-h="goals"><span class="ic">◎</span>Goals</button>
+          <button class="tab" type="button" data-h="skills"><span class="ic">⚔</span>Skills</button>
           <button class="tab" type="button" data-h="news"><span class="ic">✦</span>News</button>
           <button class="tab" type="button" data-h="market"><span class="ic">↗</span>Market</button>
           <button class="tab" type="button" data-h="baguio"><span class="ic">⛰</span>Baguio</button>
@@ -564,6 +598,7 @@ select.pick option{color:#000}
         <div class="pane" id="pl-r"></div>
       </div>
       <div class="hpane" id="h-goals"></div>
+      <div class="hpane" id="h-skills"></div>
       <div class="hpane" id="h-news">
         <div class="col"><div class="ch">What Claude can do<span id="u-news"></span></div><div class="sc" id="p-news"><div class="empty">Loading…</div></div></div>
         <div class="col"><div class="ch">Brownouts · Loakan<span id="u-bo"></span></div><div class="sc" id="p-bo"><div class="empty">Loading…</div></div></div>
@@ -614,7 +649,8 @@ select.pick option{color:#000}
 
   </div>
   <div class="dots" id="dots"></div>
-  <div class="pill" id="pill">Paused · resumes in 5s</div>
+  <div class="deskbar" id="deskbar"><button type="button" data-dk="prev" aria-label="Previous page">‹</button><button type="button" data-dk="next" aria-label="Next page">›</button><button type="button" data-dk="fs" id="fs-btn">⛶ Full screen</button></div>
+  <div class="pill" id="pill"></div>
   <div class="toast" id="toast"></div>
  </div>
 </div>
@@ -643,11 +679,12 @@ select.pick option{color:#000}
   function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
   /* ================= CAROUSEL ================= */
-  const SLIDE_MS = 20000;     // auto-advance every 20 s
-  const HOME_MS  = 180000;    // main page stays 3 min before moving on
+  const SLIDE_MS = 180000;    // each page after the clock stays 3 min
+  const HOME_MS  = 180000;    // the clock stays 3 min, then turns into the dashboard
+  const IDLE_MS  = 600000;    // 10 min with no taps: back to the clock
   const HOLD_MS  = 5000;      // after a tap or swipe, stay put; every touch restarts these 5 s
   const track=$("track"), N_SLIDES=track.children.length;
-  let idx=0, lastMove=Date.now(), holdUntil=0, typing=false;
+  let idx=0, lastMove=Date.now(), lastTouch=Date.now(), holdUntil=0, typing=false;
   $("dots").innerHTML = Array.from({length:N_SLIDES},()=>"<i></i>").join("");
   // seamless loop: a copy of the main page sits after the last page while wrapping
   function setX(i,anim){
@@ -666,11 +703,13 @@ select.pick option{color:#000}
   function showDots(){ [...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===idx)); }
   function go(i,fade){
     lastMove=Date.now(); clearTimeout(wrapT);
+    [...track.children].forEach(c=>{ c.style.transition=""; c.style.transform=""; c.style.opacity=""; });
     document.body.classList.toggle("offhome", (((i%N_SLIDES)+N_SLIDES)%N_SLIDES)!==0);
     if(track.querySelector(".clone")){ setX(idx,false); dropClone(); } // finish any wrap in progress
     track.style.transition=""; track.style.opacity=1;
     if(fade){                   // automatic advance: fade out, switch, fade in
       const target=((i%N_SLIDES)+N_SLIDES)%N_SLIDES;
+      if(target===0 || idx===0){ zoomTo(target); return; }
       track.style.opacity=0;
       wrapT=setTimeout(()=>{
         idx=target; setX(idx,false); showDots();
@@ -688,8 +727,26 @@ select.pick option{color:#000}
     } else { idx=i; setX(i,true); }
     [...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===idx));
   }
-  function hold(){ holdUntil=Date.now()+HOLD_MS; $("pill").classList.add("on"); }
-  function resume(){ holdUntil=0; typing=false; lastMove=Date.now(); $("pill").classList.remove("on"); if(document.activeElement) document.activeElement.blur(); }
+  /* clock <-> dashboard: the page you leave grows and fades, the next one settles into place */
+  function zoomTo(target){
+    const from=track.children[idx], to=track.children[target], toClock=target===0;
+    const ease="cubic-bezier(.4,0,.2,1)";
+    from.style.transition="transform .75s "+ease+",opacity .75s "+ease;
+    from.style.transformOrigin="50% 50%";
+    from.style.transform=toClock?"scale(.9)":"scale(1.18)"; from.style.opacity=0;
+    wrapT=setTimeout(()=>{
+      to.style.transition="none"; to.style.transformOrigin="50% 50%";
+      to.style.transform=toClock?"scale(1.18)":"scale(.9)"; to.style.opacity=0;
+      idx=target; setX(idx,false); showDots();
+      from.style.transition="none"; from.style.transform=""; from.style.opacity="";
+      void to.offsetHeight;
+      to.style.transition="transform .85s "+ease+",opacity .85s "+ease;
+      to.style.transform="scale(1)"; to.style.opacity=1;
+      setTimeout(()=>{ to.style.transition=""; to.style.transform=""; to.style.opacity=""; lastMove=Date.now(); },900);
+    },760);
+  }
+  function hold(){ holdUntil=Date.now()+HOLD_MS; lastTouch=Date.now(); }
+  function resume(){ holdUntil=0; typing=false; lastMove=Date.now(); lastTouch=Date.now(); $("pill").classList.remove("on"); if(document.activeElement) document.activeElement.blur(); }
   setInterval(()=>{
     const now=Date.now();
     if(typing || now<holdUntil) return;
@@ -699,11 +756,40 @@ select.pick option{color:#000}
       if(idx!==0 && now-lastMove>=60000) go(0,true);   // came here by swiping: drift back to the main page after 1 min idle
       return;
     }
-    if(holdUntil){ holdUntil=0; go(idx+1,true); return; }   // 5 s with no touch: carousel carries on with a fade
+    if(holdUntil){ holdUntil=0; lastMove=now; return; }   // after a tap the page stays, and its 3 min start again
+    if(idx!==0 && now-lastTouch>=IDLE_MS){ go(0,true); return; }   // nobody has touched it for 10 min: back to the clock
     if(now-lastMove>=(idx===0?HOME_MS:SLIDE_MS)) go(idx+1,true);
   },500);
   go(0);
 
+
+  /* ===== Mac and PC: fit the layout to the window, full screen button, arrow keys ===== */
+  (function(){
+    const stage=document.querySelector(".stage"), body=document.body;
+    const isDesk=()=>window.matchMedia("(hover:hover) and (pointer:fine)").matches && window.innerWidth>=1000;
+    function fit(){
+      const d=isDesk(); body.classList.toggle("desk",d);
+      if(!d){ stage.style.width=stage.style.height=stage.style.transform=""; return; }
+      const z=Math.max(1,Math.min(window.innerWidth/1000, window.innerHeight/470));
+      stage.style.width=(window.innerWidth/z)+"px"; stage.style.height=(window.innerHeight/z)+"px";
+      stage.style.transform="scale("+z+")";
+    }
+    fit(); window.addEventListener("resize",fit);
+    const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+    function toggleFS(){
+      const el=document.documentElement;
+      if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+      else { const r=el.requestFullscreen||el.webkitRequestFullscreen; if(r) Promise.resolve(r.call(el)).catch(()=>toast("Press F11 (PC) or Ctrl+Cmd+F (Mac) for full screen")); else toast("Press F11 (PC) or Ctrl+Cmd+F (Mac) for full screen"); }
+    }
+    const fsLabel=()=>{ $("fs-btn").textContent=fsEl()?"✕ Exit full screen":"⛶ Full screen"; };
+    document.addEventListener("fullscreenchange",fsLabel); document.addEventListener("webkitfullscreenchange",fsLabel);
+    $("deskbar").addEventListener("click",e=>{ const b=e.target.closest("button[data-dk]"); if(!b) return; e.stopPropagation();
+      if(b.dataset.dk==="fs") toggleFS(); else { go(idx+(b.dataset.dk==="next"?1:-1)); hold(); } });
+    document.addEventListener("keydown",e=>{ if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||"")) return; if((e.key==="f"||e.key==="F")&&!e.metaKey&&!e.ctrlKey){ toggleFS(); } });
+    // hide the buttons and the mouse pointer after 3 s without moving the mouse
+    let calmT; const wake=()=>{ body.classList.remove("calm"); clearTimeout(calmT); calmT=setTimeout(()=>body.classList.add("calm"),3000); };
+    document.addEventListener("mousemove",wake); wake();
+  })();
   // swipe detection (works whether the phone is sideways or rotation-locked upright)
   const vp=$("vp"); let sx=0, sy=0, st=0;
   // iOS scrolls overflow:hidden boxes to reveal a focused input, which would shift the carousel. Undo that.
@@ -2124,8 +2210,55 @@ select.pick option{color:#000}
     drawPane(foodTab);
     if(typeof renderHub==="function") renderHub();
   }
+  /* skill tree: branches with skill levels (start level + quests done) and XP from daily ticks */
+  const SKILLS=[
+    {id:"film",t:"Filmmaking",ic:"🎬",star:1,skills:[["Camera and lighting",8],["Directing",7],["Storytelling",2],["Script writing",2]],
+      q:[["Write a 1-page script",3],["Break down the story of 3 films you love",2],["Shoot a 3-minute short",2],["Get feedback on a script",3],["Shoot a 10-minute short",2]]},
+    {id:"edit",t:"Editing and AI",ic:"✂",skills:[["Editing",8],["AI realism",4],["Sound",5]],
+      q:[["Make a realism checklist (skin, light, motion)",1],["Fool 3 people with an AI shot",1],["Finish one fully AI short",1],["Mix sound for a short",2]]},
+    {id:"fit",t:"Fitness",ic:"🏃",xp:"fit",skills:[["Running",6],["Strength",5],["Endurance",5],["Swimming",1],["Cycling",1]],
+      q:[["Run a 10K race",0],["Run a half marathon",2],["Finish a Spartan race",1],["Learn to swim laps",3],["Ride 40 km on a bike",4],["Finish a triathlon",2]]},
+    {id:"cook",t:"Cooking",ic:"🍳",skills:[["Coffee",10],["Knife sharpening",7],["Ingredient prep",5],["Cooking proteins",2],["Baking",2]],
+      q:[["Cook chicken breast that stays juicy",3],["Cook a steak to the doneness you want",3],["Bake a loaf of bread",4],["Bake a tray of protein bars",4],["Cook every dish on the weekly menu once",2]]},
+    {id:"content",t:"Content",ic:"📱",xp:"posts",skills:[["TikTok",5],["Fitness channel",1],["Creative channel",1]],
+      q:[["Post the first fitness channel video",1],["Post the first creative channel video",2],["Post 3 to 5 a week for 4 weeks",0]]},
+    {id:"print",t:"3D printing",ic:"🖨",skills:[["Printing",0],["3D design",0]],
+      q:[["Buy a printer (P2S or similar)",0],["Print a first test model",0],["Print a fix for the house",0],["Design a part yourself",1]]},
+    {id:"wood",t:"Carpentry",ic:"🪚",skills:[["Sanding and finishing",1],["Measuring and cutting",0],["Building",0]],
+      q:[["Refinish one piece with the sander",0],["Set up the back room workshop",2],["Build a simple shelf",1],["Build the dog wall",2]]},
+    {id:"garden",t:"Gardening",ic:"🌱",skills:[["Herbs",0],["Vegetables",0]],
+      q:[["Plant 3 herbs",0],["Keep them alive for 30 days",0],["Harvest a vegetable",1]]},
+    {id:"mind",t:"Resilience",ic:"🛡",star:1,xp:"streak",skills:[["Resilience",8],["Consistency",5]],
+      q:[["Keep a 14-day workout streak",1],["Keep a 30-day workout streak",1],["Finish your Q1 goals",0]]}
+  ];
+  let skB=lsGet("sk-branch")||"film";
+  const qid=(b,i)=>"sk-"+b+"-"+i;
+  function skillLv(B){ const add=B.skills.map(()=>0); B.q.forEach(([,si],i)=>{ if(ck(qid(B.id,i))) add[si]++; }); return B.skills.map(([n,l],i)=>[n,Math.min(10,l+add[i])]); }
+  function actXP(kind){
+    const y=new Date().getFullYear()+"", C=(PL.content&&PL.content.posts)||{};
+    if(kind==="fit"){ const days=Object.keys(FIT).filter(k=>k.startsWith(y)).length+(med.wk&&!FIT[todayKey]?1:0); const runs=Object.values((PL.runs&&PL.runs.items)||{}).filter(r=>String(r.d).startsWith(y)).length; return days*10+runs*15; }
+    if(kind==="posts"){ let n=0; Object.values(C).forEach(p=>Object.entries(p).forEach(([d,v])=>{ if(d.startsWith(y)) n+=v; })); return n*20; }
+    if(kind==="streak"){ let best=0,run=0; const t0=new Date(); for(let d=new Date(+y,0,1); d<=t0; d.setDate(d.getDate()+1)){ const k=dayKey(d); if(fitOn(k)){ run++; best=Math.max(best,run); } else run=0; } return best*5; }
+    return 0;
+  }
+  function branchXP(B){ return B.q.filter((_,i)=>ck(qid(B.id,i))).length*100+(B.xp?actXP(B.xp):0); }
+  function paneSkills(){
+    const tot=SKILLS.reduce((a,B)=>a+branchXP(B),0), lv=1+Math.floor(tot/300), into=tot%300;
+    const B=SKILLS.find(x=>x.id===skB)||SKILLS[0], L=skillLv(B), bl=Math.round(L.reduce((a,[,l])=>a+l,0)/L.length);
+    let h='<div class="col skp"><div class="ch">Player<span>'+tot+' XP</span></div><div class="plv"><b>Lv '+lv+'</b><span>Jeru · filmmaker</span></div>'+
+      '<div class="bar"><i style="width:'+Math.round(into/3)+'%"></i></div><div class="note" style="margin:0 0 6px">'+(300-into)+' XP to level '+(lv+1)+'</div>'+
+      '<div class="sks">'+SKILLS.filter(x=>x.star).map(x=>'<span>★ '+esc(x.t)+'</span>').join("")+'</div><div class="sc">'+
+      SKILLS.map(x=>{ const l=skillLv(x), v=Math.round(l.reduce((a,[,n])=>a+n,0)/l.length); return '<button type="button" class="skb'+(x.id===B.id?' on':'')+'" data-skb="'+x.id+'"><span class="sic">'+x.ic+'</span><span class="skn">'+esc(x.t)+'</span><span class="skl">Lv '+v+'</span></button>'; }).join("")+'</div></div>';
+    const qs=B.q.map(([t,si],i)=>{ const id=qid(B.id,i), on=ck(id), prev=i===0||ck(qid(B.id,i-1));
+      return '<div class="qn'+(on?' done':'')+(!on&&prev?' next':'')+'"><button class="qd" type="button" data-ck="'+id+'" aria-label="complete quest">'+(on?'✓':'')+'</button><div class="nm"><b>'+esc(t)+'</b><i>+100 XP · +1 '+esc(B.skills[si][0])+'</i></div></div>'; }).join("");
+    h+='<div class="col"><div class="ch">'+B.ic+' '+esc(B.t)+'<span>branch Lv '+bl+' · '+branchXP(B)+' XP</span></div>'+
+      '<div class="skg">'+L.map(([n,l])=>'<div class="sk"><span>'+esc(n)+'</span><i>'+Array.from({length:10},(_,k)=>'<u class="'+(k<l?'f':'')+'"></u>').join("")+'</i><b>'+l+'</b></div>').join("")+'</div>'+
+      '<div class="sub">Quests</div><div class="sc qpath">'+qs+'</div>'+
+      (B.xp?'<div class="note">'+(B.xp==="fit"?'Also earns 10 XP per workout day and 15 XP per logged run.':B.xp==="posts"?'Also earns 20 XP per video you log.':'Also earns 5 XP per day of your longest workout streak.')+'</div>':'')+'</div>';
+    return h;
+  }
   /* hub page: things to do, goals, news, market, Baguio, one tab at a time */
-  const HUB_T={todo:"Today",food:"Food",goals:"Goals",news:"News",market:"Market",baguio:"What's up Baguio"};
+  const HUB_T={todo:"Today",food:"Food",goals:"Goals",skills:"Skill tree",news:"News",market:"Market",baguio:"What's up Baguio"};
   let hubTab=lsGet("hub-tab")||"todo"; if(!HUB_T[hubTab]) hubTab="todo";
   function renderHero(){
     const el=$("hero"); if(!el) return;
@@ -2144,9 +2277,13 @@ select.pick option{color:#000}
     [...$("hub-tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.h===hubTab));
     Object.keys(HUB_T).forEach(t=>$("h-"+t).classList.toggle("on",t===hubTab));
     $("hub-h").textContent=HUB_T[hubTab];
+    if(hubTab==="skills"){ const g=$("h-skills"), sc=[...g.querySelectorAll(".sc")].map(e=>e.scrollTop); g.innerHTML=paneSkills(); [...g.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); }
     if(hubTab==="goals"){ const g=$("h-goals"), sc=[...g.querySelectorAll(".sc")].map(e=>e.scrollTop); g.innerHTML=paneQuarterly(); [...g.querySelectorAll(".sc")].forEach((e,i)=>{ if(sc[i]) e.scrollTop=sc[i]; }); }
   }
   $("hub-tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; hubTab=b.dataset.h; lsSet("hub-tab",hubTab); renderHub(); });
+  $("h-skills").addEventListener("click",e=>{ const s2=e.target.closest("button[data-skb]"); if(s2){ skB=s2.dataset.skb; lsSet("sk-branch",skB); renderHub(); return; }
+    const b=e.target.closest("button[data-ck]"); if(!b) return; const k=b.dataset.ck;
+    PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[k]) delete PL.checks.ids[k]; else PL.checks.ids[k]=true; plSave("checks"); renderHub(); });
   $("h-goals").addEventListener("click",e=>{ const q=e.target.closest("button[data-gq]"); if(q){ goalQ=+q.dataset.gq; renderHub(); return; }
     const b=e.target.closest("button[data-ck]"); if(!b) return; const k=b.dataset.ck;
     PL.checks.ids=PL.checks.ids||{}; if(PL.checks.ids[k]) delete PL.checks.ids[k]; else PL.checks.ids[k]=true; plSave("checks"); });
